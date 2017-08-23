@@ -1,1 +1,1 @@
-Welcome to the DALI_EDITOR wiki!
+Bienvenido a la Wiki del proyecto Dali.
