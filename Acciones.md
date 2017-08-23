@@ -1,3 +1,4 @@
+
 Como ya se ha visto antes, las acciones son simples objetos que tienen un identificador único y pueden contener una propiedad que actúa como carga ("payload") de los nuevos valores que se quieran asignar al estado. A continuación se presenta parte de la lista de acciones usadas en el proyecto indicando el tipo ("type"), carga ("payload") y una breve descripción:
 
 - **{type: SELECT_NAV_ITEM, payload: {id}}**: selecciona una vista.

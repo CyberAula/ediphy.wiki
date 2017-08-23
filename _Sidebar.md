@@ -10,4 +10,5 @@
   - [Creación de plugins](https://github.com/pichoneto/dali/wiki/Creaci%C3%B3n-de-plugins)
   - [BasePlugin](https://github.com/pichoneto/dali/wiki/BasePlugin)
   - [BasePluginVisor](https://github.com/pichoneto/dali/wiki/BasePluginVisor)
+  - [Plugins Enriquecidos](https://github.com/pichoneto/dali/wiki/RichPlugins)
 - [Enlaces de interés](https://github.com/pichoneto/dali/wiki/Enlaces-de-inter%C3%A9s)

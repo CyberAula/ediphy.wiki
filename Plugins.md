@@ -11,7 +11,7 @@ Hasta aquí eran propiedades privadas. Las siguientes están accesibles.
 - **getPluginsInCurrentView**: esta función hace una llamada al método **getPluginsInView** sin especificar de qué vista se quieren obtener los plugins.
 - **loadAllAsync**: esta función crea un `Promise` por cada uno de los plugins declarados en el array **plugins** mencionado más arriba, llama a **loadPluginFile** y al finalizar añade a la lista **pluginInstancesList** la instancia del plugin. Debido a la interrelación existente entre `BasePlugin` y la definición del plugin (se hacen llamadas a los métodos del otro desde ambas partes) el procedimiento es instanciar un `Dali.Plugin`, instanciar la definición del plugin seleccionado pasando como parámetro el `Dali.Plugin` anterior, asignar la nueva instancia al `Dali.Plugin` original usando el método **create** y finalmente, asignarla a la lista de instancias **pluginInstancesList**. Se puede ver el código a continuación:
 
- ```
+```javascript 
 var plugin = new Dali.Plugin();
 plugin.create(Dali.Plugins[name](plugin));
 pluginInstancesList[name] = plugin;
