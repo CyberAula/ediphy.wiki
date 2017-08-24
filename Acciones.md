@@ -19,17 +19,14 @@ En la siguiente tabla se muestra el resumen de acciones:
 |DELETE_BOX| `{id, parent, container, children}` | deleteBox | Borra un `DaliBox`.|
 |DELETE_CONTAINED_VIEW| `{ids, boxes, parent}` | deleteContainedView | Borra una vista contenida.|
 |DELETE_NAV_ITEM| `{ ids, parent, boxes, containedViews, linkedBoxes }` | deleteNavItem | Borra una vista.|
-|DELETE_RICH_MARK| `{ id, parent, cvid, state }` | deleteRichMark | Borra una marca.|
 |DELETE_SORTABLE_CONTAINER| `{ ids parent, children }` | deleteSortableContainer | Borra un `SortableContainer`.|
 |DROP_BOX| `{ id, row, col }` | dropBox | Suelta caja en una celda de un `DaliBoxSortable`.|
-|DUPLICATE_BOX| `{id, parent, container, children, newIds, newId }` | duplicateBox | Duplica un `DaliBox`, incluyendo sus descendientes.|
 |EDIT_RICH_MARK| `{ parent, state, mark, oldConnection, newConnection }` | editRichMark | Edita una marca.|
 |EXPAND_NAV_ITEM| `{id, value}` | expandNavItem | Expande una sección.|
-|FETCH_VISH_RESOURCES_SUCCESS| `{result}` | fetchVishResourcesSuccess | Resultado de importar recursor de VISH.|
+|FETCH_VISH_RESOURCES_SUCCESS| `{result}` | fetchVishResourcesSuccess | Resultado de importar recursos de VISH.|
 |IMPORT_STATE| `{state}`| importState | Importa estado.
 |INDEX_SELECT| `{id}` | selectIndex | Selecciona una vista/vista contenida para editarla en el índice.
 |MOVE_BOX| `{id, x, y, position, parent, container}` | moveBox | Asigna una nueva posición a un `DaliBox`.
-|REMOVE_NAV_ITEM| `{ids, parent, boxes}` | deleteNavItem | Borra una vista.|
 |REORDER_BOXES| `{ parent, container, order }` | reorderBoxes | Reordena las cajas dentro de un mismo parent.|
 |REORDER_SORTABLE_CONTAINER| `{ ids, parent }` | reorderSortableContainer | Reordena las distintas filas de un `DaliBoxSortable`.|
 |REORDER_NAV_ITEM| `{ id, newParent, oldParent, idsInOrder, childrenInOrder }` | reorderNavItem | Reordena las vistas (se pueden cambiar las relaciones de parentesco).|
@@ -39,7 +36,6 @@ En la siguiente tabla se muestra el resumen de acciones:
 |SELECT_CONTAINED_VIEW| `{id}` | selectContainedView | Selecciona una vista contenida.|
 |SELECT_NAV_ITEM| `{id}` | selectNavItem | Selecciona una vista.|
 |SET_BUSY| `{value, msg}` | setBusy | Servidor ocupado.|
-|TOGGLE_NAV_ITEM| `{id}` | toggleNavItem | Axpande/pliega una seccion.|
 |TOGGLE_TEXT_EDITOR| `{caller, value}` | toggleTextEditor | Activa la edición de texto de un `DaliBox`.|
 |UPDATE_BOX| `{id, content, toolbar, state}` | updateBox | Actualiza el contenido de un `DaliBox`. |
 |UPDATE_TOOLBAR| `{id, tab, accordions, name, value}` | updateToolbar | Actualiza la barra de herramientas, ya sea porque cambia la distribución de botones o alguno de sus valores.|
@@ -121,7 +117,7 @@ A continuación se presenta la lista detallada de los tipos ("type") de acciones
         
       ***En la [página de GlobalConfig](https://github.com/ging/dali_editor/wiki/GlobalConfig) se pueden ver todas las propiedades disponibles.
       
-      ***Si deseamos modificar todo el estado de una vez, podemos pasar como prop `STATE` y como value el nuevo estado completo.
+      ***Si deseamos modificar todo el estado de una vez, podemos pasar como `prop` `"STATE"` y como `value`, el nuevo estado completo.
         
 - **CHANGE_NAV_ITEM_NAME**
 	* **Descripción**: Renombra una vista contenida
@@ -191,33 +187,22 @@ A continuación se presenta la lista detallada de los tipos ("type") de acciones
         
         |Propiedad|Descripción| Ejemplo|
         |---  |---  |--- |
-        |id  | | |
-        |parent  | | |
-        |boxes  | | |
-        |containedViews  | | |
-        |linkedBoxes  | | |
+        |ids  | Array con todas las vistas que serán eliminadas (la seleccionada en primera posición y todos sus descendientes)| `['se-575675674343', 'pa-5645645645654', 'pa-45465464522'` |
+        |parent  | La sección de la que es hija la vista a eliminar|  `0` si no es ninguna, `se-456456456456456` si es una sección|
+        |boxes  | Todas las cajas contenidas en las vistas eliminadas | `['bo-36565625633', 'bo-453645635634', 'bo-353453453453']` |
+        |containedViews  | Las vistas contenidas que dependen de alguna de las cajas eliminadas| `['cv-45645646456456', 'cv-64645645645645']` |
+        |linkedBoxes | Todas las cajas que enlazan a cualquiera de las vistas eliminadas| `['bo-34534534534534', 'bo-345345345345', 'bo-435345345434']` |
         
-- **DELETE_RICH_MARK**
-	* **Descripción**: Edita una marca.
-    * **Uso**: ``{type: DELETE_RICH_MARK, payload: { id, parent, cvid, state }}``
-        
-        |Propiedad|Descripción| Ejemplo|
-        |---  |---  |--- |
-        |id  | | |
-        |parent  | | |
-        |cvid  | | |
-        |state  | | |
-
 
 - **DELETE_SORTABLE_CONTAINER**
 	* **Descripción**: Borra un `SortableContainer`.
-    * **Uso**: ``{type: DELETE_SORTABLE_CONTAINER, payload: { ids, parent, children }}``
+    * **Uso**: ``{type: DELETE_SORTABLE_CONTAINER, payload: { id, parent, children }}``
         
         |Propiedad|Descripción| Ejemplo|
         |---  |---  |--- |
-        |ids  | | |
-        |parent  | | |
-        |children  | | |
+        |id  | Identificador único del `SortableContainer` | `sc-35345345353453` |
+        |parent  | Identificador único del `DaliBoxSortable` del que depende el `SortableContainer` | `bs-3453453453345` |
+        |children  | Todas las `DaliBox`que cuelgan del contenedor |`['bo-234243243244', 'bo-3434534534534534', 'bo-67657575675675']` |
 
 - **DROP_BOX**
 	* **Descripción**: Suelta caja en una celda de un `DaliBoxSortable`.
@@ -225,22 +210,10 @@ A continuación se presenta la lista detallada de los tipos ("type") de acciones
         
         |Propiedad|Descripción| Ejemplo|
         |---  |---  |--- |
-        |id  | | |
-        |row  | | |
-        |col  | | |
+        |id  | Identificador único de la `DaliBox` movida | `bo-34534543534535` |
+        |row  | Número de fila destino| `1`|
+        |col  | Número de columna destino|`2` |
 
-- **DUPLICATE_BOX**
-	* **Descripción**: Duplica un `DaliBox`, incluyendo sus descendientes.
-    * **Uso**: ``{type: DUPLICATE_BOX, payload: {id, parent, container, children, newIds, newId }}``
-        
-        |Propiedad|Descripción| Ejemplo|
-        |---  |---  |--- |
-        |id  | | |
-        |parent  | | |
-        |container  | | |
-        |children  | | |
-        |newIds  | | |
-        |newId  | | |
 
 - **EDIT_RICH_MARK**
 	* **Descripción**: Edita una marca.
@@ -248,11 +221,11 @@ A continuación se presenta la lista detallada de los tipos ("type") de acciones
         
         |Propiedad|Descripción| Ejemplo|
         |---  |---  |--- |
-        |parent  | | |
-        |state  | | |
-        |mark  | | |
-        |oldConnection  | | |
-        |newConnection  | | |
+        |parent  | Identificador único de `DaliBox` al que pertenece la marca| `bo-3434344333434`|
+        |state  | Nuevo estado del `DaliBox` | { ..., __marks: { ... } |
+        |mark  | Identificado único de la marca | `rm-434343344343443` |
+        |oldConnection  | Antigua conexión de la marca | `cv-435345345345345: {...}`|
+        |newConnection  | Nueva conexión de la marca |`pa-223345345345345` |
 
 - **EXPAND_NAV_ITEM**
 	* **Descripción**: Expande una sección.
@@ -260,16 +233,16 @@ A continuación se presenta la lista detallada de los tipos ("type") de acciones
         
         |Propiedad|Descripción| Ejemplo|
         |---  |---  |--- |
-        |id  | | |
-        |value  | | |
+        |id  | Identificador único de la sección | `se-34334322434434` |
+        |value  | Valor booleano: `true` para expandir, `false` para contraer | `true`|
 
 - **FETCH_VISH_RESOURCES_SUCCESS**
-	* **Descripción**: resultado de importar recursor de VISH.
+	* **Descripción**: Resultado de importar recursos de VISH.
     * **Uso**: ``{type: FETCH_VISH_RESOURCES_SUCCESS, payload: { result }}``
         
         |Propiedad|Descripción| Ejemplo|
         |---  |---  |--- |
-        |result  | | |
+        |result  | Resultado de subir recursos a VISH | ... |
 
 - **IMPORT_STATE**
 	* **Descripción**: Importa un estado.
@@ -277,7 +250,7 @@ A continuación se presenta la lista detallada de los tipos ("type") de acciones
         
         |Propiedad|Descripción| Ejemplo|
         |---  |---  |--- |
-        |state | | |
+        |state | Estado guardado en servidor remoto | `{boxesById: {...}, navItemsById:{...}` |
         
 - **INDEX_SELECT**
 	* **Descripción**: Selecciona una vista/vista contenida para editarla en el índice.
@@ -285,7 +258,7 @@ A continuación se presenta la lista detallada de los tipos ("type") de acciones
         
         |Propiedad|Descripción| Ejemplo|
         |---  |---  |--- |
-        |id | | |        
+        |id | Identificador único de la vista o vista contenida seleccionada | `se-3453534543535` o `pa-345345435344` o `cv-3433453453453454` |        
 
 - **MOVE_BOX**
 	* **Descripción**: Asigna una nueva posición a un `DaliBox`.
@@ -293,22 +266,13 @@ A continuación se presenta la lista detallada de los tipos ("type") de acciones
         
         |Propiedad|Descripción| Ejemplo|
         |---  |---  |--- |
-        |id  | | |
-        |x  | | |
-        |y  | | |
-        |position  | | |
-        |parent  | | |
-        |container  | | |
-
-- **REMOVE_NAV_ITEM**
-	* **Descripción**: Borra una vista.
-    * **Uso**: ``{type: REMOVE_NAV_ITEM, payload: {ids, parent, boxes}}``
-        
-        |Propiedad|Descripción| Ejemplo|
-        |---  |---  |--- |
-        |ids  | | |
-        |parent  | | |
-        |boxes  | | |
+        |id  | Identificador único del `DaliBox` |'bo-4534534534543535` |
+        |x  | Nueva coordenada ***x***| `50` |
+        |y  | Nueva coordenada ***y***| `10`|
+        |position  | Si se trata de una caja flotante u ordenada |`absolute` o `relative` |
+        |parent  | Identificador único del padre de la `DaliBox`, puede ser un `DaliBoxSortable` o una vista del tipo `slide` | `bs-4564564564456` o `pa-3453453545654`| 
+        |container  |Identificador único del contenedor de la `DaliBox`, puede ser un `SortableContainer` ó 0 si es una caja flotante (en `slides`)| `0` ó `sc-55756755675` |
+                
 
 - **REORDER_BOXES**
 	* **Descripción**: Reordena las cajas dentro de un mismo parent.
@@ -316,9 +280,9 @@ A continuación se presenta la lista detallada de los tipos ("type") de acciones
         
         |Propiedad|Descripción| Ejemplo|
         |---  |---  |--- |
-        |parent  | | |
-        |container  | | |
-        |order  | | |
+        |parent  | Identificador único del padre de la `DaliBox`, puede ser un `DaliBoxSortable` o una vista del tipo `slide` | `bs-4564564564456` o `pa-3453453545654`| 
+        |container  |Identificador único del contenedor de la `DaliBox`, puede ser un `SortableContainer` ó 0 si es una caja flotante (en `slides`)| `0` ó `sc-55756755675` |
+        |order  | Array con todos los `Dalibox` hijos ordenados| `['bo-2334534534534', 'bo-5435345345345', 'bo-433534534534']` |
 
 - **REORDER_NAV_ITEM**
 	* **Descripción**: Reordena las vistas (se pueden cambiar las relaciones de parentesco).
@@ -326,11 +290,11 @@ A continuación se presenta la lista detallada de los tipos ("type") de acciones
         
         |Propiedad|Descripción| Ejemplo|
         |---  |---  |--- |
-        |id  | | |
-        |newParent  | | |
-        |oldParent  | | |
-        |idsInOrder  | | |
-        |childrenInOrder  | | |
+        |id  | Identificador único de la vista a ordenar | `pa-111111111111111` |
+        |newParent  | Identificador del nuevo `parent` de la vista |`se-4334534534534545` |
+        |oldParent  | Identificador del antiguo `parent` de la vista |`0` |
+        |idsInOrder  | Todas las vistas en el nuevo nivel | `['pa-5435435345345',  'pa-111111111111111', 'pa-22112122121212' ]` |
+        |childrenInOrder  | Todas las vistas hijas de la vista movida | `[]` (en este caso ninguna, porque solo las secciones tienen hijos) |
 
 - **REORDER_SORTABLE_CONTAINER**
 	* **Descripción**: Reordena los distintas contenedores de un `DaliBoxSortable`.
@@ -338,8 +302,8 @@ A continuación se presenta la lista detallada de los tipos ("type") de acciones
         
         |Propiedad|Descripción| Ejemplo|
         |---  |---  |--- |
-        |ids | | |
-        |parent  | | |
+        |ids | Lista ordenada de los `SortableContainer`| `['sc-43453453453', 'sc-23223232323', 'sc-121212121212']` |
+        |parent  | `DaliBoxSortable` padre | `bs-234423423423432` |
 
 - **RESIZE_BOX**
 	* **Descripción**: Cambia el tamaño de un `DaliBox`).
@@ -347,9 +311,9 @@ A continuación se presenta la lista detallada de los tipos ("type") de acciones
         
         |Propiedad|Descripción| Ejemplo|
         |---  |---  |--- |
-        |id  | | |
-        |widthButton  | | |
-        |heightButton  | | |
+        |id  | Identificador único del `DaliBox` |`bo-232442342222` |
+        |widthButton  | Nuevo ancho del `DaliBox` | `40%` |
+        |heightButton  | Nuevo alto del `DaliBox`  | `20%` |
 
 - **RESIZE_SORTABLE_CONTAINER**
 	* **Descripción**: Cambia el tamaño de un `SortableContainer`.
@@ -357,9 +321,9 @@ A continuación se presenta la lista detallada de los tipos ("type") de acciones
         
         |Propiedad|Descripción| Ejemplo|
         |---  |---  |--- |
-        |id  | | |
-        |parent  | | |
-        |height  | | |
+        |id  | Identificador único del `SortableContainer` |`sc-232442342222` |
+        |parent  | `DaliBoxSortable` padre | `bs-234423423423432` |
+        |height  | Nueva altura (en px)| `200` |
 
 - **SELECT_BOX**
 	* **Descripción**: Selecciona un `DaliBox`.
@@ -367,7 +331,7 @@ A continuación se presenta la lista detallada de los tipos ("type") de acciones
         
         |Propiedad|Descripción| Ejemplo|
         |---  |---  |--- |
-        |id  | | |
+        |id  | Identificador único del `DaliBox` seleccionado |`bo-232442342222` |
 
 - **SELECT_CONTAINED_VIEW**
 	* **Descripción**: Selecciona una vista contenida.
@@ -375,7 +339,7 @@ A continuación se presenta la lista detallada de los tipos ("type") de acciones
 
         |Propiedad|Descripción| Ejemplo|
         |---  |---  |--- |
-        |id  | | |
+        |id  | Identificador único de la vista contenida seleccionada |`cv-1832442342222` |
 
 - **SELECT_NAV_ITEM**
 	* **Descripción**: Selecciona una vista.
@@ -383,7 +347,7 @@ A continuación se presenta la lista detallada de los tipos ("type") de acciones
 
         |Propiedad|Descripción| Ejemplo|
         |---  |---  |--- |
-        |id  | | |
+        |id  | Identificador único de la vista seleccionada |`pa-1832442342222` |
 
 - **SET_BUSY**
 	* **Descripción**: Servidor ocupado.
@@ -391,16 +355,8 @@ A continuación se presenta la lista detallada de los tipos ("type") de acciones
         
         |Propiedad|Descripción| Ejemplo|
         |---  |---  |--- |
-        |value  | | |
-        |msg  | | |
-
-- **TOGGLE_NAV_ITEM**
-	* **Descripción**: Expande/pliega una seccion.
-    * **Uso**: ``{type: TOGGLE_NAV_ITEM, payload: {id}}``
-        
-        |Propiedad|Descripción| Ejemplo|
-        |---  |---  |--- |
-        |id  | | |
+        |value  | Valor booleano que indica si el servidor está ocupado o no | `true` o `false` |
+        |msg  | Mensaje que se muestra al usuario tras el cambio | `'Guardando...'` |
 
 - **TOGGLE_TEXT_EDITOR**
 	* **Descripción**: Activa la edición de texto de un `DaliBox`.
@@ -408,8 +364,8 @@ A continuación se presenta la lista detallada de los tipos ("type") de acciones
         
         |Propiedad|Descripción| Ejemplo|
         |---  |---  |--- |
-        |caller  | | |
-        |value  | | |
+        |caller  | Identificador único del `DaliBox` para el que se desea activar la edición de texto |`bo-33434343343434`|
+        |value  | Valor booleano que indica si está activada o desactivada la edición de texto | `true` o `false` |
 
 
 - **UPDATE_BOX**
@@ -418,10 +374,10 @@ A continuación se presenta la lista detallada de los tipos ("type") de acciones
 
         |Propiedad|Descripción| Ejemplo|
         |---  |---  |--- |
-        |id  | | |
-        |content  | | |
-        |toolbar  | | |
-        |state  | | |
+        |id  | Identificador único del `DaliBox` a actualizar |`bo-33434343343434`|
+        |content  | Contenido HTML generado por la API de plugins. | ... |
+        |toolbar  | Toolbar actualizada  | {...} |
+        |state  | Estado actualizado | {...} |
 
 - **UPDATE_TOOLBAR**
 	* **Descripción**: Actualiza la barra de herramientas, ya sea porque cambia la distribución de botones o alguno de sus valores.
@@ -429,11 +385,11 @@ A continuación se presenta la lista detallada de los tipos ("type") de acciones
         
         |Propiedad|Descripción| Ejemplo|
         |---  |---  |--- |
-        |id  | | |
-        |tab  | | |
-        |accordions  | | |
-        |name  | | |
-        |value  | | |
+        |id  | Identificador único del elemento a modificar ( ya sea una vista, un `DaliBox`, etc.| `bo-232323232323` |
+        |tab  | Siempre vale `main`. En un futuro se contempla que la toolbar tenga distintas pestañas.|`main` |
+        |accordions  | Secciones de la toolbar | `{style:{...}, source: {...}` |
+        |name  | Nombre del campo  a actualizar | `borderStyle` |
+        |value  | Valor del campo a actualizar| `dashed`|
 
 - **UPLOAD_IMAGE**
 	* **Descripción**: Sube una imagen.
@@ -441,7 +397,7 @@ A continuación se presenta la lista detallada de los tipos ("type") de acciones
         
         |Propiedad|Descripción| Ejemplo|
         |---  |---  |--- |
-        |url  | | |
+        |url  | URL de la imagen subida| `http://miimagen.com` |
 
 - **VERTICALLY_ALIGN_BOX**
 	* **Descripción**: Alínea verticalmente una `DaliBox`.
@@ -449,5 +405,6 @@ A continuación se presenta la lista detallada de los tipos ("type") de acciones
         
         |Propiedad|Descripción| Ejemplo|
         |---  |---  |--- |
-        |id  | | |
-        |verticalAlign  | | |
+        |id  | Identificador único del `DaliBox` | `bo-2323223254545`|
+        |verticalAlign  | Valor de alineación vertical (CSS) | `middle` |
+        
