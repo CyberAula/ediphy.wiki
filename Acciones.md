@@ -84,7 +84,7 @@ A continuación se presenta la lista detallada de los tipos ("type") de acciones
         |mark  | Información de la marca | { id: 'rm-123567890123', title: 'Nueva marca', connectMode: 'existing', connection: 'pa-9862763413223', displayMode: 'navigate', value: '45.4,34.3', color: '#333333'}` |
         |state  |Nuevo estado de la `DaliBox` con las marcas actualizadas|`{url: '...', __ marks: { rm-123567890123: {...}}}`|
         
-    ***[Ver apartado de creación de marcas en Plugins Enriquecidos](https://github.com/ging/dali_editor/wiki/RichPlugins)
+    ***En la propiedad `connection`, las marcas que enlacen con nuevas vistas contenidas deberán [Ver apartado de creación de marcas en Plugins Enriquecidos](https://github.com/ging/dali_editor/wiki/RichPlugins)
         
 - **CHANGE_COLS**
 	* **Descripción**: Cambia la distribución de columnas en un `SortableContainer`.

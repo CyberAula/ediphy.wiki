@@ -92,9 +92,6 @@ validateValueInput: function(value) {
     return { isWrong: false, value: value };
 }
 ```
-### Creación de marcas
-
-@TODO
 
 
 ### Mostrando las marcas en el plugin
@@ -146,8 +143,6 @@ getRenderTemplate: function(state) {
         }
     
         return (<Mark key={id} style={{ position: 'absolute', top: position[0] + "%", left: position[1] + "%" }} color={color} idKey={id} title={title} />);
-    
-        // return(<a key={id} style={{ position: 'absolute', top: position[0] + "%", left: position[1] + "%" }} href="#"><i style={{ width: "100%", height: "100%", top: '-26px', position: 'absolute', left: '-12px' }} className="material-icons">room</i></a>);
     });
     
     return (
@@ -165,3 +160,35 @@ Como se ve en el ejemplo, hay que tener en cuenta varios puntos importantes:
 * Como se ha mencionado antes, al posicionar las marcas tenemos que tener en cuenta el offset de *12px* horizontal y *24px* vertical. 
 * Es necesario envolver la marca en el componente `ClickNHold` para poder editar las marcas arrastrándolas.  
 * Se debe especificar también una plantilla para el **visor** en la que se muestren las marcas sin el envoltorio de `ClickNHold`.
+
+### Avanzado: Creación de marcas
+
+La API de plugins gestiona internamente la creación de marcas, por lo que si estás desarrollando un plugin no debes preocuparte por eso.
+Si por el contrario quieres contribuir al desarrollo del editor en general, puede que te interese saber como se gestionan las marcas dentro del estado del plugin.
+En la `toolbar` de la `DaliBox` de un plugin enriquecido se añade el objeto `--marks`, que contiene todas las marcas de dicha `DaliBox`. Un ejemplo de `__marks` es el siguiente:
+
+```javascript
+_marks: {
+    rm-1503586125233: {
+        color: "#222222",
+        connectMode: "new",
+        connection: "cv-1503586125233",
+        displayMode: "navigate",
+        id: "rm-1503586125233",
+        title: "Nueva marca 1",
+        value: "0,0"
+    }
+}
+```
+
+A continuacion se explicará el significado de cada propiedad:
+* **`color`**: El color que tendrá la marca, en formato hex.
+* **`connectMode`**: El tipo de enlace de la marca. En principio existen 3:
+    * **`new`**: Enlaza a una vista contenida nueva, que se crea a la vez que la marca.  Ejemplo: `cv-14892323234342`.
+    * **`existing`**: Enlaza a una vista o vista contenida existente. Ejemplo: `pa-3232323234342`.
+    * **`url`**: Enlaza a una URL externa. Ejemplo: 'https://github.com'
+* **`connection`**: El destino de la marca. Puede ser una vista contenida, una vista normal o una URL externa.
+* **`displayMode`**: Por ahora siempre toma el valor `"navigate"`.
+* **`id`**: Identificador único de la marca, debe coincidir con la key que se le proporciona en el objecto `__marks`
+* **`title`**: Título de la marca.
+* **`value`**: Valor de la marca.
