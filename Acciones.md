@@ -88,7 +88,7 @@ A continuación se presenta la lista detallada de los tipos ("type") de acciones
         |mark  | Información de la marca | { id: 'rm-123567890123', title: 'Nueva marca', connectMode: 'existing', connection: 'pa-9862763413223', displayMode: 'navigate', value: '45.4,34.3', color: '#333333'}` |
         |state  |Nuevo estado de la `DaliBox` con las marcas actualizadas|`{url: '...', __ marks: { rm-123567890123: {...}}}`|
         
-    ***[Ver apartado de creación de marcas en Plugins Enriquecidos](https://github.com/pichoneto/dali/wiki/RichPlugins)
+    ***[Ver apartado de creación de marcas en Plugins Enriquecidos](https://github.com/ ging/dali_editor/wiki/RichPlugins)
         
 - **CHANGE_COLS**
 	* **Descripción**: Cambia la distribución de columnas en un `SortableContainer`.
@@ -119,7 +119,7 @@ A continuación se presenta la lista detallada de los tipos ("type") de acciones
         |prop  | Propiedad global que se desea modificar | `title` |
         |value  |Nuevo valor de la propiedad | `Curso de programación` |
         
-      ***En la [página de GlobalConfig](https://github.com/pichoneto/dali/wiki/GlobalConfig) se pueden ver todas las propiedades disponibles.
+      ***En la [página de GlobalConfig](https://github.com/ ging/dali_editor/wiki/GlobalConfig) se pueden ver todas las propiedades disponibles.
       
       ***Si deseamos modificar todo el estado de una vez, podemos pasar como prop `STATE` y como value el nuevo estado completo.
         
