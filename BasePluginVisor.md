@@ -1,7 +1,7 @@
-##Funcionalidad#
+## Funcionalidad
 Este objeto básicamente funciona igual que `BasePlugin` excepto que está diseñado para que sea usado por el visor y el exportador, así que mucha de la funcionalidad que incluye `BasePlugin` no es necesaria aquí.
 
-##Estructura#
+## Estructura
 - Las siguientes propiedades o funciones funcionan exactamente igual que en `BasePlugin`: **descendant**, **init**, **create**.
 - **export**: es el método principal de `BasePluginVisor`, ya que devuelve lo que el visor mostrará. Recibe tres parámetros, el estado del plugin (que se almacena en el núcleo), su nombre y si tiene hijos. Esta última distinción se hace porque en caso de no tenerlos, se puede devolver el HTML generado por la plantilla con un pequeño tratamiento, mientras que en caso contrario, es necesario hacer más cosas.
 

@@ -1,4 +1,4 @@
-##Dali.Plugins#
+## Dali.Plugins
 Este objeto contiene los métodos necesarios para cargar los plugins y obtener las definiciones y las instancias de los mismos, además de una serie de propiedades y funciones internas.
 
 - **pluginInstancesList**: este objeto contiene las instancias de los plugins.
@@ -19,7 +19,7 @@ pluginInstancesList[name] = plugin;
 
  Esta función devuelve una nueva `Promise` que con la lista de `Promise`s creadas anteriormente, lo que hace que todo el método sea asíncrono.
 
-##Dali.Visor.Plugins#
+## Dali.Visor.Plugins
 Este objeto expone los métodos para trabajar con la lista de instancias de los plugins adecuadas al formato requerido por el visor y por el exportador (definición "modo visor"). Estos son:
 
 - **get**: devuelve la instancia del plugin cuyo nombre es pasado como parámetro.

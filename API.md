@@ -1,4 +1,4 @@
-##Dali.API#
+## Dali.API
 Este objeto expone tres métodos que se encargan de lanzar y gestionar los eventos usados en la comunicación entre los plugins y el núcleo. Estos son:
 
 - **addMenuButton**: es llamado al inicializar los plugins, lanza un evento de tipo _"addMenuButton"_ que es escuchado en el componente `PlugginRibbon` y añade un botón al mismo con la configuración proporcionada como parámetro en formato JSON (texto, icono, etc.) para que pueda ser usado posteriormente.
@@ -7,7 +7,7 @@ Este objeto expone tres métodos que se encargan de lanzar y gestionar los event
 
 - **renderPlugin**: es el método más utilizado y se usa para renderizar los plugins. Lanza un evento de tipo _"render"_ que se escucha en `DaliApp` y en función del parámetro "isUpdating", lanza una acción u otra para crear o actualizarun `DaliBox` en el estado de la aplicación. Además, recibe como parámetros un JSON indicando el HTML que debe renderizar, la barra de herramientas del plugin, la configuración, su estado, un conjunto de identificadores (el que hace referencia al propio `DaliBox`, a su padre y a su contenedor) y una serie de parámetros iniciales que se desee que tenga el `DaliBox` (como posición o tamaño).
 
-##Dali.API.Private#
+## Dali.API.Private
 Este objeto expone un diccionario con todos los tipos de eventos usados además de cinco métodos, que son los encargados de lanzar y escuchar los eventos de una manera genérica.
 
 Un evento tiene siempre una propiedad llamada `emit` que es una cadena de texto que lo identifica de manera unívoca con respecto al resto. Además, si se quiere poder contestar a ese evento, deberá tener una propiedad llamada `answer` que también es una cadena de texto que sirva para identificarlo de manera unívoca (es recomendable usar la misma que para `emit` añadiendo el sufijo "_back").
@@ -23,5 +23,5 @@ Los métodos expuestos en este objeto son:
 
 - **cleanUpAndResolve**: se encarga de quitar del objeto `window` el escuchador del evento de respuesta, ya que si no, podría ser añadido varias veces y esto podría llevar a fallos al lanzar la función asignada al evento varias veces. Para poder eliminarse, se ha de guardar la referencia exacta a la función asignada al evento, y esto hemos visto que se ha hecho ya en **listenAnswer**. Recibe tres parámetros, que son el nombre del evento inicialmente lanzado en **answer**, la función que se quiere que se ejecute al recibirse este evento y la propia instancia del `CustomEvent` lanzado en **answer** con el payload proporcionado en ese método. 
 
-##Mejoras futuras#
+## Mejoras futuras
 Hacer inaccesible la parte privada de la API

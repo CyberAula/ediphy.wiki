@@ -1,4 +1,4 @@
-##Introducción#
+## Introducción
 Una de las principales características de Redux es que se basa en la inmutabilidad, es decir, cuando se quiere cambiar un objeto, no se le asigna el nuevo valor que se desee sino que se recrea por completo el objeto con el valor actualizado (el objeto no muta). La ventaja de esto es que se puede saber si el objeto ha mutado de manera inmediata (comparando por referencia en vez de por valor, y cuanto más profundo es el objeto, más se nota la diferencia) y si se tiene una librería gráfica que es capaz de repintar de manera eficiente la interfaz (como es el caso de React), se puede apreciar una mejora considerable del rendimiento general de la aplicación. 
 
 Para cambiar el estado, principalmente se usa la función [`Object.assign`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/assign) y la notación dispersa ([`...`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_operator)), ambas características definidas en las versiones 6 y 7 de Ecmascript, por lo que aún no están soportadas por todos los navegadores y se tienen que usar funciones traductoras al compilar para asegurar la compatibilidad. Sin embargo, esto no puede usarse en todos los casos necesarios y hay veces que lo que se hace es directamente asignar el nuevo objeto a la porción del estado deseado (por ejemplo, si se quiere reordenar un array de índices).
@@ -7,7 +7,7 @@ Para saber exactamente cómo funcionan estas dos características, lo mejor es c
 
 Por otra parte, según las guías de diseño de Redux, es recomendable no tratar al estado como un árbol gigantesco de objetos sino de una manera algo más parecida a una base de datos, donde se tiene constancia de los identificadores de los objetos por un lado y de los mismos por otro. Esto ha demostrado ser cómodo en algunas ocasiones, ya que por ejemplo es muy sencillo saber el total de `DaliBox` que hay en una vista en un momento dado, recorrerlos o saber las relaciones de parentesco que hay entre ellos, dado que se guardan los identificadores de los `DaliBox` hijos y luego se dispone de un diccionario con todos ellos para acceder a sus datos en concreto.
 
-##Descripción#
+## Descripción
 A continuación, se puede observar un estado de ejemplo y tras ello, una breve descripción de los elementos más relevantes.
 
 ```json
@@ -340,5 +340,5 @@ A continuación, se puede observar un estado de ejemplo y tras ello, una breve d
  - _config_: almacena la configuración del plugin.
  - _state_: almacena el estado del plugin.
 
-##Mejoras futuras#
+## Mejoras futuras
 Eliminar las propiedades del estado que ya no se usen o que sean redundantes

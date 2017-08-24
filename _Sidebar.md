@@ -12,4 +12,6 @@
   - [BasePlugin](https://github.com/ging/dali_editor/wiki/BasePlugin)
   - [BasePluginVisor](https://github.com/ging/dali_editor/wiki/BasePluginVisor)
   - [Plugins Enriquecidos](https://github.com/ging/dali_editor/wiki/RichPlugins)
+- [Internacionalización](https://github.com/ging/dali_editor/wiki/Internacionalizaci%C3%B3n)
+- [SCORM](https://github.com/ging/dali_editor/wiki/Scorm)
 - [Enlaces de interés](https://github.com/ging/dali_editor/wiki/Enlaces-de-inter%C3%A9s)
