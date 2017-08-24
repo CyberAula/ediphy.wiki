@@ -40,7 +40,7 @@ En la siguiente tabla se muestra el resumen de acciones:
 |UPDATE_BOX| `{id, content, toolbar, state}` | updateBox | Actualiza el contenido de un `DaliBox`. |
 |UPDATE_TOOLBAR| `{id, tab, accordions, name, value}` | updateToolbar | Actualiza la barra de herramientas, ya sea porque cambia la distribución de botones o alguno de sus valores.|
 |UPLOAD_IMAGE| `{url}` | uploadImage | Sube una imagen.|
-|VERTICALLY_ALIGN_BOX| `{id, verticalAlign}` | verticallyAlignBox | Alínea verticalmente una `DaliBox`
+|VERTICALLY_ALIGN_BOX| `{id, verticalAlign}` | verticallyAlignBox | Alínea [verticalmente](https://www.w3schools.com/cssref/pr_pos_vertical-align.asp) una `DaliBox`. |
 
 
 A continuación se presenta la lista detallada de los tipos ("type") de acciones usadas en el proyecto y una tabla con las propiedades de la carga ("payload"), junto con una breve descripción:
