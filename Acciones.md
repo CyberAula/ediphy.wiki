@@ -13,7 +13,7 @@ En la siguiente tabla se muestra el resumen de acciones:
 |CHANGE_CONTAINED_VIEW_NAME| `{id, title}` | changeContainedViewName | Renombra una vista contenida.|
 |CHANGE_GLOBAL_CONFIG| `{prop, value}` | changeGlobalConfig | Edita la configuración global.|
 |CHANGE_NAV_ITEM_NAME| `{id, title}` | changeNavItemName | Renombra una vista.|
-|CHANGE_ROWS| `{id, parent, column, distribution, boxesAffected}`  changeRows | Cambia la distribución de filas en una columna dada de un `SortableContainer`.|
+|CHANGE_ROWS| `{id, parent, column, distribution, boxesAffected}` | changeRows | Cambia la distribución de filas en una columna dada de un `SortableContainer`.|
 |CHANGE_SORTABLE_PROPS| `{id, parent, prop, value}` | changeSortableProps | Actualiza el estado de un `DaliBoxSortable`.|
 |CHANGE_UNIT_NUMBER| `{id, value}` | changeUnitNumber | Cambia el numero de unidad de una vista.|
 |DELETE_BOX| `{id, parent, container, children}` | deleteBox | Borra un `DaliBox`.|
@@ -33,7 +33,7 @@ En la siguiente tabla se muestra el resumen de acciones:
 |REORDER_BOXES| `{ parent, container, order }` | reorderBoxes | Reordena las cajas dentro de un mismo parent.|
 |REORDER_SORTABLE_CONTAINER| `{ ids, parent }` | reorderSortableContainer | Reordena las distintas filas de un `DaliBoxSortable`.|
 |REORDER_NAV_ITEM| `{ id, newParent, oldParent, idsInOrder, childrenInOrder }` | reorderNavItem | Reordena las vistas (se pueden cambiar las relaciones de parentesco).|
-|RESIZE_BOX| `{ id, widthButton, heightButton }` | resizeBox | reorderNavItem | Cambia el tamaño de un `DaliBox`).|
+|RESIZE_BOX| `{ id, widthButton, heightButton }` | resizeBox  | Cambia el tamaño de un `DaliBox`).|
 |RESIZE_SORTABLE_CONTAINER| `{id, parent, height}` | resizeSortableContainer | Cambia el tamaño de un `SortableContainer`.|
 |SELECT_BOX| `{id}` | selectBox | selecciona un `DaliBox`.|
 |SELECT_CONTAINED_VIEW| `{id}` | selectContainedView | Selecciona una vista contenida.|
@@ -88,7 +88,7 @@ A continuación se presenta la lista detallada de los tipos ("type") de acciones
         |mark  | Información de la marca | { id: 'rm-123567890123', title: 'Nueva marca', connectMode: 'existing', connection: 'pa-9862763413223', displayMode: 'navigate', value: '45.4,34.3', color: '#333333'}` |
         |state  |Nuevo estado de la `DaliBox` con las marcas actualizadas|`{url: '...', __ marks: { rm-123567890123: {...}}}`|
         
-    ***[Ver apartado de creación de marcas en Plugins Enriquecidos](https://github.com/ ging/dali_editor/wiki/RichPlugins)
+    ***[Ver apartado de creación de marcas en Plugins Enriquecidos](https://github.com/ging/dali_editor/wiki/RichPlugins)
         
 - **CHANGE_COLS**
 	* **Descripción**: Cambia la distribución de columnas en un `SortableContainer`.
@@ -119,7 +119,7 @@ A continuación se presenta la lista detallada de los tipos ("type") de acciones
         |prop  | Propiedad global que se desea modificar | `title` |
         |value  |Nuevo valor de la propiedad | `Curso de programación` |
         
-      ***En la [página de GlobalConfig](https://github.com/ ging/dali_editor/wiki/GlobalConfig) se pueden ver todas las propiedades disponibles.
+      ***En la [página de GlobalConfig](https://github.com/ging/dali_editor/wiki/GlobalConfig) se pueden ver todas las propiedades disponibles.
       
       ***Si deseamos modificar todo el estado de una vez, podemos pasar como prop `STATE` y como value el nuevo estado completo.
         
