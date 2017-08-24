@@ -92,6 +92,10 @@ validateValueInput: function(value) {
     return { isWrong: false, value: value };
 }
 ```
+### Creación de marcas
+
+@TODO
+
 
 ### Mostrando las marcas en el plugin
 

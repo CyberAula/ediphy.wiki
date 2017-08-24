@@ -1,4 +1,4 @@
-##Descripción#
+## Descripción
 Según las guías de diseño de Redux, los reductores han de ser funciones puras, es decir, no pueden tener efectos colaterales y tienen que ser determinísticos, dada una entrada, la salida siempre será igual. En concreto, las entradas a una función reductora son una porción del estado y una acción y la salida es una nueva versión del estado entregado modificado de manera acorde a la acción.
 
 Aparte del requisito de la "pureza", el otro es que un reductor siempre debe devolver algo. El principal motivo es que el estado se construye a partir de los resultados de los distintos reductores, no existe como tal de manera independiente y se reconstruye según los resultados de los reductores. 
@@ -9,6 +9,7 @@ A continuación, se explicarán los reductores utilizados, pero sin entrar demas
 
 |Clave asignada|Nombre de la función|Forma del resultado|Función que hace|
 |---  |---   |---  |---    |
+|globalConfig|globalConfig|```{ title: Nuevo curso,  version: '1.0.0', difficulty: 'easy', ... }```|Configuración global del curso|
 |pageModalToggled|togglePageModal|```{value: false, caller: "bo-124214"}```|Usado para desplegar el modal de selección de vista al crear una nueva|
 |boxesById|boxesById|```{"bo-124214": caja0, "bo-124215": caja1}```|Crea el diccionario que contiene todas las cajas|
 |boxSelected|boxSelected|```"bo-124214"```|Indica la caja seleccionada|
@@ -17,8 +18,12 @@ A continuación, se explicarán los reductores utilizados, pero sin entrar demas
 |navItemSelected|navItemSelected|```"se-123321"```|Indica la vista seleccionada|
 |navItemsById|navItemsById|```{0: seccion0, "se-123321": vista0}```|Crea el diccionario que contiene todas las vistas|
 |toolbarsById|toolbarsById|```{"bo-124214": barra0, "bo-124215": barra1}```|Crea el diccionario que contiene todas las barras de herramientas|
+|containedViewSelected|containedViewSelected|```"cv-123321"```|Indica la vista contenida seleccionada|
+|containedViewsById|containedViewsById|```{"cv-123321": vista0, "cv-456321": vista1}```|Crea el diccionario que contiene todas las vistas contenidas|
+|indexSelected|indexSelected|```"se-123321"``` o ```"cv-123321"```|Indica la vista o vista contenida seleccionada en el índice para poder eliminarla, crear vistas hermanas/hijas, etc.|
+
 
 Además, está el reductor _"sortableContainers" que genera la propiedad _"sortableContainers"_ de los `DaliBox`, pero no forma parte del estado general sino que sólo es invocado desde el reductor _"boxesById"_. Como se ha dicho antes, los reductores atienden a las acciones que consideran convenientes, por ejemplo, _"boxesById"_ atiende tanto a las relativas a los `DaliBox`(crear, eliminar, modificar, mover, etc.) como a las de los `SortableContainer`(crear, cambiar el tamaño, cambiar la distribución de filas o columnas, etc.) ya que el reductor correspondiente está contenido dentro.
 
-##Mejoras futuras#
+## Mejoras futuras
 Conseguir un anidamiento de reductores mayor y unos nombre más descriptivos
