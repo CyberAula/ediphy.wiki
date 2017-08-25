@@ -742,6 +742,7 @@ A continuación, se puede observar un estado de ejemplo y tras ello, una breve d
 ```
 
 - Todo está englobado en el objeto _present_ porque cuando la aplicación se está ejecutando, en realidad se guarda el estado actual, el pasado, el futuro y el historial de acciones, para poder deshacerlas y rehacerlas.
+- _globalConfig_ es un diccionario que contiene la configuración global del proyecto. En la sección de [Configuración Global](https://github.com/ging/dali_editor/wiki/GlobalConfig) se explica cada una de las propiedades
 - _boxesById_ es un diccionario que contiene todas los `DaliBox` usando su identificador como clave. Se puede apreciar que  cada una tiene mucha información entre la que destaca:
  - _id_: si se trata de un `DaliBox`, el identificador empieza por "bo-", si es un `DaliBoxSortable`, por "bs-".
  - _parent_: el identificador del padre. Puede ser tanto una vista (página o sección) como otro `DaliBox`.
@@ -750,14 +751,26 @@ A continuación, se puede observar un estado de ejemplo y tras ello, una breve d
  - _sortableContainers_: diccionario que contiene la definición de todos los `SortableContainer` hijos del `DaliBox` actual. Estos tienen un array de identificadores (esta vez de `DaliBox`), altura y distribución de filas y columnas del `SortableContainer`.
  - _content_: JSON que describe el HTML de la plantilla del plugin.
  - _text_: variable que guarda la salida exacta del CKEditor para reestablecerla al volver a editar. Sólo se usa si el plugin ha activado la edición de texto.
+ - _draggable_: Booleano que indica si se puede arrastrar dentro de su contenedor.
+ - _resizable_: Booleano que indica si se puede modificar su tamaño manualmente.
+ - _col_: Número de columna en el que está dentro de su `SortableContainer`.
+ - _row_: Número de fila en el que está dentro de su `SortableContainer`.
+ - _position_: Diccionario que incluye información sobre el posicionamento de un `DaliBox`. Concretamente:
+    - _x_: Posición **x**.
+    - _y_: Posición **y**.
+    - _type_: Puede ser una caja flotante (`absolute`) o ordenada (`relative`)
 - _boxSelected_ almacena el identificador del `DaliBox` seleccionado o -1 si no hay ninguno.
 - _boxes_ es un array con todos los identificadores de todos los `DaliBox` en el curso.
 - _navItemsIds_ es un array con todos los identificadores de todas las vistas (páginas y secciones) del curso.
-- _navItemsById_ es un diccionario que contiene todas las vistas usando su identificador como clave (se usa "se-" para las secciones y "pa-" para las páginas). Es de destacar que siempre existe una vista fantasma con identificador 0 que es el padre del resto.
+- _navItemsById_ es un diccionario que contiene todas las vistas usando su identificador como clave (como prefijo se usa "se-" para las secciones y "pa-" para las páginas). Es de destacar que siempre existe una vista fantasma con identificador 0 que es el padre del resto.
+- _navItemSelected_ almacena el identificador único de la vista que se está editando.
+- _containedViewsById_ es un diccionario que contiene todas las vistas contenidas usando su identificador como clave (se usa "cv-" como prefijo para distinguirse de las demás vistas). Es importante destacar que, como todas las vistas contenidas están al mismo nivel), el objeto `parent` de cada una hace referencia a las `DaliBox` y marca concreta desde las que se enlaza. En el ejemplo se ve claramente.
+- _containedViewSelected_ almacena el identificador único de la vista contenida que se está editando.
+- _indexSelected_ almacena el identificador único de la vista contenida o vista que se está editando en el índice, es decir, la que se puede eliminar, crear páginas hijas/hermanas, etc.
 - _toolbarsById_ es un diccionario con todas las barras de herramientas de los `DaliBox`, usando como clave el identificador del `DaliBox` correspondiente. Las siguientes propiedades son especialmente relevantes:
  - _controls_: contiene la definición de los botones de la barra de herramientas tal y como se especifique en el plugin. Además, aparecen una serie de botones de manera automática, como pueden ser los controles de altura y anchura cuando el `DaliBox` está dentro de un `SortableContainer` o una caja de texto para especificar el alias.
  - _config_: almacena la configuración del plugin.
- - _state_: almacena el estado del plugin.
+ - _state_: almacena el estado del plugin. Los [plugins enriquecidos](https://github.com/ging/dali_editor/wiki/RichPlugins) tienen un objeto `__marks` dentro de su estado donde almacenan las marcas.
 
 ## Mejoras futuras
 Eliminar las propiedades del estado que ya no se usen o que sean redundantes

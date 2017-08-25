@@ -1,4 +1,4 @@
-- [Home](https://github.com/ging/dali_editor/wiki)
+- [Introducción](https://github.com/ging/dali_editor/wiki)
 - [React](https://github.com/ging/dali_editor/wiki/React)
  - [Componentes](https://github.com/ging/dali_editor/wiki/Componentes)
 - [Redux](https://github.com/ging/dali_editor/wiki/Redux)
