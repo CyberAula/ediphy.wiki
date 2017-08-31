@@ -2,7 +2,7 @@
 - [Manual de usuario](https://github.com/ging/dali_editor/Manual_Intro)
   - [Plugins](https://github.com/ging/dali_editor/wiki/Manual_Plugins)
 - [Documentación: Dali Editor](https://github.com/ging/dali_editor/wiki/DaliDoc)
-    - [Herramientas](https://github.com/ging/dali_editor/wiki/Herramientas)
+    - [Estructura del proyecto](https://github.com/ging/dali_editor/wiki/Estructura)
     - [React](https://github.com/ging/dali_editor/wiki/React)
         - [Componentes](https://github.com/ging/dali_editor/wiki/Componentes)
     - [Redux](https://github.com/ging/dali_editor/wiki/Redux)
