@@ -14,16 +14,16 @@ A continuación, se puede observar un estado de ejemplo y tras ello, una breve d
 {
     "present":{
         "globalConfig":{
-            "title":"Título Curso",
-            "author":"Autor",
-            "canvasRatio":1.7777777777777777,
+            "title": "Título Curso",
+            "author": "Autor",
+            "canvasRatio": 1.7777777777777777,
             "age":{
-                "max":100,
-                "min":14},
+                "max": 100,
+                "min": 14},
             "typicalLearningTime":{
-                "h":"5",
-                "m":"3",
-                "s":0
+                "h": "5",
+                "m": "3",
+                "s": 0
             },
             "difficulty":"easy",
             "rights":"Public Domain",

@@ -1,3 +1,5 @@
+//@TODO: Actualizar
+
 A continuación, se va a hacer una pequeña reseña de todos los componentes creados y la relación entre ellos.
 
 ### DaliApp
