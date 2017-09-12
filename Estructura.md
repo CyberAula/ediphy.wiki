@@ -49,22 +49,22 @@ En este directorio se encuentran ficheros Javascript (ES6) comunes a todo el pro
 ### **`core`**
 En este directorio se ubica el núcleo del proyecto que habilita la funcionalidad del contenido basado en plugins.
 
-   - `editor`
-     - `api.es6`: Contiene la API de plugins mediante la que se integran estos con los eventos de React
+   - **`editor`**
      - `base_plugin.es6`: Clase base JavaScript para la creación de plugins.
-     - `config.es6`: Configuración general de development del proyecto
-     - `config_production.es6`: Configuración de producción del proyecto
      - `main.es6`: Eje central del editor, unifica todas las distintas partes de la configuración
      - `plugins.es6`: Contiene las funciones necesarias para gestionar la renderización de plugins.
      - `visor_entrypoint.es6`: Pasa la información necesaria del editor al visor
-   - `visor`
+   - **`visor`**
      - `base_plugin.es6`: Clase base JavaScript para la creación de plugins en modo visualización.
      - `main.es6`: Contiene la funcionalidad de exportar la aplicación en formato ZIP
      - `plugins.es6`: Contiene las funciones necesarias para gestionar la renderización de plugins en el visor.
-   - `scorm`
+   - **`scorm`**
      - `main.es6`: Contiene la funcionalidad de exportar la aplicación en formato SCORM (ZIP)
      - `scorm_wrapper.es6`: Contiene la API de SCORM convertida a formato ES6.
      - `scorm_utils.es6`: Se trata de una segunda API que hace uso de la API de SCORM para crear funciones de más alto nivel para gestionar las puntuaciones y demás atributos de SCORM del curso.
+   - `api.es6`: Contiene la API de plugins mediante la que se integran estos con los eventos de React
+   - `config.es6`: Configuración general de development del proyecto
+   - `config_production.es6`: Configuración de producción del proyecto
 
 ### **`dali_server`**
 Se trata de un servidor para emplear en desarrollo y probar la funcionalidad de guardar/abrir un curso desde un servidor remoto.

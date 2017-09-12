@@ -7,7 +7,7 @@ Redux proporciona un método llamado _"combineReducers"_ que lo que hace es, dad
 
 A continuación, se explicarán los reductores utilizados, pero sin entrar demasiado en detalle:
 
-|Clave asignada|Nombre de la función|Forma del resultado|Función que hace|
+|Clave asignada|Nombre de la función|Forma del resultado|Función que realiza|
 |---  |---   |---  |---    |
 |globalConfig|globalConfig|```{ title: Nuevo curso,  version: '1.0.0', difficulty: 'easy', ... }```|Configuración global del curso|
 |pageModalToggled|togglePageModal|```{value: false, caller: "bo-124214"}```|Usado para desplegar el modal de selección de vista al crear una nueva|

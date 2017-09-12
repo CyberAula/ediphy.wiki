@@ -1,55 +1,65 @@
 ## Manual para la creación de un plugin
+Si deseas crear tu propio plugin, estás en la sección correcta de la documentación. Puedes basarte en los ya existentes para poder crear el tuyo propio.
+Es muy fácil tomar componentes de React ya existentes e integrarlos en la aplicación como plugins.
 
 ### Preparación del entorno
 
 Antes de ponernos a programar nuestro plugin debemos crear las carpetas y los ficheros necesarios para ello:
 
 1. Creamos una carpeta con el nombre del Plugin en el siguiente directorio:
-**~/dali/plugins/<NombreDelPlugin>**
+    `**~/dali/plugins/<NombreDelPlugin>**`
 2. Dentro de esta carpeta <NombreDelPlugin> podemos crear más carpetas, en función de lo que queramos que haga.
- - La carpeta _visor_ sirve para almacenar el comportamiento del plugin cuando se está visualizando, ya sea previsualizando o exportando el curso.
- - La carpeta _locales_ almacenará los archivos de traducción.
- - La carpeta _css_ almacenará los estilos.
- - El archivo _package.json_ definirá las dependencias que tenga de librerías externas, ya sea de paquetes npm como de librerías específicas descargadas dentro del proyecto.
+     - La carpeta _visor_ sirve para almacenar el comportamiento del plugin cuando se está visualizando, ya sea previsualizando o exportando el curso.
+     - La carpeta _locales_ almacenará los archivos de traducción.
+     - La carpeta _css_ almacenará los estilos.
+     - El archivo _package.json_ definirá las dependencias que tenga de librerías externas, ya sea de paquetes npm como de librerías específicas descargadas dentro del proyecto.
 3. Para definir el comportamiento del plugin, crearemos un archivo JavaScript con el mismo nombre que el del plugin <NombreDelPlugin>, tanto al nivel general como dentro de la carpeta visor (si queremos que el plugin tenga ese comportamiento).
 
-_Estructura típica de un plugin_<br/>
-**~/dali/plugins/NombreDelPlugin/<NombreDelPlugin>.js**<br/>
-**~/dali/plugins/NombreDelPlugin/visor/<NombreDelPlugin>.js**<br/>
-**~/dali/plugins/NombreDelPlugin/locales/es.js**<br/>
-**~/dali/plugins/NombreDelPlugin/locales/en.js**<br/>
+    _Estructura típica de un plugin_
+
+    ```
+    dali_editor/plugins
+     └── <NombreDelPlugin>
+        ├── <NombreDelPlugin>.js
+        ├── locales
+        |  ├── en.js
+        |  └── es.js
+        └── visor
+           └── <NombreDelPlugin>.js
+
+    ```
 
 4. Después de crear los directorios y ficheros para nuestro plugin debemos decir a DALI que va a tener un nuevo plugin, Para ello vamos al fichero de **~/core/config.es6**. y añadimos una línea con el nombre del plugin en el apartado _pluginList_ (todas las líneas deben estar separadas por comas excepto la última)
 
-```
-#~/dist/core/config.es6
-...
-sections_have_content: false,
-pluginList: [
-  'BasicImage',
-  'BasicText',
-  'RichText',
-  'BasicVideo',
-  'Youtube',
-  'Webpage',
-  'CajasColor',
-  'Container',
-  'ListaNumerada',
-  'RelacionaAll'
-],
-availableLanguages:[
-  'en',
-  'es'
-]
-...
-```
+    ```
+    #~/dist/core/config.es6
+    ...
+    sections_have_content: false,
+    pluginList: [
+      'BasicImage',
+      'BasicText',
+      'RichText',
+      'BasicVideo',
+      'Youtube',
+      'Webpage',
+      'CajasColor',
+      'Container',
+      'ListaNumerada',
+      'RelacionaAll'
+    ],
+    availableLanguages:[
+      'en',
+      'es'
+    ]
+    ...
+    ```
 
 En este momento deberíamos de tener nuestro entorno preparado para empezar a crear el plugin.
 
 ### Preparación del esqueleto: 
 Tras preparar el entorno la siguiente tarea que debemos realizar es colocar el esqueleto base de nuestro plugin para más tarde ir rellenándolo. A lo largo del manual se irá explicando para qué sirve y qué debe ir dentro de cada función. Toda función que no se use no hace falta declararla.
 
-### Preparación del esqueleto para el editor
+#### Preparación del esqueleto para el editor
 ```
 export function <NombreDelPlugin>(base){
   return{
@@ -75,7 +85,7 @@ export function <NombreDelPlugin>(base){
 }
 ```
 
-### Preparación del esqueleto para el visor
+#### Preparación del esqueleto para el visor
 ```
 export function <NombreDelPlugin>(base){
   return{

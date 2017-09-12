@@ -3,7 +3,7 @@
 Si deseas contribuir al desarrollo de Dalí, la documentación te será de gran ayuda para comprender la función de cada módulo del proyecto.
 A continuación encontrarás los primeros pasos para instalar y arrancar la aplicación y así poder comenzar a desarrollar.
 
-## Instalacion
+## Instalación
 
 Para instalar este proyecto necesitas node 6.x.x (latest), npm. y  git.
 Primero clona el repositorio y después instala las dependencias necesarias.

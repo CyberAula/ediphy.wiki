@@ -122,13 +122,13 @@ Por lo que tendremos que utilizar esa información para renderizar las marcas en
 getRenderTemplate: function(state) {
     let marks = state.__marks;
     let Mark = ({ idKey, title, style, color }) => (
-        <ClickNHold style={style} time={1.5} mark={idKey} base={base}>
+        <MarkEditor style={style} time={1.5} mark={idKey} base={base}>
             <OverlayTrigger key={idKey} text={title} placement="top" overlay={<Tooltip id={idKey}>{title}</Tooltip>}>
                 <a className="mapMarker" href="#">
                     <i key="i" style={{ color: color }} className="material-icons">room</i>
                 </a>
             </OverlayTrigger>
-        </ClickNHold>);
+        </MarkEditor>);
     
     let markElements = Object.keys(marks).map((id) =>{
         let value = marks[id].value;
@@ -157,18 +157,18 @@ getRenderTemplate: function(state) {
 Como se ve en el ejemplo, hay que tener en cuenta varios puntos importantes:
 * La zona de creación de marcas debe estar marcada con la clase `dropableRichZone`
 * Debemos parsear el valor de las marcas para obtener, en este caso, las coordenadas ***x*** e ***y*** por separado.
-* Como se ha mencionado antes, al posicionar las marcas tenemos que tener en cuenta el offset de *12px* horizontal y *24px* vertical. 
-* Es necesario envolver la marca en el componente `ClickNHold` para poder editar las marcas arrastrándolas.  
-* Se debe especificar también una plantilla para el **visor** en la que se muestren las marcas sin el envoltorio de `ClickNHold`.
+* Como se ha mencionado antes, al posicionar las marcas tenemos que tener en cuenta el offset de *12px* horizontal y *24px* vertical del cursor.
+* Es necesario envolver la marca en el componente `MarkEditor` para poder editar las marcas arrastrándolas.
+* Se debe especificar también una plantilla para el **visor** en la que se muestren las marcas sin el envoltorio de `MarkEditor`.
 
 ### Avanzado: Creación de marcas
 
 La API de plugins gestiona internamente la creación de marcas, por lo que si estás desarrollando un plugin no debes preocuparte por eso.
 Si por el contrario quieres contribuir al desarrollo del editor en general, puede que te interese saber como se gestionan las marcas dentro del estado del plugin.
-En la `toolbar` de la `DaliBox` de un plugin enriquecido se añade el objeto `--marks`, que contiene todas las marcas de dicha `DaliBox`. Un ejemplo de `__marks` es el siguiente:
+En la `toolbar` de la `DaliBox` de un plugin enriquecido se añade el objeto `__marks`, que contiene todas las marcas de dicha `DaliBox`. Un ejemplo de `__marks` es el siguiente:
 
 ```javascript
-_marks: {
+__marks: {
     rm-1503586125233: {
         color: "#222222",
         connectMode: "new",
@@ -192,3 +192,5 @@ A continuacion se explicará el significado de cada propiedad:
 * **`id`**: Identificador único de la marca, debe coincidir con la key que se le proporciona en el objecto `__marks`
 * **`title`**: Título de la marca.
 * **`value`**: Valor de la marca.
+
+Tienes acceso a todas estas propiedades desde el fichero de definición del plugin, por lo que puedes usarlas para influir en la forma en la que se muestran las marcas.

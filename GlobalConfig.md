@@ -19,7 +19,7 @@ En el estado de la aplicación se recogen algunos parámetros que afectan a la c
     * **`h`**: Número de horas.
     * **`m`**: Número de minutos.
     * **`s`**: Número de segundos.
-* **`version`**: Versión del curso. Ejemplo: `'1.0.0'`
+* **`version`**: Versión del curso. Ejemplo: `'1.0.0'`. Transparente al usuario por ahora.
 * **`status`**: Estado del curso. Uno de estos valores: `draft` (borrador), `final` (terminado), `revised` (revisión), `unavailable` (no disponible).
 * **`structure`**: Estructura del curso. Siempre es lineal (`linear`)
 * **`difficulty`**: Dificultad del curso. Uno de estos valores: `very easy` (muy fácil), `easy` (fácil), `medium` (dificultad media), `difficult` (difícil), `very difficult` (muy difícil).
