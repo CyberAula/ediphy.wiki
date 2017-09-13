@@ -36,4 +36,4 @@ Si contribuyes no te olvides de editar la Wiki para que todo el mundo sepa inter
 
 ## Siguientes pasos
 
-En la sección **Herramientas** se explican las tecnologías empleadas en este proyecto.
+En la sección **Estructura** se explican las tecnologías empleadas en este proyecto.

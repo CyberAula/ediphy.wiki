@@ -71,7 +71,7 @@ Se trata de un servidor para emplear en desarrollo y probar la funcionalidad de 
 Se define en `server.js` y el estado se guarda en formato JSON (`config.json`).
 
 ### **`dist`**
-Es el directorio 'público', por así decirlo. Aquí se encuentran los archivos accesibles desde el servidor de desarrollo y se generan los bundles para producción. También aquí se encuentran las imágenes y scripts que no se han incluído en el bundle de la aplicación.
+Es el directorio 'público', por así decirlo. Aquí se encuentran los archivos accesibles desde el servidor de desarrollo y se generan los bundles para producción. También aquí se encuentran las imágenes y scripts que no se han incluído en el bundle de la aplicación. Entre estos últimos destaca el editor [CKEditor](https://ckeditor.com/) que empleamos para la edición de texto en la aplicación.
 
 ### **`doc`**
 En este directorio se encuentra la documentación del proyecto. Se trata de otra aplicación React que carga las páginas de la [WIKI del proyecto](https://github.com/ging/DALI_EDITOR/wiki). El árbol de contenido se define en `src/content.es6` y se especifica la URL de la página de la wiki de la que se debe obtener el contenido.
