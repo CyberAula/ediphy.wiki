@@ -15,7 +15,7 @@ La unidad mínima de contenido en la que se basa Dalí es una caja que contiene 
 
  Para introducir un plugin en el canvas, sólo tenemos que arrastrarlo desde la barra superior, como se muestra en la imagen;
 
-![Arrastrar plugins](http://localhost:8081/img/arrastrar.gif)
+![Arrastrar plugins](https://raw.githubusercontent.com/wiki/ging/dali_editor/img/arrastrar.gif)
 
 Como estamos en un documento, y no en una diapositiva, el plugin arrastrado se alineará al centro de la primera fila del documento.
 Si abrimos ahora la toolbar, vemos que aparecen las propiedades del plugin que tenemos seleccionado. Cada plugin tiene unas opciones de configuración diferentes, pero todos tienen en común el panel de ***Estructura***, donde se customiza el ancho y alto del plugin, si se mantiene la relación de aspecto al redimensionarlo, etc. En los documentos, los plugins pueden estar ordenados (posición relativa) o flotando en su contenedor (posición absoluta) y además su tamao puede darse en porcentaje o pixeles. En cambio, en las diapositivas, el tamaño solo puede ser relativo, ya que el contenido escala con la página, y el posicionamiento, absoluto (plugins flotantes).
@@ -24,7 +24,7 @@ Prueba a crear contenido tanto en las diapositivas como en los documentos y mira
 
 #### En documentos
 
-![Toolbar](http://localhost:8081/img/toolbar.png)
+![Toolbar](https://raw.githubusercontent.com/wiki/ging/dali_editor/img/toolbar.png)
 
 Una propiedad especial de los documentos es que tienen una serie de bloques ordenables que ocupan todo el ancho de la pantalla. Cada vez que arrastres contenido en la zona gris, se creará uno de esos bloques. Puedes eliminarlo pulsando el icono de la papelara de la esquina inferior izquieda, o cambiarlos de orden arrastrándolos desde el icono de las flechas.
 Para configurar estos bloques, haz click sobre el fondo de cualquiera de ellos (sin pulsar en ningún plugin) y en la toolbar obsevarás que aparecen una serie de paneles llamados *Bloque 1*, *Bloque 2*, *Bloque 3*... correspondientes a cada uno de los bloques que has creado. Estas son las propiedades que puedes configurar:
@@ -38,13 +38,14 @@ Para configurar estos bloques, haz click sobre el fondo de cualquiera de ellos (
  Una vez que has customizado cada bloque como quieres, puedes arrastrar los plugins a cualquiera de las celdas que has creado.
  Dentro de una misma celda también puedes cambiar de orden los plugins arrastrándolos unos encima de otros.
 
- ![Layout](http://localhost:8081/img/layout.png)
+
+ ![Reordenar](hhttps://raw.githubusercontent.com/wiki/ging/dali_editor/img/reorder.gif)
 
 
 
 #### En diapositivas
 Las diapositivas no requieren configuración adicional como los documentos. Cuando arrastras un plugin, puedes elegir su posición exacta. También puedes redimensionarlo arrastrando sus esquinas, o bien desde la toolbar.
- ![Slide](http://localhost:8081/img/diapo.png)
+ ![Slide](https://raw.githubusercontent.com/wiki/ging/dali_editor/img/diapo.png)
 
 
 
@@ -52,14 +53,18 @@ Para facilitar la edición, los plugins incluyen en su parte superior una barra 
 Para borrar un plugin, basta con hacer click al botón de deshacer. Opcionalmente también se puede pulsar la tecla *Suprimir/Del* en el teclado.
 Otro atajo común a todos los plugins de un documento (no diapositiva), es el botón de *Ajustar a Documento <>*. Simplemente hace que el plugin ocupe un ancho del 100%.
 
- ![Shortcuts](http://localhost:8081/img/shortcuts.png)
+ ![Shortcuts](https://raw.githubusercontent.com/wiki/ging/dali_editor/img/shortcuts.png)
 
 
 
 Algunos plugins requieren una configuración demasiado extensa como para hacerla desde la toolbar. Estos plugins tendrán una pantalla inicial de configuración que aparcerá cuando los arrastras. Puedes volver a ella desde la toolbar o los atajos en cualquier momento para editar su configuración.
 
 ### Plugins enriquecidos
-Los plugins enriquecidos son plugins especiales en los que puedes insertar marcas que actuarán como enlace a otro contenido: otra página, una web externa o
+Los plugins enriquecidos son plugins especiales en los que puedes insertar marcas que actuarán como enlace a otro contenido: otra página, una web externa o una vista contenida.
+[CrearMarcas](https://raw.githubusercontent.com/wiki/ging/dali_editor/img/marks.gif)
+
+A la hora de visualizar el curso, estos plugins tendrán la siguiente funcionalidad:
+[VerMarcas](https://raw.githubusercontent.com/wiki/ging/dali_editor/img/previewmarks.gif)
 
 
 
