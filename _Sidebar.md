@@ -1,5 +1,5 @@
 - [Introducción](https://github.com/ging/dali_editor/wiki)
-- [Manual de usuario](https://github.com/ging/dali_editor/Manual_Intro)
+- [Manual de usuario](https://github.com/ging/dali_editor/wiki/Manual_Intro)
   - [Estructura del curso](https://github.com/ging/dali_editor/wiki/Manual_Estructura)
   - [Plugins](https://github.com/ging/dali_editor/wiki/Manual_Plugins)
   - [Acciones adicionales](https://github.com/ging/dali_editor/wiki/Manual_Actions)

@@ -45,7 +45,7 @@ Para configurar estos bloques, haz click sobre el fondo de cualquiera de ellos (
 
 #### En diapositivas
 Las diapositivas no requieren configuración adicional como los documentos. Cuando arrastras un plugin, puedes elegir su posición exacta. También puedes redimensionarlo arrastrando sus esquinas, o bien desde la toolbar.
- ![Slide](https://raw.githubusercontent.com/wiki/ging/dali_editor/img/diapo.png)
+ ![Slide](https://raw.githubusercontent.com/wiki/ging/dali_editor/img/slides.gif)
 
 
 
@@ -61,10 +61,18 @@ Algunos plugins requieren una configuración demasiado extensa como para hacerla
 
 ### Plugins enriquecidos
 Los plugins enriquecidos son plugins especiales en los que puedes insertar marcas que actuarán como enlace a otro contenido: otra página, una web externa o una vista contenida.
+En estos plugins verás un icono especial en los atajos que podrás arrastrar hacia dentro del plugin para crear una marca. Al hacerlo, te saldrá un prompt para que nombres la marca como desees. Por defecto, las marcas creadas desde los atajos crean vistas contenidas; aparecerá una nueva vista contenida en el índice con el mismo nombre que hayas puesto a la marca y será del mismo tipo (si estabas en una diapositiva, la página que se creará será una diapositiva).
+Al hacer doble-click sobre la vista contenida podrás añadirle la información que desees, ya que se trata de una página como cualquier otra, en la que puedes arrastrar todos los plugins que quieras.
+Puedes editar la marca en la toolbar del plugin en el que se encuentra. Puedes modificar su nombre, color, posición y destino. También puedes moverla arrastrando la marca sobre el plugin.
+La funcionalidad de arrastrar una marca desde el atajo es un tanto limitada, por lo que si deseas tener el control del destino de la marca desde el principio, puedes crearla haciendo click en el botón *Añadir marca* desde la toolbar.
+
 ![CrearMarcas](https://raw.githubusercontent.com/wiki/ging/dali_editor/img/marks.gif)
 
 A la hora de visualizar el curso, estos plugins tendrán la siguiente funcionalidad:
 ![VerMarcas](https://raw.githubusercontent.com/wiki/ging/dali_editor/img/previewmarks.gif)
+
+En la sección de ***Acciones adicionales** aprenderás a previsualizar y exportar el curso entre otras cosas.
+
 
 
 

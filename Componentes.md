@@ -51,8 +51,10 @@ Se encarga de pintar dentro de un `DaliBox` los `DaliBox` correspondientes sigui
 
 ##### DaliShortcuts
 Se trata de un menú flotante que permite editar de forma más rápida y conveniente la `DaliBox` seleccionada. Al ser flotante debe recalcular su posición cada vez que una caja se mueve o se redimensiona la pantalla.
+
 #### Carrousel
 Componentes que se encargan de la navegación del curso
+
 ##### DaliCarrousel
 Situado a la izquierda, es el menú de navegación para cambiar entre distintas vistas. Puede replegarse si se desea.
 
@@ -67,6 +69,7 @@ Se trata de los títulos de cada element del índice, que al hacer doble clcik s
 
 #### Common
 Componentes genéricos que se usan en todo el proyecto
+
 ##### Alert
 Sistema personalizado de alertas, configurable para poder prescindir de las alertas, prompts y confirms del navegador.
 
@@ -78,6 +81,7 @@ Componente que renderiza una zona para poder arrastrar ficheros desde el ordenad
 
 #### Navbar
 Barra de navegación superior
+
 ##### DaliNavBar
 Es la barra que se encuentra en la parte superior. Contiene una serie de botones básicos (previsualizar, guardar, importar, etc.) y un selector de plugins por categoría. En función de lo seleccionado, `PluginRibbon` mostrará unos u otros.
 
@@ -85,6 +89,7 @@ Es la barra que se encuentra en la parte superior. Contiene una serie de botones
 Situado debajo de `DaliNavBar`, muestra los plugins que existen en la categoría seleccionada. Estos son añadidos usando un sistema de arrastrar y soltar.
 
 #### Plugin config modal
+
 ##### PluginConfigModal
 Es el modal encargado de mostrar lo que se indique en la plantilla de configuración de un plugin (si es que se especifica que lo necesite).
 
@@ -124,17 +129,20 @@ Consiste en una alerta para mostrar el estado del servidor remoto al abrir/guard
 
 #### Vish provider
 VISH es el predecesor de Dalí, en el que nos apoyamos para la gestión de cuentas de usuario, guardar cursos, etc. En este directorio se encuentran los componentes que permiten esta integración.
+
 #### VishProvider
 Botón en la toolbar para acceder a recursos de VISH
+
 #### VishSearcherModal
 Modal para buscar recursoss ya existentes en VISH
+
 #### VishUploaderModal
 Modal para subir recursos propios a VISH para poder utilizarlos en el curso
-#### Xml config modal
 
 ## Visor
 ### Containers
 Componentes contenedores del visor
+
 ##### Visor
 Es el modal que muestra el visor dentro del editor. Contiene un iframe que muestra la aplicación React del visor.
 
@@ -143,32 +151,46 @@ Es el componente raíz de la aplicación del visor. Es el equivalente a DaliApp 
 
 ### Components
 Componentes específicos del visor
+
 #### Canvas
 Contiene los componentes equivalentes al canvas del editor pero adaptados al visor.
+
 ##### CanvasVisor
 Similar al canvas del editor (`DaliCanvas`), este componente muestra el contenido del curso, sólo que en modo "solo lectura" ya que, como su propio nombre indica, el visor es solo para visualización.
+
 ##### CanvasVisorDoc
 Equivalente a `DaliCanvasDoc`.
+
 ##### CanvasVisorSli
 Equivalente a `DaliCanvasSli`.
+
 ##### BoxSortableVisor
 Equivalente a `DaliBoxSortable`.
+
 ##### BoxVisor
 Equivalente a `DaliBox`.
+
 ##### ContainedCanvasVisor
 Equivalente a `ContainedCanvas`.
+
 ##### HeaderVisor
 Equivalente a `DaliHeader`.
+
 ##### PluginPlaceholderVisor
 Equivalente a `PluginPlaceholder`.
+
 #### Navigation
 Contiene los componentes para navegar por el contenido del curso
+
 ##### SideNavVisor
 Barra lateral de navegación. Equivalente a `CarrouselList` pero sin botones de edición.
+
 ##### VisorNavSection
 Equivalente a `Section`.
+
 ##### VisorPlayer
 Botones para navegar por el curso como si fuese un *slideshow*.
+
 #### SCORM
 Integración de SCORM en en curso. Dalí Editor presenta la opción de exportar los cursos creados en formato [SCORM](https://www.easy-lms.com/es/ayuda/centro-de-conocimiento-lms/que-es-scorm/item10195), el estándar más famoso de e-Learning.
 En las próximas versiones introduciremos plugins de ejercicios puntuables, lo que dará más sentido al uso de este estándar. Mientras tanto, nuestra forma de puntuar es mediante la monitorización del número de páginas que ha leido el "alumno".
