@@ -61,10 +61,10 @@ Algunos plugins requieren una configuración demasiado extensa como para hacerla
 
 ### Plugins enriquecidos
 Los plugins enriquecidos son plugins especiales en los que puedes insertar marcas que actuarán como enlace a otro contenido: otra página, una web externa o una vista contenida.
-[CrearMarcas](https://raw.githubusercontent.com/wiki/ging/dali_editor/img/marks.gif)
+![CrearMarcas](https://raw.githubusercontent.com/wiki/ging/dali_editor/img/marks.gif)
 
 A la hora de visualizar el curso, estos plugins tendrán la siguiente funcionalidad:
-[VerMarcas](https://raw.githubusercontent.com/wiki/ging/dali_editor/img/previewmarks.gif)
+![VerMarcas](https://raw.githubusercontent.com/wiki/ging/dali_editor/img/previewmarks.gif)
 
 
 
