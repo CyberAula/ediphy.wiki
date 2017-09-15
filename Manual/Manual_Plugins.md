@@ -71,7 +71,7 @@ La funcionalidad de arrastrar una marca desde el atajo es un tanto limitada, por
 A la hora de visualizar el curso, estos plugins tendrán la siguiente funcionalidad:
 ![VerMarcas](https://raw.githubusercontent.com/wiki/ging/dali_editor/img/previewmarks.gif)
 
-En la sección de ***Acciones adicionales** aprenderás a previsualizar y exportar el curso entre otras cosas.
+En la sección de ***Acciones adicionales*** aprenderás a previsualizar y exportar el curso entre otras cosas.
 
 
 
