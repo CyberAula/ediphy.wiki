@@ -8,6 +8,10 @@ Superpuesto a la edición aparecerá el visor con una vista preliminar de tu tra
 ### Pantalla completa
 Para editar más comodamente, puedes ampliar el editor a pantalla completa, pulsando el botón ***Fullscreen*** de la barra de navegación superior. También el modo previsualización tiene su propio botón de pantalla completa en los botones de navegación mencionados anteriormente.
 
+### Deshacer/Rehacer
+Si te equivocas editando, o borras algo sin querer, siempre puedes deshacer y rehacer tus cambios utilizando los correspondientes botones en la barra superior. También puedes utilizar las teclas Control + Z y Control + Y respectivamente.
+
+
 ### Configuración global
 Antes de acabar de editar tu curso y exportarlo para utilizarlo en un entorno real, debes configurarlo para que tu audiencia tenga más información sobre algunas de sus propiedades.
 Para acceder a esta configuración debes hacer click en el *Menú* de la esquina superior derecha y luego en ***Configuración global***.
