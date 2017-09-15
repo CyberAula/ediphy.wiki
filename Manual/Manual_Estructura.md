@@ -1,4 +1,4 @@
-![Índice](http://localhost:8081/img/indice.jpg)
+![Índice](https://raw.githubusercontent.com/wiki/ging/dali_editor/img/indice.jpg)
 Utilizando Dalí podrás crear cursos on-line de forma fácil y luego exportarlos para publicarlos en la plataforma que desees.
 A la izquierda de la aplicación encontrarás la zona correspondiente al índice podrás ver y editar la estructura del curso.
 Un curso puede tener secciones y páginas. Las **secciones** son directorios para agrupar y organizar mejor el contenido. Pueden contener otras secciones o páginas.

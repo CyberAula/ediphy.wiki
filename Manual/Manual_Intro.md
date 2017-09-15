@@ -5,6 +5,6 @@ En la siguiente imagen se muestra la interfaz de Dalí. Tu primer paso será cam
 Continúa en la siguiente sección para aprender como se estructuran los cursos.
 
 
-![Dali Editor](http://localhost:8081/img/main.jpg)
+![Dali Editor](https://raw.githubusercontent.com/wiki/ging/dali_editor/img/main.jpg)
 
 

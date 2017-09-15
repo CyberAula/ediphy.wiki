@@ -1,4 +1,4 @@
-## ChangeLog
+## Novedades
 
 ### Versión 1.0.0.
 
