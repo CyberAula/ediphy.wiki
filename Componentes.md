@@ -19,9 +19,9 @@ Es el componente raíz, donde se declara DaliApp y se conecta con Redux. Tambié
 ### Components
 Componentes específicos
 #### Autosave
-##### Autosave
+##### AutoSave
 Componente que se encarga de gestionar el autoguardado periódico del estado de la aplicación.
-<!-- Autosave -->
+<!-- AutoSave -->
 
 #### Canvas
 Componentes que se encargan de mostrar el contenido del curso
