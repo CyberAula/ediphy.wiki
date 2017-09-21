@@ -162,14 +162,14 @@ VISH es el predecesor de Dalí, en el que nos apoyamos para la gestión de cuent
 
 ##### VishProvider
 Botón en la toolbar para acceder a recursos de VISH
-<!-- VishProvider -->
+<!-- _VishProvider -->
 
 ##### VishSearcherModal
 Modal para buscar recursoss ya existentes en VISH
-<!-- VishSearcherModal -->
+<!-- _VishSearcherModal -->
 ##### VishUploaderModal
 Modal para subir recursos propios a VISH para poder utilizarlos en el curso
-<!-- VishUploaderModal -->
+<!-- _VishUploaderModal -->
 
 ## Visor
 ### Containers
