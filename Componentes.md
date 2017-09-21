@@ -113,7 +113,6 @@ Situado debajo de `DaliNavBar`, muestra los plugins que existen en la categoría
 
 ##### PluginConfigModal
 Es el modal encargado de mostrar lo que se indique en la plantilla de configuración de un plugin (si es que se especifica que lo necesite).
-<!-- PluginConfigModal -->
 
 #### Toolbar
 
@@ -178,6 +177,7 @@ Componentes contenedores del visor
 
 ##### Visor
 Es el modal que muestra el visor dentro del editor. Contiene un iframe que muestra la aplicación React del visor.
+<!-- Visor -->
 
 ##### EditorVisor
 Es el componente raíz de la aplicación del visor. Es el equivalente a DaliApp en el visor.
