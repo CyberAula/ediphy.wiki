@@ -39,7 +39,7 @@ Para configurar estos bloques, haz click sobre el fondo de cualquiera de ellos (
  Dentro de una misma celda también puedes cambiar de orden los plugins arrastrándolos unos encima de otros.
 
 
- ![Reordenar](hhttps://raw.githubusercontent.com/wiki/ging/dali_editor/img/reorder.gif)
+ ![Reordenar](https://raw.githubusercontent.com/wiki/ging/dali_editor/img/reorder.gif)
 
 
 
