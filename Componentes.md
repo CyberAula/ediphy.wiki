@@ -44,6 +44,10 @@ Se trata de un canvas para páginas de tipo diapositiva. Es similar a `DaliCanva
 Muestra el título asignado a la vista seleccionada de manera automática (si se cambia el nombre de la vista, esto se verá reflejado aquí) y permite mostrar además el título del curso, subtítulo, nº de página, etc
 <!-- DaliHeader -->
 
+##### CVInfo
+En una vista contenida, muestra información sobre su procedencia: página, plugin, marca, etc.
+<!-- CVInfo -->
+
 ##### DaliBoxSortable
 Es un tipo de `DaliBox` especial (en el estado apenas se puede diferenciar de una normal) que se añade de manera automática cuando se crea un documento. No puede moverse ni cambiarse de tamaño, se situa al principio de la vista, ocupa todo el ancho disponible y va creciendo en función del contenido. Además tiene unos contenedores de plugins (**sortableContainer**) que se pueden reordenar entre si (de ahí el nombre). El objetivo de todo esto es crear la ilusión de estar trabajando con un documento, ya que todo el contenido va creciendo hacia abajo pero permite ciertas facilidades, ya que por ejemplo si se quisiera crear una lista de ejercicios, posicionarlos todos de manera absoluta (usando el sistema de cajas flotantes) sería algo tedioso y en caso de querer hacer algún cambio, ya sea de contenido o de posición, habría que mover el resto. Dentro de si puede contener `DaliBox`.
 También está preparado para recibir plugins de `PluginRibbon`, pero aquí el caso es más complejo que en `DaliCanvasSli` ya que pueden recibir tanto el propio `DaliBoxSortable`, como el **sortableContainer** (cualquiera de las celdas definidas) y también ha de estar preparado para permitir el intercambio de una celda a otra dentro de un mismo **sortableContainer** de un `DaliBox` mediante el sistema de arrastrar y soltar.
