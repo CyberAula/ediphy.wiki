@@ -1,5 +1,5 @@
 A continuación, se va a hacer una pequeña reseña de todos los componentes creados y la relación entre ellos.
-
+En el icono de código a la derecha de algunos de ellos se muestran en detalle las props de cada uno.
 ## Editor
 Componentes que pertenecen al editor
 ### Containers
@@ -14,7 +14,7 @@ Herramientas de desarrollador para Redux, aparecen como una barra lateral colaps
 Se puede consultar su documentación [aquí](https://github.com/gaearon/redux-devtools);
 
 ##### ReduxProvider
-Es el componente raíz, donde se declara DaliApp y se conecta con Redux. También aquí se define el estado inciial de la aplicación.
+Es el componente raíz, donde se declara `DaliApp` y se conecta con Redux. También aquí se define el estado inicial de la aplicación.
 
 ### Components
 Componentes específicos
@@ -37,7 +37,7 @@ Se trata de un canvas para páginas de tipo documento. Consta de un `DaliBoxSort
 <!-- DaliCanvasDoc -->
 
 ##### DaliCanvasSli
-Se trata de un canvas para páginas de tipo diapositiva. Es similar a `DaliCanvasDoc` pero mantiene la relación de aspecto y el contenido es flotante y escala con la página. Además, está preparado para recibir plugins, por lo que cuando se arrastra uno desde `PLuginRibbon`, se activa mostrando una ayuda visual.
+Se trata de un canvas para páginas de tipo diapositiva. Es similar a `DaliCanvasDoc` pero mantiene la relación de aspecto y el contenido es flotante y escala con la página. Además, está preparado para recibir plugins, por lo que cuando se arrastra uno desde `PluginRibbon`, se activa mostrando una ayuda visual.
 <!-- DaliCanvasSli -->
 
 ##### DaliHeader
@@ -83,7 +83,7 @@ Muestra todas las vistas que dependen de la sección correspondiente en el estad
 <!-- Section -->
 
 ##### DaliIndexTitle
-Se trata de los títulos de cada element del índice, que al hacer doble clcik se pueden editar in situ.
+Se trata de los títulos de cada element del índice, que al hacer doble click se pueden editar in situ.
 <!-- DaliIndexTitle -->
 
 #### Common
@@ -113,6 +113,10 @@ Es la barra que se encuentra en la parte superior. Contiene una serie de botones
 Situado debajo de `DaliNavBar`, muestra los plugins que existen en la categoría seleccionada. Estos son añadidos usando un sistema de arrastrar y soltar.
 <!-- PluginRibbon -->
 
+##### GlobalConfig
+Modal de configuración global del curso
+<!-- GlobalConfig -->
+
 #### Plugin config modal
 
 ##### PluginConfigModal
@@ -133,7 +137,7 @@ Tipo de input radio que muestra botones con *material-icons* como labels.
 <!-- RadioButtonFormGroup -->
 
 #### Rich plugins
-Componentes de apoyo a los plugins enriquecidos (con marcas que enlazan a vistas oontenidas, otras secciones o URLs externas)
+Componentes de apoyo a los plugins enriquecidos (con marcas que enlazan a vistas contenidas, otras secciones o URLs externas)
 
 ##### ContainedCanvas
 Es igual que `DaliCanvas` pero para vistas contenidas. Una vista contenida sólo puede enlazarse desde una marca de un plugin enriquecido, es algo parecido a una ventana emergente que se superpone al contenido inicial.
@@ -152,7 +156,7 @@ Muestra la lista de marcas en la `PluginToolbar`
 <!-- MarksList -->
 
 ##### RichMarksModal
-Modal que permite editar el comportamientoo, nombre, posición y color de las marcas.
+Modal que permite editar el comportamiento, nombre, posición y color de las marcas.
 <!-- RichMarksModal -->
 
 #### Server feedback
@@ -162,14 +166,14 @@ Consiste en una alerta para mostrar el estado del servidor remoto al abrir/guard
 
 
 #### Vish provider
-VISH es el predecesor de Dalí, en el que nos apoyamos para la gestión de cuentas de usuario, guardar cursos, etc. En este directorio se encuentran los componentes que permiten esta integración.
+VISH es la plataforma en la que se basa Dalí, en el que nos apoyamos para la gestión de cuentas de usuario, guardar cursos, etc. En este directorio se encuentran los componentes que permiten esta integración.
 
 ##### VishProvider
 Botón en la toolbar para acceder a recursos de VISH
 <!-- _VishProvider -->
 
 ##### VishSearcherModal
-Modal para buscar recursoss ya existentes en VISH
+Modal para buscar recursos ya existentes en VISH
 <!-- _VishSearcherModal -->
 ##### VishUploaderModal
 Modal para subir recursos propios a VISH para poder utilizarlos en el curso
@@ -184,7 +188,7 @@ Es el modal que muestra el visor dentro del editor. Contiene un iframe que muest
 <!-- Visor -->
 
 ##### EditorVisor
-Es el componente raíz de la aplicación del visor. Es el equivalente a DaliApp en el visor.
+Es el componente raíz de la aplicación del visor. Es el equivalente a `DaliApp`  en el editor.
 
 ### Components
 Componentes específicos del visor

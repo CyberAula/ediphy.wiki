@@ -1,16 +1,16 @@
-## Novedades
+## Changelog
 
-### Versión 1.0.0.
+### Version 1.0.0.
 
-Editor online de contenido de aprendizaje
- * Estructuración en árbol del contenido del curso (paginas, diapositivas, secciones)
- * Contenido basado en plugins con interacción drag and drop.
-    * Imagen
-    * Texto
-    * Vídeo
-    * Mapa
-    * Tabla
+Online e-learning authoring tool
+ * Tree course content structure (pages, slides, sections)
+ * Plugin-based content with drag-and-drop interaction
+    * Image
+    * Text
+    * Video
+    * Maps
+    * Table
     * Web
- * Plugins enriquecidos que permiten enlazar a distintas vistas del curso.
- * Exportación a SCORM y HTML
+ * Enriched plugins that allow links between different course sections.
+ * Export to SCORM and HTML app.
 

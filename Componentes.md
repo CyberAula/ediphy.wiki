@@ -1,254 +1,252 @@
-A continuación, se va a hacer una pequeña reseña de todos los componentes creados y la relación entre ellos.
-
+Next, we will talk about all the created components and the relationship among them. Click on the code icon of each of them in order to explore their detailed props.
 ## Editor
-Componentes que pertenecen al editor
+Components that belong to the editor
 ### Containers
-Componentes principales que contienen a todos los demás
+Container components that display other components
 ##### DaliApp
-Es el componente principal, padre del resto y el único que implementa las funcionalidades de Redux. Es de destacar su método **componentDidMount** ya que la mayoría de los eventos de la API se escuchan o lanzan desde este componente y es en esta función donde se registra eso. Por ejemplo, es el que hace que se carguen los plugins o el que escucha el evento de **render** y en función de los detalles lanza la acción de **UPDATE_BOX** o la de **ADD_BOX** realizando un procesamiento previo. También escucha el evento de **getPluginsInView** y devuelve, en función de lo especificado, los plugins en la vista actual o en la dada y todos o sólo los que han registrado un alias.
-
-Parte del procesamiento mencionado anteriormente que hace al recibir el evento de **render** es asignar los identificadores a los plugins si no los tuvieran ya o la altura especificada en el estado. También es aquí donde se reconoce si se desea que el plugin contenga otros por defecto y si es el caso, lo hace.
+It is the main component, ancestor of the rest of them and the only one that implements Redux's functions. It is worth noting its method **componentDidMount**, where the majority of the API events are handled. For instance, in this method plugins are loaded and updated after the user's interaction.
 
 ##### DevTools
-Herramientas de desarrollador para Redux, aparecen como una barra lateral colapsable. En ella aparceen todas las acciones lanzadas y el estado tras aplicar cada acción.
-Se puede consultar su documentación [aquí](https://github.com/gaearon/redux-devtools);
+Redux developer tools. This component appears as a collapsible sidebar. It displays all the thrown actions and the state after each one if them.
+Its docs can be found [here](https://github.com/gaearon/redux-devtools);
 
 ##### ReduxProvider
-Es el componente raíz, donde se declara DaliApp y se conecta con Redux. También aquí se define el estado inciial de la aplicación.
+It is the root component where `DaliApp` is declared and the connection with Redux is made. Also, here is where the application's initial state is defined
 
 ### Components
-Componentes específicos
+Specific components
 #### Autosave
 ##### AutoSave
-Componente que se encarga de gestionar el autoguardado periódico del estado de la aplicación.
+It handles the periodic automatic saving of the user's changes in the remote server.
 <!-- AutoSave -->
 
 #### Canvas
-Componentes que se encargan de mostrar el contenido del curso
-<!-- Canvas -->
+Components that display the course content
 
 ##### DaliCanvas
-Representa el espacio donde se sitúa el contenido de la vista seleccionada.
-Se encarga de decidir si se pinta un `DaliCanvasSli` o `DaliCanvasDoc`.
+Represents the space where the content of the chosen view is displayed.
+It decides whether it renders a `DaliCanvasSli` or a `DaliCanvasDoc`.
 <!-- DaliCanvas -->
 
 ##### DaliCanvasDoc
-Se trata de un canvas para páginas de tipo documento. Consta de un `DaliBoxSortable` en el que se colocan todos los `DaliBox` según el estado de la aplicación.
+It is a canvas for document pages. It has a `DaliBoxSortable` where all the `DaliBox`  plugins are displayed.
 <!-- DaliCanvasDoc -->
 
 ##### DaliCanvasSli
-Se trata de un canvas para páginas de tipo diapositiva. Es similar a `DaliCanvasDoc` pero mantiene la relación de aspecto y el contenido es flotante y escala con la página. Además, está preparado para recibir plugins, por lo que cuando se arrastra uno desde `PLuginRibbon`, se activa mostrando una ayuda visual.
+It is a canvas for slide pages. It is similar to `DaliCanvasDoc` but mantains the aspect ratio and it has floating content that scales with the page.
+Furthermore, it is prepared to receive plugins, so when plugins are dragged from  `PluginRibbon`, it activates by showing visual aid for you to drop it.
 <!-- DaliCanvasSli -->
 
 ##### DaliHeader
-Muestra el título asignado a la vista seleccionada de manera automática (si se cambia el nombre de la vista, esto se verá reflejado aquí) y permite mostrar además el título del curso, subtítulo, nº de página, etc
+It shows the title of the current view. It has a title by default, but the user is encouraged to change it. In this component, one can also show the course title, subtitle, page number, etc.
 <!-- DaliHeader -->
 
 ##### CVInfo
-En una vista contenida, muestra información sobre su procedencia: página, plugin, marca, etc.
+In a contained view, it shows information regarding its origin: page, plugin, mark
 <!-- CVInfo -->
 
 ##### DaliBoxSortable
-Es un tipo de `DaliBox` especial (en el estado apenas se puede diferenciar de una normal) que se añade de manera automática cuando se crea un documento. No puede moverse ni cambiarse de tamaño, se situa al principio de la vista, ocupa todo el ancho disponible y va creciendo en función del contenido. Además tiene unos contenedores de plugins (**sortableContainer**) que se pueden reordenar entre si (de ahí el nombre). El objetivo de todo esto es crear la ilusión de estar trabajando con un documento, ya que todo el contenido va creciendo hacia abajo pero permite ciertas facilidades, ya que por ejemplo si se quisiera crear una lista de ejercicios, posicionarlos todos de manera absoluta (usando el sistema de cajas flotantes) sería algo tedioso y en caso de querer hacer algún cambio, ya sea de contenido o de posición, habría que mover el resto. Dentro de si puede contener `DaliBox`.
-También está preparado para recibir plugins de `PluginRibbon`, pero aquí el caso es más complejo que en `DaliCanvasSli` ya que pueden recibir tanto el propio `DaliBoxSortable`, como el **sortableContainer** (cualquiera de las celdas definidas) y también ha de estar preparado para permitir el intercambio de una celda a otra dentro de un mismo **sortableContainer** de un `DaliBox` mediante el sistema de arrastrar y soltar.
+It is a special kind of `DaliBox` (in the state one can barely differentiate them) that is automatically added when a document is created. It cannot be moved or resized. It is placed at the top of the view, occupying all the available width and growing downwards when content is place inside. Also, each cell is a plugin container (**sortableContainer**) that can be reordered. The goal is creating the illusion of working with a document, since all the content grows towards the bottom oh the page.
+It is also prepared to receive plugins from `PluginRibbon`, which then turn into `DaliBox`. This case is more complex than `DaliCanvasSli`, since any of the cells (**sortableContainer**) can receive plugins from the ribbon or from another cell.
 <!-- DaliBoxSortable -->
 
 ##### DaliBox
-Es el componente principal y el más complejo con diferencia. Es el que se encarga de pintar la plantilla de un plugin y por tanto tiene muchas partes condicionadas al tipo de plugin. Por ejemplo, si se usa texto, se encarga de crear, mostrar y ocultar cuando debe la instancia de CKEditor asignada, además del espacio de trabajo. También tiene toda la lógica de la aplicación para permitir que se pueda cambiar de posición o de tamaño arrastrando o de mantener la relación de aspecto del plugin.
-
-Por si no fuera suficiente, debido a la posibilidad de crear plugins dentro de plugins, tiene que ser capaz de crear dentro de si un contenido que no sabe cuál es. Esto se consigue gracias al método **renderChildren** que recorre el JSON devuelto de la plantilla del plugin, creando los elementos HTML que corresponda, y cuando se encuentra con un `<plugin />`, crea un `PluginPlaceholder` que recibe todas las "props" necesarias.
+It is the most important and complex component by far. It is in charge of rendering the plugin template and thus there are lots of parts conditioned to the plugin type. For instance, if the plugin is a text plugin, it needs to handle the instance of CKEditor when editing. Also, it holds all the logic of the application in order to allow changes in position or size.
+<!-- Por si no fuera suficiente, debido a la posibilidad de crear plugins dentro de plugins, tiene que ser capaz de crear dentro de si un contenido que no sabe cuál es. Esto se consigue gracias al método **renderChildren** que recorre el JSON devuelto de la plantilla del plugin, creando los elementos HTML que corresponda, y cuando se encuentra con un `<plugin />`, crea un `PluginPlaceholder` que recibe todas las "props" necesarias.-->
 <!-- DaliBox -->
 
 ##### PluginPlaceholder
-Se encarga de pintar dentro de un `DaliBox` los `DaliBox` correspondientes siguiendo el mismo sistema de filas y columnas usado en los **sortableContainer** de `DaliBoxSortable` (de hecho, un `PluginPlaceholder` se crea a partir de la propiedad **sortableContainers** del `DaliBox` padre, tal y como se indica en el estado de la aplicación). En estos momentos se encuentra en desuso.
+It is in charge of painting `DaliBox` inside other `DaliBox` whenever there is a plugin inside another plugin, following the same cell system as in **sortableContainers** in  `DaliBoxSortable`. As of now, it is not being used by any of the available plugins.
 <!-- PluginPlaceholder -->
 
 ##### DaliShortcuts
-Se trata de un menú flotante que permite editar de forma más rápida y conveniente la `DaliBox` seleccionada. Al ser flotante debe recalcular su posición cada vez que una caja se mueve o se redimensiona la pantalla.
+It is a floating menu that provides shortcuts for editing in a faster and more conveninet way the selected `DaliBox`. Since it is a floating component, it must recalculate its position every time a box is moved or resized.
 <!-- DaliShortcuts -->
 
 #### Carrousel
-Componentes que se encargan de la navegación del curso
-
+Components that are in charge of the course navigation
 ##### DaliCarrousel
-Situado a la izquierda, es el menú de navegación para cambiar entre distintas vistas. Puede replegarse si se desea.
+Placed at the left of the screen, it is a navigation menu for switching among the different views. It can be hidden.
 <!-- DaliCarrousel -->
 
 ##### CarrouselList
-Hijo de `DaliCarrousel`, por el momento es la única manera de mostrar las vistas, como si fueran un índice. Contiene los controles para añadirlas o borrarlas y lo que hace es, leyendo del estado de la aplicación, generar recursivamente las páginas y componentes `Section` (donde corresponda una sección).
+Child of `DaliCarrousel`. It displays the course content as a tree list. It has controls for adding new views and deleting the existing ones. List elements can be moved around in order to change the course structure.
 <!-- CarrouselList -->
 
 ##### Section
-Muestra todas las vistas que dependen de la sección correspondiente en el estado y permite minimizarlas o maximizarlas.
+It shows the section name in the index and all the views that hang from that section. It can be collapsed or expanded.
 <!-- Section -->
 
 ##### DaliIndexTitle
-Se trata de los títulos de cada element del índice, que al hacer doble clcik se pueden editar in situ.
+It shows the title of each element in the index allowing for an  in-place edition by double-clicking it.
 <!-- DaliIndexTitle -->
 
 #### Common
-Componentes genéricos que se usan en todo el proyecto
-
+Generic components that are used throughout the whole project
 ##### Alert
-Sistema personalizado de alertas, configurable para poder prescindir de las alertas, prompts y confirms del navegador.
+Custom alert system. It is configurable so it can replace the browser default alert system (prompt, alert, confirm...)
 <!-- Alert -->
 
 ##### ColorPicker
-Selector customizado de colores que permite también seleccionar niveles de transparencia
+Custom color picker that allows for alpha transparency selection too.
 <!-- ColorPicker -->
 
 ##### FileInput
-Componente que renderiza una zona para poder arrastrar ficheros desde el ordenador del usuario.
+It renders an area for dropping files from the user's computer and uploading them.
 <!-- FileInput -->
 
 #### Navbar
-Barra de navegación superior
+Top navigation bar
 <!-- Navbar -->
 
 ##### DaliNavBar
-Es la barra que se encuentra en la parte superior. Contiene una serie de botones básicos (previsualizar, guardar, importar, etc.) y un selector de plugins por categoría. En función de lo seleccionado, `PluginRibbon` mostrará unos u otros.
+It is the bar placed at the top of the page. It contains a series of basic buttons (preview, save, import, etc...) and a plugin selector by category. Depending on the category selected, `PluginRibbon`  will display a different set of plugins.
 <!-- DaliNavBar -->
 
 ##### PluginRibbon
-Situado debajo de `DaliNavBar`, muestra los plugins que existen en la categoría seleccionada. Estos son añadidos usando un sistema de arrastrar y soltar.
+It is placed below `DaliNavBar`. It shows the plugins that exist in the selected category. They can be dragged to the canvas in order to create a new instance of a plugin.
 <!-- PluginRibbon -->
+
+##### GlobalConfig
+Global Course configuration modal
+<!-- GlobalConfig -->
+
 
 #### Plugin config modal
 
 ##### PluginConfigModal
-Es el modal encargado de mostrar lo que se indique en la plantilla de configuración de un plugin (si es que se especifica que lo necesite).
-
+It is a modal view in charge of showing what is specified in the plugin configuration template (if it has one)
 #### Toolbar
 
 ##### PluginToolbar
-Situado a la derecha, es el componente encargado de pintar la barra de herramientas correspondiente al plugin seleccionado. Es relativamente complejo ya que la configuración de las barras de herramientas de los plugins así lo permite y además crea una serie de botones de manera automática en función de la configuración (por ejemplo, el botón de "Editar texto" si el plugin declaró que lo necesitaba).
+Placed at the right, it is the component in charge of painting the toolbar corresponding to the plugin or page selected.
+It is rather complex, since the toolbar configuration for the plugins allows for it. Also, it automatically creates a series of buttons and panels in line with the specified configuration.
 <!-- PluginToolbar -->
 
 ##### GridConfigurator
-Componente que se incluye de manera automática por cada contenedor de un `DaliBoxSortable`. Permite configurar el número y la distribución de columnas de manera porcentual y el número y distribución de filas por cada columna.
+Component automatycally included for each container in the toolbar of a `DaliBoxSortable`. It allows the user to configura the number and distribution of the cells of the container.
 <!-- GridConfigurator -->
 
 ##### RadioButtonFormGroup
-Tipo de input radio que muestra botones con *material-icons* como labels.
+Radio input that displays buttons with *material-icons* as labels.
 <!-- RadioButtonFormGroup -->
 
 #### Rich plugins
-Componentes de apoyo a los plugins enriquecidos (con marcas que enlazan a vistas oontenidas, otras secciones o URLs externas)
+Support components for enriched plugins (with marks that link to other views, sections or external URLs)
 
 ##### ContainedCanvas
-Es igual que `DaliCanvas` pero para vistas contenidas. Una vista contenida sólo puede enlazarse desde una marca de un plugin enriquecido, es algo parecido a una ventana emergente que se superpone al contenido inicial.
+The same as `DaliCanvas` but for contained views. A contained view can only be accessed through a mark in a rich plugin. It is kind of like a popup window that overlaps the main content.
 <!-- ContainedCanvas -->
 
 ##### MarkCreator
-Superpone un *overlay* para poder arrastrar desde `DaliShortcuts` una marca a un `DaliBox` de un plugin enriquecido.
+It creates an *overlay* for dragging a mark from `DaliShortcuts` to its corresponding `DaliBox`.
 <!-- MarkCreator -->
 
 ##### MarkEditor
-Es similar a `MarkCreator`, pero en este caso se trata de un wrapper para las marcas que hay que incluír en la definición del plugin. Él se encarga de crear un overlay cuando se arrastra una marca para editarla.
+It is similar to `MarkCreator`, but in this case it is a wrapper for marks that is mandatory to include in the rich plugin definition in order for them to be draggable.
 <!-- MarkEditor -->
 
 ##### MarksList
-Muestra la lista de marcas en la `PluginToolbar`
+It shows the mark list in the `PluginToolbar`
 <!-- MarksList -->
 
 ##### RichMarksModal
-Modal que permite editar el comportamientoo, nombre, posición y color de las marcas.
+Modal view that allows changes to be made to the behavior, position and color of the marks.
 <!-- RichMarksModal -->
 
 #### Server feedback
 ##### ServerFeedback
-Consiste en una alerta para mostrar el estado del servidor remoto al abrir/guardar un curso.
+It is an alert popup that shows the remote server status when imoprting/saving a course manually.
 <!-- ServerFeedback -->
 
 
 #### Vish provider
-VISH es el predecesor de Dalí, en el que nos apoyamos para la gestión de cuentas de usuario, guardar cursos, etc. En este directorio se encuentran los componentes que permiten esta integración.
+VISH is the platform upon which Dalí is based, and in which we rely for crating user accounts, saving course information, etc... In this directory, one can find the components that allow for this integration.
 
 ##### VishProvider
-Botón en la toolbar para acceder a recursos de VISH
+Toolbar button for accessing the resources in VISH
 <!-- _VishProvider -->
 
 ##### VishSearcherModal
-Modal para buscar recursoss ya existentes en VISH
+Modal for searching existing resources in VISH
 <!-- _VishSearcherModal -->
 ##### VishUploaderModal
-Modal para subir recursos propios a VISH para poder utilizarlos en el curso
+Modal for uploading user resources to VISH in order to include them in the course
 <!-- _VishUploaderModal -->
 
 ## Visor
 ### Containers
-Componentes contenedores del visor
+Container components of the Viewer
 
 ##### Visor
-Es el modal que muestra el visor dentro del editor. Contiene un iframe que muestra la aplicación React del visor.
+Modal that shows the Viewer inside the editor. It contains an iframe that shows the Viewer's own React application
 <!-- Visor -->
 
 ##### EditorVisor
 Es el componente raíz de la aplicación del visor. Es el equivalente a DaliApp en el visor.
-
+It is the root component of the Viewer; the equivalent to `DaliApp` in the Editor.
 ### Components
-Componentes específicos del visor
+Viewer's specific components
 
 #### Canvas
 Contiene los componentes equivalentes al canvas del editor pero adaptados al visor.
+It contains similar components to the Editor's canvas that have been adapter to the Viewer.
 <!-- Canvas -->
 
 ##### CanvasVisor
-Similar al canvas del editor (`DaliCanvas`), este componente muestra el contenido del curso, sólo que en modo "solo lectura" ya que, como su propio nombre indica, el visor es solo para visualización.
+Similar to the Editor's Canvas (`DaliCanvas`), this component displays the course content in read-only mode.
 <!-- CanvasVisor -->
 
 ##### CanvasVisorDoc
-Equivalente a `DaliCanvasDoc`.
+Equivalent to `DaliCanvasDoc`.
 <!-- CanvasVisorDoc -->
 
 ##### CanvasVisorSli
-Equivalente a `DaliCanvasSli`.
+Equivalent to `DaliCanvasSli`.
 <!-- CanvasVisorSli -->
 
 ##### BoxSortableVisor
-Equivalente a `DaliBoxSortable`.
+Equivalent to `DaliBoxSortable`.
 <!-- BoxSortableVisor -->
 
 ##### BoxVisor
-Equivalente a `DaliBox`.
+Equivalent to `DaliBox`.
 <!-- BoxVisor -->
 
 ##### ContainedCanvasVisor
-Equivalente a `ContainedCanvas`.
+Equivalent to `ContainedCanvas`.
 <!-- ContainedCanvasVisor -->
 
 ##### HeaderVisor
-Equivalente a `DaliHeader`.
+Equivalent to `DaliHeader`.
 <!-- HeaderVisor -->
 
 ##### PluginPlaceholderVisor
-Equivalente a `PluginPlaceholder`.
+Equivalent to `PluginPlaceholder`.
 <!-- PluginPlaceholderVisor -->
 
 #### Navigation
-Contiene los componentes para navegar por el contenido del curso
+It contains the components to navigate through the course content in the Viewer.
 
 ##### SideNavVisor
-Barra lateral de navegación. Equivalente a `CarrouselList` pero sin botones de edición.
+Sidebar navigation bar. Equivalent to `CarrouselList` but withour edition buttons.
 <!-- SideNavVisor -->
 
 ##### VisorNavSection
-Equivalente a `Section`.
+Equivalent to `Section`.
 <!-- VisorNavSection -->
 
 ##### VisorPlayer
-Botones para navegar por el curso como si fuese un *slideshow*.
+Buttons to navigate through the course as it were a *slideshow*.
 <!-- VisorPlayer -->
 
 #### SCORM
-Integración de SCORM en en curso. Dalí Editor presenta la opción de exportar los cursos creados en formato [SCORM](https://www.easy-lms.com/es/ayuda/centro-de-conocimiento-lms/que-es-scorm/item10195), el estándar más famoso de e-Learning.
-En las próximas versiones introduciremos plugins de ejercicios puntuables, lo que dará más sentido al uso de este estándar. Mientras tanto, nuestra forma de puntuar es mediante la monitorización del número de páginas que ha leido el "alumno".
-
-Puedes probar los cursos exportados en cualquier LMS que implemente SCORM, como [Moodle](http://demo.moodle.net) o [SCORM Cloud](https://cloud.scorm.com/).
-
-Gran parte de la configuración necesaria para un curso SCORM se incluye en la **Configuración Global** del curso.
+Integration with SCORM. Dalí provides the option of exporting the created courses in [SCORM](https://www.easy-lms.com/es/ayuda/centro-de-conocimiento-lms/que-es-scorm/item10195), the most well-known e-Learning format.
+In the following releases we will introduce scorable exercises and the use of SCORM will make more sense. Meanwhile, our scoring method is through monitoring the number of pages read by the student
+You can try the exported courses in any LMS that implements SCORM, such as  [Moodle](http://demo.moodle.net) or [SCORM Cloud](https://cloud.scorm.com/).
+Most of the necessary configutation for a SCORM course is included in the course's **Global Configuration**.
 
 
 ##### ScormComponent
-Componente invisible que se encarga de interactuar con la API de SCORM.
+Invisible component that handles the SCORM Integration
 <!-- ScormComponent -->
