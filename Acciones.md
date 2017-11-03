@@ -1,84 +1,83 @@
+As seen before, actions are simple objects with a unique identifier and can contain a payload property.
+i.e.:**` {type: ADD_BOX, payload: {ids, type,  draggable, resizable, content, toolbar, config, state, initialParams}}`**
 
+In the following table there is a summary of actions:
 
-Como ya se ha visto antes, las acciones son simples objetos que tienen un identificador único y pueden contener una propiedad que actúa como carga ("payload") .
-Ejemplo: **` {type: ADD_BOX, payload: {ids, type,  draggable, resizable, content, toolbar, config, state, initialParams}}`**
-En la siguiente tabla se muestra el resumen de acciones:
-
-|Tipo|Payload|Función|Descripción|
+|Type|Payload|Function|Description|
 |---  |--- |--- |---  |
-|ADD_BOX| `{ids, draggable, resizable, content, toolbar, config, state, initialParams}`  | addBox | Añade un `DaliBox`.|
-|ADD_NAV_ITEM| `{ id, name, parent, type, position, hasContent }` | addNavItem | Añade una vista.|
-|ADD_RICH_MARK| `{ parent, mark, state }` | addRichMark | Añade una marca.|
-|CHANGE_COLS| `{id, parent, distribution, boxesAffected}` | changeCols | Cambia la distribución de columnas en un `SortableContainer`.|
-|CHANGE_CONTAINED_VIEW_NAME| `{id, title}` | changeContainedViewName | Renombra una vista contenida.|
-|CHANGE_GLOBAL_CONFIG| `{prop, value}` | changeGlobalConfig | Edita la configuración global.|
-|CHANGE_NAV_ITEM_NAME| `{id, title}` | changeNavItemName | Renombra una vista.|
-|CHANGE_ROWS| `{id, parent, column, distribution, boxesAffected}` | changeRows | Cambia la distribución de filas en una columna dada de un `SortableContainer`.|
-|CHANGE_SORTABLE_PROPS| `{id, parent, prop, value}` | changeSortableProps | Actualiza el estado de un `DaliBoxSortable`.|
-|CHANGE_UNIT_NUMBER| `{id, value}` | changeUnitNumber | Cambia el numero de unidad de una vista.|
-|DELETE_BOX| `{id, parent, container, children}` | deleteBox | Borra un `DaliBox`.|
-|DELETE_CONTAINED_VIEW| `{ids, boxes, parent}` | deleteContainedView | Borra una vista contenida.|
-|DELETE_NAV_ITEM| `{ ids, parent, boxes, containedViews, linkedBoxes }` | deleteNavItem | Borra una vista.|
-|DELETE_SORTABLE_CONTAINER| `{ ids parent, children }` | deleteSortableContainer | Borra un `SortableContainer`.|
-|DROP_BOX| `{ id, row, col }` | dropBox | Suelta caja en una celda de un `DaliBoxSortable`.|
-|EDIT_RICH_MARK| `{ parent, state, mark, oldConnection, newConnection }` | editRichMark | Edita una marca.|
-|EXPAND_NAV_ITEM| `{id, value}` | expandNavItem | Expande una sección.|
-|FETCH_VISH_RESOURCES_SUCCESS| `{result}` | fetchVishResourcesSuccess | Resultado de importar recursos de VISH.|
-|IMPORT_STATE| `{state}`| importState | Importa estado.
-|INDEX_SELECT| `{id}` | selectIndex | Selecciona una vista/vista contenida para editarla en el índice.
-|MOVE_BOX| `{id, x, y, position, parent, container}` | moveBox | Asigna una nueva posición a un `DaliBox`.
-|REORDER_BOXES| `{ parent, container, order }` | reorderBoxes | Reordena las cajas dentro de un mismo parent.|
-|REORDER_SORTABLE_CONTAINER| `{ ids, parent }` | reorderSortableContainer | Reordena las distintas filas de un `DaliBoxSortable`.|
-|REORDER_NAV_ITEM| `{ id, newParent, oldParent, idsInOrder, childrenInOrder }` | reorderNavItem | Reordena las vistas (se pueden cambiar las relaciones de parentesco).|
-|RESIZE_BOX| `{ id, widthButton, heightButton }` | resizeBox  | Cambia el tamaño de un `DaliBox`).|
-|RESIZE_SORTABLE_CONTAINER| `{id, parent, height}` | resizeSortableContainer | Cambia el tamaño de un `SortableContainer`.|
-|SELECT_BOX| `{id}` | selectBox | selecciona un `DaliBox`.|
-|SELECT_CONTAINED_VIEW| `{id}` | selectContainedView | Selecciona una vista contenida.|
-|SELECT_NAV_ITEM| `{id}` | selectNavItem | Selecciona una vista.|
-|SET_BUSY| `{value, msg}` | setBusy | Servidor ocupado.|
-|TOGGLE_TEXT_EDITOR| `{caller, value}` | toggleTextEditor | Activa la edición de texto de un `DaliBox`.|
-|UPDATE_BOX| `{id, content, toolbar, state}` | updateBox | Actualiza el contenido de un `DaliBox`. |
-|UPDATE_TOOLBAR| `{id, tab, accordions, name, value}` | updateToolbar | Actualiza la barra de herramientas, ya sea porque cambia la distribución de botones o alguno de sus valores.|
-|UPLOAD_IMAGE| `{url}` | uploadImage | Sube una imagen.|
-|VERTICALLY_ALIGN_BOX| `{id, verticalAlign}` | verticallyAlignBox | Alínea [verticalmente](https://www.w3schools.com/cssref/pr_pos_vertical-align.asp) una `DaliBox`. |
+|ADD_BOX| `{ids, draggable, resizable, content, toolbar, config, state, initialParams}`  | addBox | Adds a `DaliBox`.|
+|ADD_NAV_ITEM| `{ id, name, parent, type, position, hasContent }` | addNavItem | Adds a view.|
+|ADD_RICH_MARK| `{ parent, mark, state }` | addRichMark | Adds a mark.|
+|CHANGE_COLS| `{id, parent, distribution, boxesAffected}` | changeCols | Changes column distribution in a `SortableContainer`.|
+|CHANGE_CONTAINED_VIEW_NAME| `{id, title}` | changeContainedViewName | Renames a contained view.|
+|CHANGE_GLOBAL_CONFIG| `{prop, value}` | changeGlobalConfig | Edits the global config.|
+|CHANGE_NAV_ITEM_NAME| `{id, title}` | changeNavItemName | Renames a view.|
+|CHANGE_ROWS| `{id, parent, column, distribution, boxesAffected}` | changeRows | Changes rows distribution in a column from a `SortableContainer`.|
+|CHANGE_SORTABLE_PROPS| `{id, parent, prop, value}` | changeSortableProps | Updates state of a `DaliBoxSortable`.|
+|CHANGE_UNIT_NUMBER| `{id, value}` | changeUnitNumber | Changes unit number of a view.|
+|DELETE_BOX| `{id, parent, container, children}` | deleteBox | Deletes a `DaliBox`.|
+|DELETE_CONTAINED_VIEW| `{ids, boxes, parent}` | deleteContainedView | Deletes a contained view.|
+|DELETE_NAV_ITEM| `{ ids, parent, boxes, containedViews, linkedBoxes }` | deleteNavItem | Deletes a view.|
+|DELETE_SORTABLE_CONTAINER| `{ ids parent, children }` | deleteSortableContainer | Deletes a `SortableContainer`.|
+|DROP_BOX| `{ id, row, col }` | dropBox | Drops a box in a cell of `DaliBoxSortable`.|
+|EDIT_RICH_MARK| `{ parent, state, mark, oldConnection, newConnection }` | editRichMark | Edits a mark.|
+|EXPAND_NAV_ITEM| `{id, value}` | expandNavItem | Expands a section.|
+|FETCH_VISH_RESOURCES_SUCCESS| `{result}` | fetchVishResourcesSuccess | Result from importing a resource from VISH.|
+|IMPORT_STATE| `{state}`| importState | Imports redux state.
+|INDEX_SELECT| `{id}` | selectIndex | Selects a view/contained view to edit it in the index.
+|MOVE_BOX| `{id, x, y, position, parent, container}` | moveBox | Assigns a new position to a `DaliBox`.
+|REORDER_BOXES| `{ parent, container, order }` | reorderBoxes | Reorders boxes inside the same parent.|
+|REORDER_SORTABLE_CONTAINER| `{ ids, parent }` | reorderSortableContainer | Reorders diferent rows inside a `DaliBoxSortable`.|
+|REORDER_NAV_ITEM| `{ id, newParent, oldParent, idsInOrder, childrenInOrder }` | reorderNavItem | Reorders views (parent relationships can be changed here).|
+|RESIZE_BOX| `{ id, widthButton, heightButton }` | resizeBox  | Changes size of a `DaliBox`).|
+|RESIZE_SORTABLE_CONTAINER| `{id, parent, height}` | resizeSortableContainer | Changes size of a `SortableContainer`.|
+|SELECT_BOX| `{id}` | selectBox | Selects a `DaliBox`.|
+|SELECT_CONTAINED_VIEW| `{id}` | selectContainedView | Selects a contained view.|
+|SELECT_NAV_ITEM| `{id}` | selectNavItem | Selects a view.|
+|SET_BUSY| `{value, msg}` | setBusy | Sets server state to show to the user.|
+|TOGGLE_TEXT_EDITOR| `{caller, value}` | toggleTextEditor | Set text edition to a `DaliBox`.|
+|UPDATE_BOX| `{id, content, toolbar, state}` | updateBox | Updates `DaliBox` content. |
+|UPDATE_TOOLBAR| `{id, tab, accordions, name, value}` | updateToolbar | Updates toolbar, either because of the buttons arrangement or any of its values.|
+|UPLOAD_IMAGE| `{url}` | uploadImage | Uploads an image.|
+|VERTICALLY_ALIGN_BOX| `{id, verticalAlign}` | verticallyAlignBox | Aligns [vertically](https://www.w3schools.com/cssref/pr_pos_vertical-align.asp) a `DaliBox`. |
 
 
-A continuación se presenta la lista detallada de los tipos ("type") de acciones usadas en el proyecto y una tabla con las propiedades de la carga ("payload"), junto con una breve descripción:
+The following table shows a detailed list of "types" of the actions used in the project and a table with the different payloads with a brief description:
 
 - **ADD_BOX**
-	* **Descripción**: Crea una `DaliBox` o una `DaliBoxSortable`.
-    * **Uso**: ``{type: ADD_BOX, payload: {ids, draggable, resizable, content, toolbar, config, state, initialParams}``
+	* **Description**: Creates a `DaliBox` or a `DaliBoxSortable`.
+    * **Use**: ``{type: ADD_BOX, payload: {ids, draggable, resizable, content, toolbar, config, state, initialParams}``
     
-        |Propiedad | Descripción | Ejemplo|
+        |Property | Description | Example|
         |---  |---  |--- |
-        |ids  | Identificadores únicos del `parent`, el `container` y la `DaliBox` en sí | `{id: "bo-1503570010369", parent: "bs-1497983247797", container: "sc-1503570010368"}`|
-        |draggable  | Valor booleano que indica si la nueva caja es arrastrable| `false` |
-        |resizable  | Valor booleano que indica si la nueva caja es redimensionable| `false` |
-        |content  | Contenido a renderizar por la caja. Se obtiene empleando la API de plugins. | ... |
-        |toolbar  | Barra de herramientas de la caja. Se obtiene empleando la API de plugins.| `main: {__name: "Main", accordions: {…}}` |
-        |config  | Configuración inicial del plugin.  Se obtiene empleando la API de plugins. | `{category: "image", displayName: "Imagen Básica", flavor: "react", icon: "image", ...}` |
-        |state  | Estado inicial de la caja. Se obtiene empleando la API de plugins. | `{url: "/images/placeholder.png"}` |
-        |initialParams  | Parámetros necesarios para configurar la caja. Se obtienen empleando la API de plugins | `{position: 'relative', row: undefined, col: undefined, width: "25%", isDefaultPlugin: false, height: 'auto'}` |
+        |ids  | Unique identifiers of the `parent`, the `container` and the `DaliBox` itself | `{id: "bo-1503570010369", parent: "bs-1497983247797", container: "sc-1503570010368"}`|
+        |draggable  | Boolean value that tells if new box is draggable| `false` |
+        |resizable  | Boolean value that tells if new box is resizable| `false` |
+        |content  | Content to render in the box. It is obtain through Plugins API. | ... |
+        |toolbar  | Box toolbar. It is obtained through plugin API.| `main: {__name: "Main", accordions: {…}}` |
+        |config  | Initial plugin config.  It is obtained through plugin API. | `{category: "image", displayName: "Imagen Básica", flavor: "react", icon: "image", ...}` |
+        |state  | Initial box state. It is obtained through plugin API. | `{url: "/images/placeholder.png"}` |
+        |initialParams  | Needed params to configure a box. It is obtained through plugin API. | `{position: 'relative', row: undefined, col: undefined, width: "25%", isDefaultPlugin: false, height: 'auto'}` |
 
         
 - **ADD_NAV_ITEM**
-	* **Descripción**: Añade una vista
+	* **Descripción**: Adds a view
     * **Uso**: ``{type: ADD_NAV_ITEM, payload: { id, name, parent, type, position, hasContent }}``
         
-        |Propiedad|Descripción| Ejemplo|
+        |Property |Description| Example|
         |---  |---  |--- |
-        |id  | Identificador único de la nueva vista | `pa-542293423423482` |
-        |name  | Nombre a mostrar de la nueva vista | `Página 1` |
-        |parent  |Vista inmediatamente superior | `0` (ninguna) |
-        |type  | Tipo de `NavItem`: `document`, `slide` o `section` | [] |
-        |position  |Posición que ocupa en el árbol de vistas| 1 |
-        |hasContent  | Si la vista podrá tener contenido | `true` |
+        |id  | Unique identifier of the new view | `pa-542293423423482` |
+        |name  | Name of the new view | `Página 1` |
+        |parent  | Inmediatly superior view | `0` (ninguna) |
+        |type  | Type of `NavItem`: `document`, `slide` or `section` | [] |
+        |position  | Position of the view tree | 1 |
+        |hasContent  | If view could have any content | `true` |
         
 - **ADD_RICH_MARK**
-	* **Descripción**: Añade una marca
+	* **Descripción**: Adds a mark
     * **Uso**: ``{type: ADD_RICH_MARK, payload: {parent, mark, state}}``
         
-        |Propiedad|Descripción| Ejemplo|
+        |Property |Description| Example|
         |---  |---  |--- |
         |parent  |Identificador único del `DaliBox` en la que se sitúa la marca| `bo-2726282760493` |
         |mark  | Información de la marca | { id: 'rm-123567890123', title: 'Nueva marca', connectMode: 'existing', connection: 'pa-9862763413223', displayMode: 'navigate', value: '45.4,34.3', color: '#333333'}` |
