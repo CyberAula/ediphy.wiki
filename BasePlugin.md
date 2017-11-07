@@ -1,4 +1,5 @@
 ## Sobre el nombre
+BasePlugin.js
 El archivo BasePlugin.js contiene la definición de `Dali.Plugin`, que supone una capa de abstracción sobre los plugins para facilitar al desarrollador su creación. Es por esto que el archivo se llama de este modo, porque es una especie de base para los plugins, y a partir de ahora, cuando se quiera hacer referencia a `Dali.Plugin`, se hará indistintamente de este modo o usando `BasePlugin`.
 
 ## Funcionalidad

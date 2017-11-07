@@ -61,349 +61,348 @@ The following table shows a detailed list of "types" of the actions used in the 
 
         
 - **ADD_NAV_ITEM**
-	* **Descripción**: Adds a view
-    * **Uso**: ``{type: ADD_NAV_ITEM, payload: { id, name, parent, type, position, hasContent }}``
+	* **Description**: Adds a view
+    * **Use**: ``{type: ADD_NAV_ITEM, payload: { id, name, parent, type, position, hasContent }}``
         
         |Property |Description| Example|
         |---  |---  |--- |
         |id  | Unique identifier of the new view | `pa-542293423423482` |
-        |name  | Name of the new view | `Página 1` |
-        |parent  | Inmediatly superior view | `0` (ninguna) |
+        |name  | Name of the new view | `Page 1` |
+        |parent  | First next view | `0` (ninguna) |
         |type  | Type of `NavItem`: `document`, `slide` or `section` | [] |
         |position  | Position of the view tree | 1 |
         |hasContent  | If view could have any content | `true` |
         
 - **ADD_RICH_MARK**
-	* **Descripción**: Adds a mark
-    * **Uso**: ``{type: ADD_RICH_MARK, payload: {parent, mark, state}}``
+	* **Description**: Adds a mark
+    * **Use**: ``{type: ADD_RICH_MARK, payload: {parent, mark, state}}``
         
         |Property |Description| Example|
         |---  |---  |--- |
-        |parent  |Identificador único del `DaliBox` en la que se sitúa la marca| `bo-2726282760493` |
-        |mark  | Información de la marca | { id: 'rm-123567890123', title: 'Nueva marca', connectMode: 'existing', connection: 'pa-9862763413223', displayMode: 'navigate', value: '45.4,34.3', color: '#333333'}` |
-        |state  |Nuevo estado de la `DaliBox` con las marcas actualizadas|`{url: '...', __ marks: { rm-123567890123: {...}}}`|
+        |parent  | Unique identifier `DaliBox` where mark is located| `bo-2726282760493` |
+        |mark  | Mark information | { id: 'rm-123567890123', title: 'New mark', connectMode: 'existing', connection: 'pa-9862763413223', displayMode: 'navigate', value: '45.4,34.3', color: '#333333'}` |
+        |state | New state of  `DaliBox` with update marks|`{url: '...', __ marks: { rm-123567890123: {...}}}`|
         
     ***En la propiedad `connection`, las marcas que enlacen con nuevas vistas contenidas deberán [Ver apartado de creación de marcas en Plugins Enriquecidos](https://github.com/ging/dali_editor/wiki/RichPlugins)
         
 - **CHANGE_COLS**
-	* **Descripción**: Cambia la distribución de columnas en un `SortableContainer`.
-    * **Uso**: ``{type: CHANGE_COLS, payload: {id, parent, distribution, boxesAffected}}``
+	* **Description**: Changes column distribution inside of a `SortableContainer`.
+    * **Use**: ``{type: CHANGE_COLS, payload: {id, parent, distribution, boxesAffected}}``
         
-        |Propiedad|Descripción| Ejemplo|
+        |Property |Description| Example|
         |---  |---  |--- |
-        |id  | Identificador unico del `SortableContainer` en edición | `sc-313456765342` |
-        |parent  | Identificador unico del `DaliBoxSortable` en edición | `bs-983456765342`|
-        |distribution  | Array de distribución de columnas | Dos columnas cada una 50% del ancho `[50,50]` |
-        |boxesAffected  | Las `DaliBox` en el mismo `SortableContainer`| `['bo-423423423', 'bo-1034934834']` |
+        |id  | Unique identifer of the `SortableContainer` when editing | `sc-313456765342` |
+        |parent  | Unique identifier of the `DaliBoxSortable` when editing | `bs-983456765342`|
+        |distribution  | Column array distribution | Two columns 50% wide each `[50,50]` |
+        |boxesAffected  | The `DaliBox` within the same `SortableContainer`| `['bo-423423423], 'bo-1034934834']` |
         
 - **CHANGE_CONTAINED_VIEW_NAME**
-	* **Descripción**: Cambia la distribución de filas en una columna dada de un `SortableContainer`.
-    * **Uso**: ``{type: CHANGE_CONTAINED_VIEW_NAME, payload: {id, title}}``
+	* **Description**: Change rows distribution in a  `SortableContainer`.
+    * **Use**: ``{type: CHANGE_CONTAINED_VIEW_NAME, payload: {id, title}}``
         
-        |Propiedad|Descripción| Ejemplo|
+        |Property |Description| Example|
         |---  |---  |--- |
-        |id  | Identificador único de la vista contenida a renombrar | `cv-453845734857839`  |
-        |title  |Nuevo nombre | `Mi vista contenida` |
+        |id  | Unique identifier of the contained View to be renamed | `cv-453845734857839`  |
+        |title  | New name | `Mi vista contenida` |
         
 - **CHANGE_GLOBAL_CONFIG**
-	* **Descripción**: Edita la configuración global.
-    * **Uso**: ``{type: CHANGE_GLOBAL_CONFIG, payload: {prop, value}}``
+	* **Description**: Edits global configuration.
+    * **Use**: ``{type: CHANGE_GLOBAL_CONFIG, payload: {prop, value}}``
         
-        |Propiedad|Descripción| Ejemplo|
+        |Property |Description| Example|
         |---  |---  |--- |
-        |prop  | Propiedad global que se desea modificar | `title` |
-        |value  |Nuevo valor de la propiedad | `Curso de programación` |
+        |prop  | Global property to be changed | `title` |
+        |value  | New property value | `Curso de programación` |
         
-      ***En la [página de GlobalConfig](https://github.com/ging/dali_editor/wiki/GlobalConfig) se pueden ver todas las propiedades disponibles.
+      ***In the [GlobalConfig page](https://github.com/ging/dali_editor/wiki/GlobalConfig) all properties can be seen.
       
-      ***Si deseamos modificar todo el estado de una vez, podemos pasar como `prop` `"STATE"` y como `value`, el nuevo estado completo.
+      ***If we want to modify the whole state in one time, we can pass `prop` `"STATE"` and as `value`, the new complete state.
         
 - **CHANGE_NAV_ITEM_NAME**
-	* **Descripción**: Renombra una vista contenida
-    * **Uso**: ``{type: CHANGE_NAV_ITEM_NAME, payload: {id, title}}``
+	* **Description**: Rename contained view
+    * **Use**: ``{type: CHANGE_NAV_ITEM_NAME, payload: {id, title}}``
         
-        |Propiedad|Descripción| Ejemplo|
+        |Property |Description| Example|
         |---  |---  |--- |
-        |id  | Identificador único de la vista a renombrar | `pa-453845734857839`  |
-        |title  |Nuevo nombre | `Página 7` |
+        |id  | Unique identifier to be renamed | `pa-453845734857839`  |
+        |title  | New name | `Página 7` |
         
 - **CHANGE_ROWS**
-	* **Descripción**: Cambia la distribución de filas en una columna dada de un `SortableContainer`.
-    * **Uso**: ``{type: CHANGE_ROWS, payload: {id, parent, column, distribution, boxesAffected}}``
+	* **Description**: Cambia la distribución de filas en una columna dada de un `SortableContainer`.
+    * **Use**: ``{type: CHANGE_ROWS, payload: {id, parent, column, distribution, boxesAffected}}``
         
-        |Propiedad|Descripción| Ejemplo|
+        |Property |Description| Example|
         |---  |---  |--- |
-        |id  | Identificador unico del `SortableContainer` en edición | `sc-313456765342` |
-        |parent  | Identificador unico del `DaliBoxSortable` en edición | `bs-983456765342`|
-        |column  | Número de columna en el que se encuentran dichas filas | Primera columna `0` |
-        |distribution  | Array de distribución de filas | Dos filas cada una 50% del alto `[50,50]` |
-        |boxesAffected  | Las `DaliBox` en el mismo `SortableContainer`| `['bo-423423423', 'bo-1034934834']` |        
+        |id  | Unique identifier of `SortableContainer` when editing | `sc-313456765342` |
+        |parent  | Unique identifier of `DaliBoxSortable` when editing | `bs-983456765342`|
+        |column  | Column number where this rows are located | First column `0` |
+        |distribution  | Row distribution array | Two rows with 50% height `[50,50]` |
+        |boxesAffected  | The `DaliBox` in the same `SortableContainer`| `['bo-423423423', 'bo-1034934834']` |        
         
 - **CHANGE_SORTABLE_PROPS**
-	* **Descripción**: Actualiza el estado de un `DaliBoxSortable`.
-    * **Uso**: ``{type: CHANGE_SORTABLE_PROPS, payload: {id, parent, prop, value}}``
+	* **Description**: Updates `DaliBoxSortable` state.
+    * **Use**: ``{type: CHANGE_SORTABLE_PROPS, payload: {id, parent, prop, value}}``
         
-        |Propiedad|Descripción| Ejemplo|
+        |Property |Description| Example|
         |---  |---  |--- |
-        |id  | Identificador unico del `SortableContainer` en edición | `sc-313456765342` |
-        |parent  | Identificador unico del `DaliBoxSortable` en edición | `bs-983456765342`|
-        |prop  |Propiedad a modificar| `textAlign` |
-        |value  |Nuevo valor para esa propiedad| `left`|
+        |id  | Unique identifier of `SortableContainer` when editing | `sc-313456765342` |
+        |parent  | Unique identifier of `DaliBoxSortable` when editing | `bs-983456765342`|
+        |prop  |Property to be modified| `textAlign` |
+        |value  |New value for this property| `left`|
         
 - **CHANGE_UNIT_NUMBER**
-	* **Descripción**: Cambia el numero de unidad de una vista.
-    * **Uso**: ``{type: CHANGE_UNIT_NUMBER, payload: {id, value}}``
+	* **Description**: Changes unit number of a view.
+    * **Use**: ``{type: CHANGE_UNIT_NUMBER, payload: {id, value}}``
         
-        |Propiedad|Descripción| Ejemplo|
+        |Property |Description| Example|
         |---  |---  |--- |
-        |id  | Identificador único de la vista a modificar | `pa-453845734857839`  |
-        |value  |Nuevo valor de la unidad | `2` |
+        |id  | Unique identifier of the view to be modified | `pa-453845734857839`  |
+        |value  | New value of the unit | `2` |
 
 - **DELETE_BOX**
-	* **Descripción**: Borra un `DaliBox`.
-    * **Uso**: ``{type: DELETE_BOX, payload: {id, parent, container, children}}``
+	* **Description**: Deletes a `DaliBox`.
+    * **Use**: ``{type: DELETE_BOX, payload: {id, parent, container, children}}``
         
-        |Propiedad|Descripción| Ejemplo|
+        |Property |Description| Example|
         |---  |---  |--- |
-        |id  | Identificador único del `DaliBox` a eliminar | `bo-4343253665656` |
-        |parent  | Identificador único del padre de la `DaliBox`, puede ser un `DaliBoxSortable` o una vista del tipo `slide` | `bs-4564564564456` o `pa-3453453545654`| 
-        |container  |Identificador único del contenedor de la `DaliBox`, puede ser un `SortableContainer` ó 0 si es una caja flotante (en `slides`)| `0` ó `sc-55756755675` |
-        |children  | Descendientes de la `DaliBox`| [] |
+        |id  | Unique identifier of the `DaliBox` to be deletedd | `bo-4343253665656` |
+        |parent  | Unique identifier of the parnt of the `DaliBox`, can be `DaliBoxSortable` or a view of the type `slide` | `bs-4564564564456` o `pa-3453453545654`| 
+        |container  | Unique identifier of the `DaliBox`, can be a `SortableContainer` or 0 if a floating box (in `slides`)| `0` or `sc-55756755675` |
+        |children  | Descendants of a `DaliBox`| [] |
         
 - **DELETE_CONTAINED_VIEW**
-	* **Descripción**: Borra una vista contenida.
-    * **Uso**: ``{type: DELETE_CONTAINED_VIEW, payload: {ids, boxes, parent}}``
+	* **Description**: Deletes a contained view.
+    * **Use**: ``{type: DELETE_CONTAINED_VIEW, payload: {ids, boxes, parent}}``
         
-        |Propiedad|Descripción| Ejemplo|
+        |Property |Description| Example|
         |---  |---  |--- |
-        |ids  |Identificador único de la vista contenida |`cv-6756847835673673` |
-        |boxes  |Cajas de dicha vista contenida| `['bs-246525214562', 'bo-55645636345634', 'bo-75783686583568']` |
-        |parent  |`DaliBox` desde la que se enlaza a la vista contenida | `bo-54545345353` |
+        |ids  | Unique identifier of a contained view |`cv-6756847835673673` |
+        |boxes  |Boxes of the contained view| `['bs-246525214562', 'bo-55645636345634', 'bo-75783686583568']` |
+        |parent  |`DaliBox` where contained view is linked | `bo-54545345353` |
         
 - **DELETE_NAV_ITEM**
-	* **Descripción**: Borra una vista.
-    * **Uso**: ``{type: DELETE_NAV_ITEM, payload: { ids, parent, boxes, containedViews, linkedBoxes }}``
+	* **Description**: Deletes a view.
+    * **Use**: ``{type: DELETE_NAV_ITEM, payload: { ids, parent, boxes, containedViews, linkedBoxes }}``
         
-        |Propiedad|Descripción| Ejemplo|
+        |Property |Description| Example|
         |---  |---  |--- |
-        |ids  | Array con todas las vistas que serán eliminadas (la seleccionada en primera posición y todos sus descendientes)| `['se-575675674343', 'pa-5645645645654', 'pa-45465464522'` |
-        |parent  | La sección de la que es hija la vista a eliminar|  `0` si no es ninguna, `se-456456456456456` si es una sección|
-        |boxes  | Todas las cajas contenidas en las vistas eliminadas | `['bo-36565625633', 'bo-453645635634', 'bo-353453453453']` |
-        |containedViews  | Las vistas contenidas que dependen de alguna de las cajas eliminadas| `['cv-45645646456456', 'cv-64645645645645']` |
-        |linkedBoxes | Todas las cajas que enlazan a cualquiera de las vistas eliminadas| `['bo-34534534534534', 'bo-345345345345', 'bo-435345345434']` |
+        |ids  | Array with deleted view (selected in first position and all its descendants)| `['se-575675674343', 'pa-5645645645654', 'pa-45465464522'` |
+        |parent  | Parent element of the view is going to be deleted|  `0` if is not any, `se-456456456456456` if section|
+        |boxes  | All boxes contained in the deleted views | `['bo-36565625633', 'bo-453645635634', 'bo-353453453453']` |
+        |containedViews  | Contained views that depend from the deleted view | `['cv-45645646456456', 'cv-64645645645645']` |
+        |linkedBoxes | All boxes that like any of the deleted views | `['bo-34534534534534', 'bo-345345345345', 'bo-435345345434']` |
         
 
 - **DELETE_SORTABLE_CONTAINER**
-	* **Descripción**: Borra un `SortableContainer`.
-    * **Uso**: ``{type: DELETE_SORTABLE_CONTAINER, payload: { id, parent, children }}``
+	* **Description**: Deletes a `SortableContainer`.
+    * **Use**: ``{type: DELETE_SORTABLE_CONTAINER, payload: { id, parent, children }}``
         
-        |Propiedad|Descripción| Ejemplo|
+        |Property |Description| Example|
         |---  |---  |--- |
-        |id  | Identificador único del `SortableContainer` | `sc-35345345353453` |
-        |parent  | Identificador único del `DaliBoxSortable` del que depende el `SortableContainer` | `bs-3453453453345` |
-        |children  | Todas las `DaliBox`que cuelgan del contenedor |`['bo-234243243244', 'bo-3434534534534534', 'bo-67657575675675']` |
+        |id  | Unique identifier of the `SortableContainer` | `sc-35345345353453` |
+        |parent  | Unique identifier of the `DaliBoxSortable` that depends from the `SortableContainer` | `bs-3453453453345` |
+        |children  | Every `DaliBox` from this container |`['bo-234243243244', 'bo-3434534534534534', 'bo-67657575675675']` |
 
 - **DROP_BOX**
-	* **Descripción**: Suelta caja en una celda de un `DaliBoxSortable`.
-    * **Uso**: ``{type: DROP_BOX, payload: {id, row, col}}``
+	* **Description**: Drops a box within a `DaliBoxSortable`.
+    * **Use**: ``{type: DROP_BOX, payload: {id, row, col}}``
         
-        |Propiedad|Descripción| Ejemplo|
+        |Property |Description| Example|
         |---  |---  |--- |
-        |id  | Identificador único de la `DaliBox` movida | `bo-34534543534535` |
-        |row  | Número de fila destino| `1`|
-        |col  | Número de columna destino|`2` |
+        |id  | Unique identifier of the `DaliBox` moved | `bo-34534543534535` |
+        |row  | Number of the destination row| `1`|
+        |col  | Number of the destination column|`2` |
 
 
 - **EDIT_RICH_MARK**
-	* **Descripción**: Edita una marca.
-    * **Uso**: ``{type: EDIT_RICH_MARK, payload: { parent, state, mark, oldConnection, newConnection }}``
+	* **Description**: Edits a mark.
+    * **Use**: ``{type: EDIT_RICH_MARK, payload: { parent, state, mark, oldConnection, newConnection }}``
         
-        |Propiedad|Descripción| Ejemplo|
+        |Property |Description| Example|
         |---  |---  |--- |
-        |parent  | Identificador único de `DaliBox` al que pertenece la marca| `bo-3434344333434`|
-        |state  | Nuevo estado del `DaliBox` | { ..., __marks: { ... } |
-        |mark  | Identificado único de la marca | `rm-434343344343443` |
-        |oldConnection  | Antigua conexión de la marca | `cv-435345345345345: {...}`|
-        |newConnection  | Nueva conexión de la marca |`pa-223345345345345` |
+        |parent  | Unique identifier of `DaliBox` that the mark belongs| `bo-3434344333434`|
+        |state  | New state of the `DaliBox` | { ..., __marks: { ... } |
+        |mark  | Unique identifier of the mark| `rm-434343344343443` |
+        |oldConnection  | Old mark's connection | `cv-435345345345345: {...}`|
+        |newConnection  | New mark's connection |`pa-223345345345345` |
 
 - **EXPAND_NAV_ITEM**
-	* **Descripción**: Expande una sección.
-    * **Uso**: ``{type: EXPAND_NAV_ITEM, payload: {id, value}}``
+	* **Description**: Expands a section.
+    * **Use**: ``{type: EXPAND_NAV_ITEM, payload: {id, value}}``
         
-        |Propiedad|Descripción| Ejemplo|
+        |Property |Description| Example|
         |---  |---  |--- |
-        |id  | Identificador único de la sección | `se-34334322434434` |
-        |value  | Valor booleano: `true` para expandir, `false` para contraer | `true`|
+        |id  | Unique identifier of the section | `se-34334322434434` |
+        |value  | Boolean value: `true` to expand, `false` to shrink | `true`|
 
 - **FETCH_VISH_RESOURCES_SUCCESS**
-	* **Descripción**: Resultado de importar recursos de VISH.
-    * **Uso**: ``{type: FETCH_VISH_RESOURCES_SUCCESS, payload: { result }}``
+	* **Description**: Result from importing resources from ViSH (extendable to any other backend server).
+    * **Use**: ``{type: FETCH_VISH_RESOURCES_SUCCESS, payload: { result }}``
         
-        |Propiedad|Descripción| Ejemplo|
+        |Property |Description| Example|
         |---  |---  |--- |
-        |result  | Resultado de subir recursos a VISH | ... |
+        |result  | Result from uploading results from vish | ... |
 
 - **IMPORT_STATE**
-	* **Descripción**: Importa un estado.
-    * **Uso**: ``{type: IMPORT_STATE, payload: {state}}``
+	* **Description**: Imports a state
+    * **Use**: ``{type: IMPORT_STATE, payload: {state}}``
         
-        |Propiedad|Descripción| Ejemplo|
+        |Property |Description| Example|
         |---  |---  |--- |
-        |state | Estado guardado en servidor remoto | `{boxesById: {...}, navItemsById:{...}` |
+        |state | State saved in a remote server | `{boxesById: {...}, navItemsById:{...}` |
         
 - **INDEX_SELECT**
-	* **Descripción**: Selecciona una vista/vista contenida para editarla en el índice.
-    * **Uso**: ``{type: IMPORT_STATE, payload: {id}}``
+	* **Description**: Selects a view/contained view to edit it from the index.
+    * **Use**: ``{type: IMPORT_STATE, payload: {id}}``
         
-        |Propiedad|Descripción| Ejemplo|
+        |Property |Description| Example|
         |---  |---  |--- |
-        |id | Identificador único de la vista o vista contenida seleccionada | `se-3453534543535` o `pa-345345435344` o `cv-3433453453453454` |        
+        |id | Unique identifier of the view or contained view selected | `se-3453534543535` o `pa-345345435344` o `cv-3433453453453454` |        
 
 - **MOVE_BOX**
-	* **Descripción**: Asigna una nueva posición a un `DaliBox`.
-    * **Uso**: ``{type: MOVE_BOX, payload: {id, x, y, position, parent, container}}``
+	* **Description**: Asigns new position to  `DaliBox`.
+    * **Use**: ``{type: MOVE_BOX, payload: {id, x, y, position, parent, container}}``
         
-        |Propiedad|Descripción| Ejemplo|
+        |Property |Description| Example|
         |---  |---  |--- |
-        |id  | Identificador único del `DaliBox` |'bo-4534534534543535` |
-        |x  | Nueva coordenada ***x***| `50` |
-        |y  | Nueva coordenada ***y***| `10`|
-        |position  | Si se trata de una caja flotante u ordenada |`absolute` o `relative` |
-        |parent  | Identificador único del padre de la `DaliBox`, puede ser un `DaliBoxSortable` o una vista del tipo `slide` | `bs-4564564564456` o `pa-3453453545654`| 
-        |container  |Identificador único del contenedor de la `DaliBox`, puede ser un `SortableContainer` ó 0 si es una caja flotante (en `slides`)| `0` ó `sc-55756755675` |
+        |id  | Unique identifier of the `DaliBox` |'bo-4534534534543535` |
+        |x  | New coordinate ***x***| `50` |
+        |y  | New coordinate ***y***| `10`|
+        |position  | If it is a floating or ordered `DaliBox` |`absolute` or `relative` |
+        |parent  | Unique identifier of the `DaliBox`, it can be a `DaliBoxSortable` or a view of the `slide` | `bs-4564564564456` o `pa-3453453545654`| 
+        |container  | Unique identifier of the `DaliBox`, that can be a `SortableContainer` or 0 if it is a floating box (in `slides`)| `0` ó `sc-55756755675` |
                 
 
 - **REORDER_BOXES**
-	* **Descripción**: Reordena las cajas dentro de un mismo parent.
-    * **Uso**: ``{type: REORDER_BOXES, payload: { parent, container, order }}``
+	* **Description**: Reordes boxes inside of the same parent.
+    * **Use**: ``{type: REORDER_BOXES, payload: { parent, container, order }}``
         
-        |Propiedad|Descripción| Ejemplo|
+        |Property |Description| Example|
         |---  |---  |--- |
-        |parent  | Identificador único del padre de la `DaliBox`, puede ser un `DaliBoxSortable` o una vista del tipo `slide` | `bs-4564564564456` o `pa-3453453545654`| 
-        |container  |Identificador único del contenedor de la `DaliBox`, puede ser un `SortableContainer` ó 0 si es una caja flotante (en `slides`)| `0` ó `sc-55756755675` |
-        |order  | Array con todos los `Dalibox` hijos ordenados| `['bo-2334534534534', 'bo-5435345345345', 'bo-433534534534']` |
+        |parent  | Unique identifier of the parent of the `DaliBox`, it can be a `DaliBoxSortable` or a same type `slide` | `bs-4564564564456` o `pa-3453453545654`| 
+        |container  | Unique identifier of the container of the `DaliBox`, it can be a `SortableContainer` or 0 if that is a floating box (en `slides`)| `0` ó `sc-55756755675` |
+        |order  | Array with all `Dalibox` descendants ordered| `['bo-2334534534534', 'bo-5435345345345', 'bo-433534534534']` |
 
 - **REORDER_NAV_ITEM**
-	* **Descripción**: Reordena las vistas (se pueden cambiar las relaciones de parentesco).
-    * **Uso**: ``{type: REORDER_NAV_ITEM, payload: { id, newParent, oldParent, idsInOrder, childrenInOrder }}``
+	* **Description**: Reorders views (parents relationship can be changed).
+    * **Use**: ``{type: REORDER_NAV_ITEM, payload: { id, newParent, oldParent, idsInOrder, childrenInOrder }}``
         
-        |Propiedad|Descripción| Ejemplo|
+        |Property |Description| Example|
         |---  |---  |--- |
-        |id  | Identificador único de la vista a ordenar | `pa-111111111111111` |
-        |newParent  | Identificador del nuevo `parent` de la vista |`se-4334534534534545` |
-        |oldParent  | Identificador del antiguo `parent` de la vista |`0` |
-        |idsInOrder  | Todas las vistas en el nuevo nivel | `['pa-5435435345345',  'pa-111111111111111', 'pa-22112122121212' ]` |
-        |childrenInOrder  | Todas las vistas hijas de la vista movida | `[]` (en este caso ninguna, porque solo las secciones tienen hijos) |
+        |id  | Unique identifier of the view to be reordered | `pa-111111111111111` |
+        |newParent  | New identifier of the `parent` of thew view |`se-4334534534534545` |
+        |oldParent  | Old identifier of the `parent` of thew view |`0` |
+        |idsInOrder  | All the news of the new level | `['pa-5435435345345',  'pa-111111111111111', 'pa-22112122121212' ]` |
+        |childrenInOrder  | All children views of teh view moved | `[]` (In this case none, because only sections have children) |
 
 - **REORDER_SORTABLE_CONTAINER**
-	* **Descripción**: Reordena los distintas contenedores de un `DaliBoxSortable`.
-    * **Uso**: ``{type: REORDER_SORTABLE_CONTAINER, payload: { ids, parent }}``
+	* **Description**: Reorder different containers of a `DaliBoxSortable`.
+    * **Use**: ``{type: REORDER_SORTABLE_CONTAINER, payload: { ids, parent }}``
         
-        |Propiedad|Descripción| Ejemplo|
+        |Property |Description| Example|
         |---  |---  |--- |
-        |ids | Lista ordenada de los `SortableContainer`| `['sc-43453453453', 'sc-23223232323', 'sc-121212121212']` |
-        |parent  | `DaliBoxSortable` padre | `bs-234423423423432` |
+        |ids | Ordered list of the `SortableContainer`| `['sc-43453453453', 'sc-23223232323', 'sc-121212121212']` |
+        |parent  | `DaliBoxSortable` parent | `bs-234423423423432` |
 
 - **RESIZE_BOX**
-	* **Descripción**: Cambia el tamaño de un `DaliBox`).
-    * **Uso**: ``{type: RESIZE_BOX, payload: { id, widthButton, heightButton }}``
+	* **Description**: Changes size of the `DaliBox`).
+    * **Use**: ``{type: RESIZE_BOX, payload: { id, widthButton, heightButton }}``
         
-        |Propiedad|Descripción| Ejemplo|
+        |Property |Description| Example|
         |---  |---  |--- |
-        |id  | Identificador único del `DaliBox` |`bo-232442342222` |
-        |widthButton  | Nuevo ancho del `DaliBox` | `40%` |
-        |heightButton  | Nuevo alto del `DaliBox`  | `20%` |
+        |id  | Unique identifier of the `DaliBox` |`bo-232442342222` |
+        |widthButton  | New width of the `DaliBox` | `40%` |
+        |heightButton  | New height of the `DaliBox`  | `20%` |
 
 - **RESIZE_SORTABLE_CONTAINER**
-	* **Descripción**: Cambia el tamaño de un `SortableContainer`.
-    * **Uso**: ``{type: RESIZE_SORTABLE_CONTAINER, payload: {id, parent, height}}``
+	* **Description**: Changes size of the `SortableContainer`.
+    * **Use**: ``{type: RESIZE_SORTABLE_CONTAINER, payload: {id, parent, height}}``
         
-        |Propiedad|Descripción| Ejemplo|
+        |Property |Description| Example|
         |---  |---  |--- |
-        |id  | Identificador único del `SortableContainer` |`sc-232442342222` |
-        |parent  | `DaliBoxSortable` padre | `bs-234423423423432` |
-        |height  | Nueva altura (en px)| `200` |
+        |id  | Unique identifier of the `SortableContainer` |`sc-232442342222` |
+        |parent  | `DaliBoxSortable` parent | `bs-234423423423432` |
+        |height  | New height (in px)| `200` |
 
 - **SELECT_BOX**
-	* **Descripción**: Selecciona un `DaliBox`.
-    * **Uso**: ``{type: SELECT_BOX, payload: {id}}``
+	* **Description**: Selects a `DaliBox`.
+    * **Use**: ``{type: SELECT_BOX, payload: {id}}``
         
-        |Propiedad|Descripción| Ejemplo|
+        |Property |Description| Example|
         |---  |---  |--- |
-        |id  | Identificador único del `DaliBox` seleccionado |`bo-232442342222` |
+        |id  | Unique identifier of the `DaliBox` selected |`bo-232442342222` |
 
 - **SELECT_CONTAINED_VIEW**
-	* **Descripción**: Selecciona una vista contenida.
-    * **Uso**: ``{type: SELECT_CONTAINED_VIEW, payload: {id}}``
+	* **Description**: Selects contained view
+    * **Use**: ``{type: SELECT_CONTAINED_VIEW, payload: {id}}``
 
-        |Propiedad|Descripción| Ejemplo|
+        |Property |Description| Example|
         |---  |---  |--- |
-        |id  | Identificador único de la vista contenida seleccionada |`cv-1832442342222` |
+        |id  | Unique identifier of the contained view selected |`cv-1832442342222` |
 
 - **SELECT_NAV_ITEM**
-	* **Descripción**: Selecciona una vista.
-    * **Uso**: ``{type: SELECT_NAV_ITEM, payload: {id}}``
+	* **Description**: Selects a view.
+    * **Use**: ``{type: SELECT_NAV_ITEM, payload: {id}}``
 
-        |Propiedad|Descripción| Ejemplo|
+        |Property |Description| Example|
         |---  |---  |--- |
-        |id  | Identificador único de la vista seleccionada |`pa-1832442342222` |
+        |id  | Unique identifier of the selected view |`pa-1832442342222` |
 
 - **SET_BUSY**
-	* **Descripción**: Servidor ocupado.
-    * **Uso**: ``{type: CHANGE_ROWS, payload: {value, msg}}``
+	* **Description**: Sets busy server state for messages.
+    * **Use**: ``{type: SET_BUSY, payload: {value, msg}}``
         
-        |Propiedad|Descripción| Ejemplo|
+        |Property |Description| Example|
         |---  |---  |--- |
-        |value  | Valor booleano que indica si el servidor está ocupado o no | `true` o `false` |
-        |msg  | Mensaje que se muestra al usuario tras el cambio | `'Guardando...'` |
+        |value  | Boolean value that tells if server is busy or not | `true` o `false` |
+        |msg  | Message that shows to user after change | `'Guardando...'` |
 
 - **TOGGLE_TEXT_EDITOR**
-	* **Descripción**: Activa la edición de texto de un `DaliBox`.
-    * **Uso**: ``{type: TOGGLE_TEXT_EDITOR, payload: {caller, value}}``
+	* **Description**: Activates text edition of a `DaliBox`.
+    * **Use**: ``{type: TOGGLE_TEXT_EDITOR, payload: {caller, value}}``
         
-        |Propiedad|Descripción| Ejemplo|
+        |Property |Description| Example|
         |---  |---  |--- |
-        |caller  | Identificador único del `DaliBox` para el que se desea activar la edición de texto |`bo-33434343343434`|
-        |value  | Valor booleano que indica si está activada o desactivada la edición de texto | `true` o `false` |
+        |caller  | Unique identifier of the `DaliBox` that will toggle text edition |`bo-33434343343434`|
+        |value  | Boolean value that indicates if text edition is activated or deactivated | `true` o `false` |
 
 
 - **UPDATE_BOX**
-	* **Descripción**: Actualiza el contenido de un `DaliBox`.
-    * **Uso**: ``{type: UPDATE_BOX, payload: {id, content, toolbar, state}}``
+	* **Description**: Updates content of a `DaliBox`.
+    * **Use**: ``{type: UPDATE_BOX, payload: {id, content, toolbar, state}}``
 
-        |Propiedad|Descripción| Ejemplo|
+        |Property |Description| Example|
         |---  |---  |--- |
-        |id  | Identificador único del `DaliBox` a actualizar |`bo-33434343343434`|
-        |content  | Contenido HTML generado por la API de plugins. | ... |
-        |toolbar  | Toolbar actualizada  | {...} |
-        |state  | Estado actualizado | {...} |
+        |id  | Unique identifier of a `DaliBox` to be updated |`bo-33434343343434`|
+        |content  | HTML Content generated by the plugins API. | ... |
+        |toolbar  | Updated toolbar  | {...} |
+        |state  | Updated state | {...} |
 
 - **UPDATE_TOOLBAR**
-	* **Descripción**: Actualiza la barra de herramientas, ya sea porque cambia la distribución de botones o alguno de sus valores.
-    * **Uso**: ``{type: UPDATE_TOOLBAR, payload: {id, tab, accordions, name, value}}``
+	* **Description**: Updates toolbar, either because button distribution or any of its values.
+    * **Use**: ``{type: UPDATE_TOOLBAR, payload: {id, tab, accordions, name, value}}``
         
-        |Propiedad|Descripción| Ejemplo|
+        |Property |Description| Example|
         |---  |---  |--- |
-        |id  | Identificador único del elemento a modificar ( ya sea una vista, un `DaliBox`, etc.| `bo-232323232323` |
-        |tab  | Siempre vale `main`. En un futuro se contempla que la toolbar tenga distintas pestañas.|`main` |
-        |accordions  | Secciones de la toolbar | `{style:{...}, source: {...}` |
-        |name  | Nombre del campo  a actualizar | `borderStyle` |
-        |value  | Valor del campo a actualizar| `dashed`|
+        |id  | Unique identifier of the element to be modified ( either a view, a `DaliBox`, etc.| `bo-232323232323` |
+        |tab  | Always has `main` value. In a future different tabs can be created.|`main` |
+        |accordions  | Sections of the toolbar | `{style:{...}, source: {...}` |
+        |name  | Name of the value to be updated | `borderStyle` |
+        |value  | Value of the field to be updated | `dashed`|
 
 - **UPLOAD_IMAGE**
-	* **Descripción**: Sube una imagen.
-    * **Uso**: ``{type: UPLOAD_IMAGE, payload: {url}}``
+	* **Description**: Uploads an image.
+    * **Use**: ``{type: UPLOAD_IMAGE, payload: {url}}``
         
-        |Propiedad|Descripción| Ejemplo|
+        |Property |Description| Example|
         |---  |---  |--- |
-        |url  | URL de la imagen subida| `http://miimagen.com` |
+        |url  | Uploaded image URL| `http://myimage.com` |
 
 - **VERTICALLY_ALIGN_BOX**
-	* **Descripción**: Alínea verticalmente una `DaliBox`.
-    * **Uso**: ``{type: CHANGE_ROWS, payload: {id, verticalAlign}}``
+	* **Description**: Vertically aligns a `DaliBox`.
+    * **Use**: ``{type: CHANGE_ROWS, payload: {id, verticalAlign}}``
         
-        |Propiedad|Descripción| Ejemplo|
+        |Property |Description| Example|
         |---  |---  |--- |
-        |id  | Identificador único del `DaliBox` | `bo-2323223254545`|
-        |verticalAlign  | Valor de alineación vertical (CSS) | `middle` |
-        
+        |id  | `DaliBox` unique identifier | `bo-2323223254545`|
+        |verticalAlign  | Vertical alignment value (CSS) | `middle` |
