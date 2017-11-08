@@ -1,39 +1,42 @@
-# Documentación para desarrolladores
+# Developers' Documentation
 
-Si deseas contribuir al desarrollo de Dalí, la documentación te será de gran ayuda para comprender la función de cada módulo del proyecto.
-A continuación encontrarás los primeros pasos para instalar y arrancar la aplicación y así poder comenzar a desarrollar.
+If you would like to contribute as a developer, the documentation will be of great help in order to understand the purpose of each module of the project.
 
-## Instalación
+Next, you will find the first steps needed to setup and run the application so you can start coding.
 
-Para instalar este proyecto necesitas node 6.x.x (latest), npm. y  git.
-Primero clona el repositorio y después instala las dependencias necesarias.
+## Installation
+
+In order to install this project you will need node 6.x.x (latest), npm. and git.
+
+First clone this repo and install the dependencies:
+ 
 
 ```bash
 git clone https://github.com/ging/dali_editor.git
 cd dali_editor
 npm install
 ```
-
-Una vez instaladas las dependencias, podrás arrancar la aplicación de la siguiente manera:
+Once installed, you can run the dev server as follows:
 
 ```bash
 npm start
 ```
 
 
-## Discusión y contribución
-Anímate a realizar un Pull Request o a enviarnos un mensaje o issue.
+## Discussion and contributing
+Feel free to make a pull request or post an issue
+ 
+## Code quality and documentation
 
-
-## Calidad del código y documentación
-
-En Dali empleamos ESLint para garantizar una cierta calidad en el código. Con la siguiente línea arreglarás todos los errores de formato y visualizarás aquellos que no se pueden arreglar automáticamente:
+We use ESLint to guarantee that the code is clean and readable. With the following command you can fix all the format errors in the code that can be automatically fixed and visualize all those that cannot be fixed by the linte.
+ 
 ```bash
 npm run eslint
 ```
 
-Si contribuyes no te olvides de editar la Wiki para que todo el mundo sepa interpretar los nuevos cambios.
+If you make a contribution, do not forget to edit the wiki so everybody can interpret the new changes.
+ 
 
-## Siguientes pasos
+## Next step
 
-En la sección **Estructura** se explican las tecnologías empleadas en este proyecto.
+In the section **Structure** you can find out how the project is structured and which technologies are used.
