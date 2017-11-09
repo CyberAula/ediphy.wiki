@@ -1,8 +1,10 @@
+In this project we use node.js and npm in order to manage our dependencies and run the dev server.
+The project is based on 2 React apps: the **editor** and the **visor** (viewer). Both are run in a webpack-dev-server that makes coding easier by hot loading the new changes in the browser without needing to reload the page or transpile the files by hand.
+ 
+The **editor** additionally uses Redux for managing the application's state in a centralized way. This same state is inherited by the **visor**, which does not need Redux since the **visor** is read-only. 
 
-En este proyecto utilizamos node.js y npm para gestionar las dependencias y ejecutar el servidor de desarrollo. El proyecto se basa en 2 aplicaciones React: el **editor** y el **visor**. Ambas se ejecutan en un servidor **webpack** que facilita enormemente el desarrollo recargando los nuevos cambios directamente en el navegador, sin necesidad de reconstruir la aplicación cada vez que se realiza una modificación.
-El **editor** adicionalmente emplea Redux para controlar el estado de la aplicación de forma centralizada. Este mismo estado lo hereda el **visor**, pero no precisa de Redux puesto que en el **visor** la información es de *sólo lectura*.
-La estructura de directorios del proyecto es la siguiente:
-
+The folder structure of the project is as follows:
+ 
 
 ````
 dali_editor
@@ -32,23 +34,26 @@ dali_editor
 ````
 
 ### **`_editor`**
-En la carpeta ***editor*** encontraremos los componentes de React y hojas de estilo correspondientes a la aplicación de Editor. Dentro de ella hay 2 carpetas (`containers` y `components`), que a su vez se dividen en subcarpetas para organizar los distintos componentes. Todas tienen nombres muy orientativos para indicar a qué parte de la aplicación corresponden. En la seccion **Componentes** se explica con detalle la función de cada componente de React.
-El componente raíz es `ReduxProvider.jsx`, donde se inicializa la aplicación, se realiza la conexión con Redux, se importa el estado inicial, etc.
+In the ***editor*** folder you can find the React components that make up the **editor** app. There are 2 subdirectories (`containers` and `components`), that contain all the different components with very descriptive names that make it very easy to find out to which part of the application they correspond. 
+In the section **Components** you can explore each component in detail. 
+ 
+The root component is `ReduxProvider.jsx`, where the app is initialized, connected to redux and also where the initial state is importe. 
 
 ### **`_visor`**
-Esta carpeta es equivalente a la anterior para la aplicación de visualización. Destaca el componente `Visor.jsx` que, aunque se renderiza en el Editor, contiene el `iframe` en el que se renderiza el visor. El componente `EditorVisor.jsx` es el componente raíz de la aplicación del visor.
+Thid folder is the viewer's equivalent to the previous one. The most important component is `Visor.jsx` that, although it's rendered in the Editor, it contains the `iframe` that holds the ***visor*** React app.  The `EditorVisor.jsx`is the actual root component of the ***visor*** application.
 
 ### **`common`**
+In this directory you can find JS (ES6) files common to the whole project.
 En este directorio se encuentran ficheros Javascript (ES6) comunes a todo el proyecto:
 
-   - `actions.es6`: Define las acciones de Redux.
-   - `common_tools.es6`: Define funciones recurrentes de carácter general que se emplean en toda la aplicación (para controlar el aspect ratio de las diapositivas o la funcionalidad de pantalla completa, por ejemplo).
-   - `constants.es6`: Define constantes de texto de diversa índole, mayoritariamente los prefijos que se usan internamente en el estado para distinguir las páginas, los documentos, las cajas, las marcas, etc.
-   - `utils.es6`: Define funciones recurrentes para manipular y consultar el estado de la aplicación (por ejemplo comprobar si una página es slide o documento).
-
+   - `actions.es6`: Redux actions
+   - `common_tools.es6`: Recurring functions that are used throughout the application (aspect ratio, fullscreen...)
+   - `constants.es6`: It defines different text constants, mainly the prefixes that are used internally to differentiate between pages, docs, boxes, marks...
+   - `utils.es6`: Recurring functions in order to manipulate or retrieve information from the application state
 ### **`core`**
-En este directorio se ubica el núcleo del proyecto que habilita la funcionalidad del contenido basado en plugins.
+Here is where the core of the project is placed, which enables the functionality of rendering plugin-based content.
 
+ 
    - **`editor`**
      - `base_plugin.es6`: Clase base JavaScript para la creación de plugins.
      - `main.es6`: Eje central del editor, unifica todas las distintas partes de la configuración

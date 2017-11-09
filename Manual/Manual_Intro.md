@@ -1,9 +1,7 @@
-Dalí es una herramienta web de autoría de recursos educativos que permite crear cursos on-line con una gran variedad de contenido.
-Al ser una plataforma web, no tendrás que instalar ningún software en tu ordenador y podrás acceder a tu contenido desde cualquiera de tus dispositivos.
-
-En la siguiente imagen se muestra la interfaz de Dalí. Tu primer paso será cambiar el nombre del curso que vas a crear. Para ello, fíjate en la esquina superior izquierda, donde pone *Curso de introducción a Dalí*. Haciendo doble-click sobre el nombre puedes editar el título.
-Continúa en la siguiente sección para aprender como se estructuran los cursos.
-
+Dalí is an online e-learning authoring tool that allows you to create online courses with a great variety of content.
+Since it is a web platform, you will not have to install additional software on your computer and you will be able to gain access from any of your devices,
+In the following image one can see Dali's intergace. Your first step will be customizing the course name. In order to do that, double-click "Course title" on the top-left cornet and type the name you want.
+Move on to the next section if you would like to learn how courses are structured.
 
 ![Dali Editor](https://raw.githubusercontent.com/wiki/ging/dali_editor/img/main.jpg)
 

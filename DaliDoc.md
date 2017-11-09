@@ -1,38 +1,42 @@
-# Developers Documentation
+# Developers' Documentation
 
-If you wish to contribute to Dali development, docs will be great to help you understand the role of every project module.
-Now you will find the first steps to install and strat the application so you can start developing.
+If you would like to contribute as a developer, the documentation will be of great help in order to understand the purpose of each module of the project.
 
-## Install
+Next, you will find the first steps needed to setup and run the application so you can start coding.
 
-To install this project you will need node 6.x.x (latest), npm. and git.
-First of all, clone the repository and then install necessary dependencies.
+## Installation
+
+In order to install this project you will need node 6.x.x (latest), npm. and git.
+
+First clone this repo and install the dependencies:
+ 
 
 ```bash
 git clone https://github.com/ging/dali_editor.git
 cd dali_editor
 npm install
 ```
-
-Once installed, you can execute the application the following way:
+Once installed, you can run the dev server as follows:
 
 ```bash
 npm start
 ```
 
-## Discussion and contribution
-Feel free to do a Pull Request or send us a message or issue.
 
+## Discussion and contributing
+Feel free to make a pull request or post an issue
+ 
+## Code quality and documentation
 
-## Quality of code and documentation
-
-In this project we use ESLint to guarantee a minimun quality of code. With the following line you will fix format errors and will see which ones you will need to fix manually.
+We use ESLint to guarantee that the code is clean and readable. With the following command you can fix all the format errors in the code that can be automatically fixed and visualize all those that cannot be fixed by the linte.
+ 
 ```bash
 npm run eslint
 ```
 
-If contributing, don't forget to edit the Wiki so everyone can understand new changes.
+If you make a contribution, do not forget to edit the wiki so everybody can interpret the new changes.
+ 
 
-## Following steps:
+## Next step
 
-In the section **Structure** technologies used for this project are explained.
+In the section **Structure** you can find out how the project is structured and which technologies are used.
