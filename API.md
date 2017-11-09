@@ -1,27 +1,28 @@
 ## Dali.API
-Este objeto expone tres métodos que se encargan de lanzar y gestionar los eventos usados en la comunicación entre los plugins y el núcleo. Estos son:
+This object exposes three methods in charge of emitting and managing events that are used in the communication between plugins and the core. These are:
 
-- **addMenuButton**: es llamado al inicializar los plugins, lanza un evento de tipo _"addMenuButton"_ que es escuchado en el componente `PlugginRibbon` y añade un botón al mismo con la configuración proporcionada como parámetro en formato JSON (texto, icono, etc.) para que pueda ser usado posteriormente.
+- **addMenuButton**: this is called to initialize plugins, it calls an event of the type _"addMenubutton"_ that is listened by the component `PlugginRibbon` and adds a button to itself with the configuration provided as parameter in JSON format(text,icon,etc.) so it can be used later.
 
-- **openConfig**: es llamado cuando se quiere tener acceso al modal de configuración de los plugins más complejos. Funciona de manera asíncrona, ya que devuelve la referencia al `div` sobre el que se desea pintar. Recibe dos parámetros, el nombre del plugin a cuyo modal se desea acceder y un booleano indicando si es la primera vez que se accede (necesario para el método `render` del plugin). Lanza un evento de tipo _"openConfig"_ que es escuchado en el componente `PluginConfigModal` y que provoca que este se despligue. Una vez hecho, responde al evento proporcionando la referencia al `div` antes mencionada. Normalmente, este método es llamado desde el componente `PluginToolbar` al pulsar en el botón de "abrir configuración" o al crear un plugin. Para implementar esto, se han usado promises. 
+- **openConfig**: it is called when it is needed to have access to the configuration modal when using complex plugins. It works in an asyncronous way, because it returns the reference to the `div` that has to be rendered. Recieves two parameteres, plugin name whose modal want to have access and a boolean teeling if this is the first time it is accessed (it is mandatory for `render` method in the plugin).
+Throws an event _"openconfig"_ kind that is executed by the component `PluginConfigModal` and makes to display it. Once done, answers the provided event providing `div` reference mentioned before. Normally, this method is called from the component `PluginToolbar` when clicking the button "open configuration" or when creating the plugin. Promised were used to implement this.
 
-- **renderPlugin**: es el método más utilizado y se usa para renderizar los plugins. Lanza un evento de tipo _"render"_ que se escucha en `DaliApp` y en función del parámetro "isUpdating", lanza una acción u otra para crear o actualizarun `DaliBox` en el estado de la aplicación. Además, recibe como parámetros un JSON indicando el HTML que debe renderizar, la barra de herramientas del plugin, la configuración, su estado, un conjunto de identificadores (el que hace referencia al propio `DaliBox`, a su padre y a su contenedor) y una serie de parámetros iniciales que se desee que tenga el `DaliBox` (como posición o tamaño).
+- **renderPlugin**: this is the most common method used to render plugins. Calls a _"render"_ event type that is listened inside `DaliApp` and depending on the "isUpdating" parameter, it throws an action or another to create or update a `DaliBox` in the application state. Also, it recieves JSON parameters telling the HTML that needs to be rendered, the toolbar, the configuration, its state, a bunch of IDs (the one refering `DaliBox` itself, its parent and its container) and a series of initial parameters that `DaliBox` want to have (i.e. position or size).
 
 ## Dali.API.Private
-Este objeto expone un diccionario con todos los tipos de eventos usados además de cinco métodos, que son los encargados de lanzar y escuchar los eventos de una manera genérica.
+This object exposes a dictionary with all kinds of events used and also five methods thata are in charge of emitting and listening the events in a generic way.
 
-Un evento tiene siempre una propiedad llamada `emit` que es una cadena de texto que lo identifica de manera unívoca con respecto al resto. Además, si se quiere poder contestar a ese evento, deberá tener una propiedad llamada `answer` que también es una cadena de texto que sirva para identificarlo de manera unívoca (es recomendable usar la misma que para `emit` añadiendo el sufijo "_back").
+An event always have a property called `emit` that is a text chain and it uniquely identifies respect the rest of them. Also, if this events want to be answered, it should have an `answer` property that is also a text chain that is used to uniquely identify it (we recommend to use same word as `emit` does adding the subfix "_back").
 
-Los métodos expuestos en este objeto son:
-- **emit**: recibe dos parámetros, el nombre del evento que quiere lanzarse y un objeto que será añadido al mismo como payload. Con estos valores, crea el evento como un `CustomEvent` y lo lanza.
+The exposed methods of this object are:
+- **emit**: recieves two parameters, the event name that want to be called and an object that will be added itself as payload. With this values, it creates the event as a `CustomEvents` and emits it.
 
-- **listenEmission**: recibe dos parámetros, el nombre del evento y una función que se ejecutará cuando este sea escuchado. Su función es añadir al objeto `window` el escuchador del evento.
+- **listenEmission**: recieves two parameters, event name and a function that will be executed when this is listened. Its role is to add to the `window` object the listener of the event.
 
-- **answer**: hace la misma función que **emit** pero usa la propiedad `answer` del evento indicado en vez de `emit` para crear el evento.
+- **answer**: it does the same role as **emit** but it uses `answer` property of the indicated event instead of `emit` to create the event.
 
-- **listenAnswer**: hace lo mismo que **listenEmission** con la particularidad de que la función recibida como parámetro para ser ejecutada al ser escuchado el evento no se ejecutará aquí, sino que se pasará como parámetro a **cleanUpAndResolve** y será esta la ejecutada. Además, se guarda la referencia a **cleanUpAndResolve** después de haberle pasado sus parámetros correspondientes para poder eliminar el escuchador del evento, como se verá a continuación.
+- **listenAnswer**: it does the same as **listenEmission** with the particularity that the function recieved as parameter to be executed when the event is listened it will not be executed here but it will passed as parameters to **cleanUpAndResolve** and this will be executed. Also, a reference will be kept to **cleanUPAndResolve** after passing its correspondant parameters to be able to delete the event listener, as the following method.
 
-- **cleanUpAndResolve**: se encarga de quitar del objeto `window` el escuchador del evento de respuesta, ya que si no, podría ser añadido varias veces y esto podría llevar a fallos al lanzar la función asignada al evento varias veces. Para poder eliminarse, se ha de guardar la referencia exacta a la función asignada al evento, y esto hemos visto que se ha hecho ya en **listenAnswer**. Recibe tres parámetros, que son el nombre del evento inicialmente lanzado en **answer**, la función que se quiere que se ejecute al recibirse este evento y la propia instancia del `CustomEvent` lanzado en **answer** con el payload proporcionado en ese método. 
+- **cleanUpAndResolve**: its role is to take out from the object `window` the event listener, or else, it could be added several times and this will be a failure. To delete it, we need to keep the exact reference to the function assigned to the event, and we've seen it in **listenAnswer**. Recieves three parameters, that are the name of the event initially called in **answer**, the function that wants to be executed when the event is recieved and the instance of the `CustomEvent` called in **answer** with the payload of this method.
 
 ## Mejoras futuras
-Hacer inaccesible la parte privada de la API
+Make innacessible the private part of the API
