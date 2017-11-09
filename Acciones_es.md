@@ -1,5 +1,3 @@
-
-
 Como ya se ha visto antes, las acciones son simples objetos que tienen un identificador único y pueden contener una propiedad que actúa como carga ("payload") .
 Ejemplo: **` {type: ADD_BOX, payload: {ids, type,  draggable, resizable, content, toolbar, config, state, initialParams}}`**
 En la siguiente tabla se muestra el resumen de acciones:
