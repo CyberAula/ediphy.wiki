@@ -24,5 +24,5 @@ The exposed methods of this object are:
 
 - **cleanUpAndResolve**: its role is to take out from the object `window` the event listener, or else, it could be added several times and this will be a failure. To delete it, we need to keep the exact reference to the function assigned to the event, and we've seen it in **listenAnswer**. Recieves three parameters, that are the name of the event initially called in **answer**, the function that wants to be executed when the event is recieved and the instance of the `CustomEvent` called in **answer** with the payload of this method.
 
-## Mejoras futuras
+## Future Improvements
 Make innacessible the private part of the API

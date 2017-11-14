@@ -230,36 +230,36 @@ getToolbar: function () {
 As we can see, as in ```getConfig``` here an object with the whole structure is returnet. In the following section the structure will be explained and its descendants.
 - This object will have as many properties as the tabs (as we said before that meanwhile only one can exist, "main" tab). Obviously, there can't be two tabs with the same name.
 - Each tab will be at the same time an object with two properties, `__name` (that is a text chain that can have any desired value, even the ones got from translation files) and `accordions`, that is a dictionary with all the accordions that contains this tab.
-- Cada uno de los acordeones tendrá una clave única por el que se le identificará y una serie de propiedades:
-  - **`__name`**: nombre que se mostrará en la barra de herramientas.
-  - **`icon`**: icono que se mostrará (se elegirá de la misma [lista](https://material.io/icons/)).
-  - **`buttons`**: objeto con todos los botones que contendrá el acordeón.
-  - **`accordions`**: objeto con los subacordeones que estarán contenidos. Serán iguales en forma excepto por el hecho de que no pueden contener subacordeones a su vez.
-  - **`order`** (opcional): array que contiene las claves de los botones y subacordeones en el orden en el que se desea que se muestren en la barra de herramientas.
-- Cada uno de los botones será también un objeto con las siguientes propiedades:
-  - **`__name`**: nombre que se mostrará en la barra de herramientas.
-  - **`type`**: determinará el tipo de control mostrado en la barra de herramientas. Uno de los siguientes:
-    - **`color`**: Sobreescribe el input de color nativo de HTML para permitir la selección de colores con nivel de transparencia.
-    - **`radio`**: Input radio. A elegir una de N opciones.
-    - **`fancy_radio`**: Igual que input `*radio*` pero con iconos como botones en lugar de texto. Requiere algunos campos adicionales exclusivos de este plugin:
-    - **`checkbox`**: Input checkbox. (Usa *`checked`* en lugar de *`value`*). 
-    - **`vish_provider`**: Input de archivo desde VISH.
-    - **`text`**: Input de texto.
-    - **`number`**: Input numérico.
-    - **`range`**: Input de rango (*`slider`*).
-    - **`select`**: Input select. Precisa el campo *`options`* con un array de los valores entre los que elegir.
-  - **`options`**: las opciones que va a mostrar. Es necesario para *`select`*, *`radio`* y *`fancy_radio`*.
-  - **`tooltips`**: Texto a mostrar al pasar por encima de cada botón con el ratón. Exclusivo de *`fancy_radio`*.
-  - **`icons`**: Nombre Material icon para cada opción (ej. 'warning'). Exclusivo de *`fancy_radio`*. Se elegirá de la [lista](https://material.io/icons/) de material icons. Se especifica en forma de array de strings en el mismo orden que las `options`.
-  - **`value`**: el valor que va a tener. En caso de ser de tipo "checkbox", en vez de **`value`**, será **`checked`**.
-  - **`units`**: las unidades que va a tener, si es que tiene sentido (por ejemplo, "px" o "%" para un `number` o un `range`).
-  - **`min`**: valor mínimo que puede tener, si es que tiene sentido (por ejemplo, para un `number` o un `range`).
-  - **`max`**: valor máximo que puede tener, si es que tiene sentido (por ejemplo, para un `number` o un `range`).
-  - **`step`**: cambio mínimo, si es que tiene sentido (por ejemplo, para un `number` o un `range`).
-  - **`autoManaged`**: valor booleano que indica si la actualización del valor es automática o no. En caso de no serlo, cuando cambie el valor se llamará al método ´handleToolbar(name, value)´ pasando como parámetros la clave del botón y el nuevo valor. Por defecto es verdadero.
+- Every of the accordions will have a unique key by the one that would be identified and a series of properties:
+  - **`__name`**: name that will be shown in the toolbars.
+  - **`icon`**: icon that will be shown (it will be chosen from the same [list](https://material.io/icons)).
+  - **`buttons`**: object that contains all the buttons of the accordion.
+  - **`accordions`**: object with the subaccordions that will be contained. They would be in form except by the fact that can't contain subaccordions at the same time.
+  - **`order`** (optional): array that contains the button keys and subaccordions in the order that is desired to be shown in the toolbar.
+- Every single button will be an object with the following properties too:
+  - **`name`**: name that will be shown in the toolbar.
+  - **`type`**: tells the kind of control show in the toolbar. One of the following:
+    - **`color`**: overwrites the input native color of HTML to allow color selection with the transparency level.
+    - **`radio`**: Input radio. To choose between n options.
+    - **`fancy_radio`**: The same input as `*radio*` but with icons as buttons instead of text. Requires some aditional fields exclusive for this plugin:
+    - **`checkbox`**: Checkbox input. (Uses *`checked`* instead of *`value`*).
+    - **`vish_provider`**: Input from a file from ViSH platform
+    - **`text`**: Text input.
+    - **`number`**: Numbers input
+    - **`range`**: Range input (*`slider`*).
+    - **`select`**: Select input. Needs *`options`* field with an array where to choose from.
+  - **`options`**: the options that will be shown. It is neccesary for *`select`*, *`radio`* and *`fancy_radio`*.
+  - **`tooltips`**: text to be shown when hovering every button with the mouse. Exclusive of *`fancy_radio`*.
+  - **`icons`**: Material icon name for each options (ej. 'warning'). Excluve of *`fancy_radio`*. It will be chonse from the [list](https://material.io/icons/) from material icons. It is specified in form of an array of strings in the same order of the `options`.
+  - **`value`**: the value that is going to have. In case of being of the kind "checkbox", instead of **`value`**, it will be **`checked`**.
+  - **`units`**: the units that is going to have, if that makes sense (i.e, "px" or "%" for a `number` or a range)
+  - **`min`**: the minimum value that is going to have, if that makes sense (i.e., for a `number` or a `range`).
+  - **`max`**: the maximum value that is going to have, if that makes sense (i.e., for a `number` or a `range`).
+  - **`step`**: minimum change, if that makes sense (i.e., for a `number` or a `range`).
+  - **`autoManaged`**: boolean value that tells if the update of value is automatic or not. Otherwise, when the value changes it will be called the method ´handleToolbar(name,value)´ passing as parameters the button key and the new value. By default it is true.
 
 #### getInitialState
-Aquí se define el estado que se quiera que tenga el plugin. DALI se encarga de mantener los valores de cada instancia 
+Here the state the plugin is going to have is defined. DALI is the one that mantains the value of every instance
 ```
 getInitialState: function () {
   return {
@@ -269,7 +269,7 @@ getInitialState: function () {
 ```
 
 #### handleToolbar(name, value)
-Como ya se ha dicho antes, cuando se declara que el botón no es **`autoManaged`** y cambia su valor, este método es invocado recibiendo como parámetros la clave del botón y el nuevo valor. Lo habitual es usarlo para cambiar valores del estado.
+As said before, when delaring the button is not **`autoManaged`** and its value is changed, this method is invoked recieving as parameters the key value of the button and the new value. Normally, it is used to change state values.
 ```
 handleToolbar: function (name, value) {
   base.setState(name, value);
@@ -277,23 +277,23 @@ handleToolbar: function (name, value) {
 ```
 
 #### getRenderTemplate(state)
-Esta es, junto con **`getConfig`** la otra única función obligatoria (excepto si se configura para que necesite texto, que la genera automáticamente si no existiera).
-El objetivo de este método es devolver una cadena de texto puede hacerse o bien concatenándolas o bien generando los elementos usando _document.createElement()_, asignándole los valores y devolviendo `innerHTML` (suponiendo que el **flavor** seleccionado sea "plain"). Siempre se debe devolver un único elemento raíz y no debe ser una etiqueta con autocierre.
+This is, as well as **`getConfig`** the only other mandatory function (except if it is configured to need text, that generates it automatically if not existing).
+The purpose of this method is to return a string can be done either by concat them or generating the elements using _document.createElement()_, assigning them the values and returning them `innerHTML` (supossing that selected **flavor** is "plain"). Only a root element should be returned and should be a selfclosing tag.
 ```
-**INCORRECTO**
+**INCORRECT**
 <img />
 <span></span>
 
-**INCORRECTO**
+**INCORRECT**
 <img />
 
-**CORRECTO**
+**CORRECT**
 <div>
   <img />
   <span></span>
 </div>
 ```
-En función del estado del plugin (recibido como parámetro), se puede devolver una interfaz u otra.
+Instead of a plugin state (recieved as parameter), it should be returned from one interface or other.
 ```
 getRenderTemplate: function (state) {
   return "<video " + 
@@ -305,27 +305,26 @@ getRenderTemplate: function (state) {
 ```
 
 #### getConfigTemplate(state)
-Su funcionamiento es el mismo que el de **`getRenderTemplate`**, solo que la interfaz que genera es para el diálogo de configuración del plugin.
+Its behaviour is the same as in **`getRenderTemplate`**, only in the interface is generated for the configuration plugin dialog.
 
 #### afterRender(element, state)
-Se utiliza cuando se quiere volver a pintar la interfaz después de que se haya renderizado el plugin por primera vez. Un ejemplo de ello es querer reposicionar elementos en función del tamaño con el que se han generado (si se intentara antes, no habría acceso al elemento físico del DOM). Recibe como parámetros el propio elemento extraído del DOM y el estado del plugin.
+It is used when you want to re-render the interface after of being rendered for the first time. An example of this is to want to reposition the elements by the size that they have been generated (if this was tried before, there wouldn't be access to the physical element of the DOM). Recieves as parameters the own element extracted by the DOM and the plugin state.
 
 #### pointerEventsCallback(state)
-
-Se llama esta función al activar/desactivar los pointerEvents en los plugins que lo permitan. Tiene dos parámetros:
-* *`bool`*: `true` si están activados los eventos del ratón y `false` si no lo están.
-* *`toolbarState`*: Estado actual del plugin.
+It is called to this function to activate/deactivate pointerEvents in the plugins that allow it. It has two parameters:
+* *`bool`*: `true` if mouse events are activated and `false` if they are not.
+* *`toolbarState`*: actual plugin State.
 
 ```javascript
 pointerEventsCallback: function(bool, toolbarState) {
-    // Muestra los controles manuales solo cuando pointer events está activado
+    // Show manual controlers only when pointer events are activated
     base.setState('showControls', bool);
 }
 ```
 
 
-#### funciones auxiliares(event, element, parent)
-Se pueden definir cuantas funciones auxiliares se desee. Si además, se desean utilizar como controladores de eventos de la plantilla de renderizado, entonces recibirán automáticamente el evento lanzado, el elemento que lo disparó y la plantilla completa del plugin. Para que esto funcione correctamente, debe incluirse anteponiendo el prefijo `$dali$.` al nombre de la función, incluyendo los paréntesis para invocarla, y sin parámetros (serán ignorados).
+#### auxiliar functions(event, element, parent)
+Any amount of auxiliar functions can be defined. Alse, if they want to be used a event controllers of the rendering template, then they will automatically recieve the thrown event, the element that shot it and the whole plugin template. For this to work correctly, it should be included putting the prefix `$dali$.` in front of the function name, including the parenthesis to invoke it, without parámeters (that would be ignored).
 ```
 getRenderTemplate: function(state){
   return "<div><img onClick=\"$dali$.showDiv()\" /></div>";
@@ -334,55 +333,55 @@ showDiv: function(event, element, parent){
   alert("Hola");
 }
 ```
-En este caso, "event" contendría el evento de click con toda la información pertinente, "element" el elemento ```<img>``` extraído del DOM y "parent" el ```<div>```. Un caso de uso es que al hacer click en una parte de la plantilla, por ejemplo, en una caja desplegable, se quiera ocultar o mostrar. En este caso, si localizamos la caja que hemos de desplegar mediante el identificador, debemos hacer uso del "parent" como contexto para limitar la búsqueda, o en caso contrario puede no encontrar el que se esperaba.
+In this case, "event" would contain the click event with all the information about it, "element" the element ```<img>``` extracted from the DOM and "parent" the ```<div>```. One using case is that when clicking in some part of the template, i.e., a floating box, that want to be hidden or shown. In this case, if we find the box and we want to deploy by the use of an identificator, we should use the "parent" as context to limit the search, or otherwise it wouldn't find what is expected.
 ```
 $( "div[id^='bloque']", parent).slideUp( "fast", function() {});
 ```
 
-### Contenedores de plugins
-Si en cualquier momento se desea que un plugin pueda alojar a otros plugins, lo único que hay que hacer es añadir en la plantilla una etiqueta de `<plugin />`. Esta etiqueta debe estar contenida en un elemento y ser su único descendiente (la forma más sencilla de hacer esto es crear un `<div>` que tenga las propiedades deseadas (color, tamaño, etc.) y hacer que contenga la etiqueta `<plugin />`). 
+### Plugin containers
+If in any moment it is desired that a plugin can hold any other plugins, the only thing that we need to do is to add to the template a tag of `<plugin />`. This label should be contained inside an element and should be its only descendant (the easiest way to do this is creating a `<div>` that has the desried properties (color, size,etc.) and to make it to contain the tag `<plugin />`).
 
-Además, el `<plugin />` debe tener un atributo llamado _`plugin-data-key`_ que tendrá como valor una clave única dentro del conjunto de `<plugin />`s que contenga la plantilla, para poder ser identificado correctamente y asignarle su contenido. Si se definiera también una plantilla para el visor, las claves han de ser iguales para poder mostrar el contenido creado en el editor.
+Also, the `<plugin />` should have an attribute called _`plugin-data-key`_ taht will have as a value a unique key inside the group of `<plugin />`s that have the template, to be able to be identified correctly and assign it its content. If a visor template would be also defined, keys should be equal to be able to show the created content inside the editor.
 
-A continuación se listarán el resto de atributos que pueden definirse para configurar un contenedor de plugins:
-- _`plugin-data-resizable`_: si se incluye este atributo (no hace falta darle un valor), entonces se activará el redimensionado del mismo.
-- _`plugin-data-initialHeight`_: el valor de este atributo indica el tamaño inicial que se desea que tenga el contenedor de plugins. Puede darse en cualquier unidad, ya sea relativa o absoluta. La forma de determinar el tamaño de los contenedores se realiza del siguiente modo:
- - Si tiene el atributo _`plugin-data-height`"_, se usa su valor. En caso de no tenerlo, se crea y se le da el valor calculado a continuación.
- - Si tiene definido el atributo _`plugin-data-initialHeight`_, se usa su valor. Si no, continúa.
- - Si tiene definido el atributo _`plugin-data-resizable`_, se le da el valor 150 (píxeles). Si no, se le asigna el total de la altura del padre (100%). Tras esto, la altura queda guardada en _"`plugin-data-height`"_ y posteriormente en el estado del plugin.
-- _`plugin-data-default`_: el valor de este atributo es una lista de nombres de plu`package.json`gins separados por espacios que se quiera añadir al contenedor según se cree.
-- _`plugin-data-display-name`_: es el valor que se utiliza en la barra de herramientas para identificar a este contenedor en concreto y poder configurarlo. Si no se asigna ninguno, toma por defecto el valor "Contenedor" y un número.
+Now the rest of the attributes that can be defined in a plugin container will be listed:
+- _`plugin-data-resizable`_: if this attribute is included (doesn't need to be a value), then the resize of itself will be activated. 
+- _`plugin-data-initialHeight`_: the value of this attibute will tell the initial size that the plugin container is defined. It can be any unit, either relative or absolute. The way to determine the size of the containers will be the following way:
+ - If it has the attribute _`plugin-data-height`"_, this value is used. Otherwise, it is created and given.
+ - If it has the attribute _`plugin-data-initialHeight`_, the value is used. Otherways, keeps going.
+ - If it has the attribute _`plugin-data-resizable`_, it is given the value 150(pixels). Otherwise, it is assigned the whole parent height (100%). Afterwards, the height gets stored in _"`plugin-data-height`"_ and aftewards the plugin state.
+- _`plugin-data-default`_: the value of this attributes is a list of names of plugins separated by spaces that want to be added to the container when created.
+- _`plugin-data-display-name`_: it is the value that uses the toolbar to identify this container and configure it. If not assigned any, takes the default value "Container" and a number.
 
-### Creación del plugin para el visor
-La creación del plugin para el visor no requiere de conocimientos adicionales a los ya vistos, si bien es cierto que las funciones auxiliares toman más relevancia aquí ya que es donde se pueden usar (en el modo edición no se puede interactuar con el interior de los plugins). Sin embargo, como no es obligatorio que un plugin tenga desarrollados ambos modos (por ejemplo, en una imagen no tiene sentido), se permite la inclusión de funciones auxiliares por si se quisiera algún tipo de interacción en la visualización (que abriera un enlace web, por poner un caso).
+### Plugin creation for the visor
+Plugin creation for the visor doesn't need new knowledge, but aditional functions are more relevante here because they can be used (in editing mode, there's no way you can interect with plugin inside). Nevertheless, it is not mandatory that a plugin have both modes (i.e., in an image it doesn't make sense), it is allowed the inclusion of auxiliar functions in case some visualization interaction is needed (i.e. a web link is opened).
 
-### Estructura de dependencias del plugin
-Las dependencias de un módulo de node habitualmente se definen en un [package.json](https://docs.npmjs.com/files/package.json). Este es un archivo en formato JSON que incluye la versión, el nombre, elementos de configuración y las dependencias entre otras cosas.
+### Dependencies plugin structure
+The dependencies of a node module are normally defined in a [package.json](https://docs.npmjs.com/files/package.json). This is a JSON file that includes de version, name, config elements and dependencies among other things.
 
 ```
 {
-    "name": "nombre del plugin", 	        //(campo obligatorio)
-    "version" : "version del plugin", 	//(campo obligatorio)
+    "name": "plugin name", 	        //(mandatory field)
+    "version" : "plugin version", 	//(mandatory field)
     "dependencies": {
-        "nombre de dependencia de npm": "versión del paquete",
+        "dependency name": "package versionj",
     },
     config:{
         "localDependencies":{
-            "nombre": "ruta a la librería"
+            "name": "library route"
         },
         "aliases": {
-            "nombre de la dependencia": "nombre para exportar"
+            "dependency name": "name to be exported"
         },
         "css": {
-            "nombre" : "ruta al archivo css"
+            "name" : "route to css"
         }
     }
 }
 ```
 
-En un plugin de Dali Editor se permiten tres tipos de dependencias:
-- **Dependencia de npm**: se pueden obtener los repositorios de [npm](https://www.npmjs.com), habitualmente son públicas pero pueden ser privadas, son librerías javascript empaquetadas dentro de un repositorio de npm. Dentro del package.json deben estar en el apartado dependencies. Si quiere utilizarse un nombre global para la dependencia utilizada debe utilizarse -> config -> aliases.
+Inside a plugin there are three kind of dependencies:
+- **NPM dependency**: it can be obtained from [npm](https://www.npmjs.com), they are normally public but can be private, they are javascript libraries packed inside a npm repository. Inside package.json they must be in dependencies part. If it wants to be used a global name for the depedency used should be used -> config -> aliases.
 
-- **Dependencia local**: para inyectar directamente una librería de javascript dentro de la aplicación se deben usar las dependencias locales. Dentro del JSON deben estar dentro de -> config -> dependencies.
+- **Local dependency**: to inject directly a javascript library inside the app local dependencies should be used. Inside the json should be in -> config -> dependencies.
 
-- **Dependencia de estilos**: son hojas de estilos css. Dentro del JSON deben estar dentro de -> config -> css.
+- **Styles dependency**: they are css styles sheets. Inside the JSON should be in -> config -> css.
