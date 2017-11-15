@@ -1,14 +1,14 @@
-## Introducción
-Una de las principales características de Redux es que se basa en la inmutabilidad, es decir, cuando se quiere cambiar un objeto, no se le asigna el nuevo valor que se desee sino que se recrea por completo el objeto con el valor actualizado (el objeto no muta). La ventaja de esto es que se puede saber si el objeto ha mutado de manera inmediata (comparando por referencia en vez de por valor, y cuanto más profundo es el objeto, más se nota la diferencia) y si se tiene una librería gráfica que es capaz de repintar de manera eficiente la interfaz (como es el caso de React), se puede apreciar una mejora considerable del rendimiento general de la aplicación. 
+## Introduction
+One of the main features of redux is the inmuttability, to say, when an object want to be changed, it is not assigned to the new value that is wanted otherwise it is recreated again with the updated value (object doesn't mutates). The advantage of this is that we can know if the object has mutated recently (comparing the reference instead of the value, and the deeper is the object, the bigger the difference is) and if there is a graphic library that is able to repaint efficiently the interface(like in React case), it can be appreciated an increase of the application performance.
 
-Para cambiar el estado, principalmente se usa la función [`Object.assign`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/assign) y la notación dispersa ([`...`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_operator)), ambas características definidas en las versiones 6 y 7 de Ecmascript, por lo que aún no están soportadas por todos los navegadores y se tienen que usar funciones traductoras al compilar para asegurar la compatibilidad. Sin embargo, esto no puede usarse en todos los casos necesarios y hay veces que lo que se hace es directamente asignar el nuevo objeto a la porción del estado deseado (por ejemplo, si se quiere reordenar un array de índices).
+To change the state, you will mainly use the function [`Object.assign`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/assign) and the notation spread ([`...`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_operator)), both charactericts are defined in the versions 6 and 7 of Ecmascript, that why they aren't still supported by all browsers and they need to use transpilers functions to ensure compatibility. Nevertheless, it can't be used in all necessary cases and there are sometimes that what is done directly is to assign the new object to the portion of state desired (i.e., if you want to reorded an index array).
 
-Para saber exactamente cómo funcionan estas dos características, lo mejor es consultar la documentación, pero a grandes rasgos lo que hacen es fusionar dos objetos y devolver uno nuevo, en el caso de `Object.assign`, el primer parámetro es un objeto vacío (es el que se devuelve y se rellena con el resultado de la función), el segundo es el objeto original (la parte del estado correspondiente) y el tercero es un objeto con las propiedades del segundo que se desean cambiar y sus nuevos valores. En el caso de la notación dispersa, se usa para indicar que se deben copiar todas las propiedades del objeto indicado y añadir las siguientes a un objeto nuevo (generalmente se usa para añadir elementos a un array). Sin embargo, se puede ver rápidamente que en el caso de querer borrar un elemento de un array, lo más sencillo es devolver uno nuevo filtrando el elemento no deseado.
+To know exactly how these two features work, better check the docs, but mainly they mix both objects and return a new one, in the case of `Object.assign`, the first parameter is an empty object (it is returned and filled with the function result), the second is the original object (the correspondant state part) and the third is an object with the second property that wants to be changed and its new values. In case of a spread notation, it is used to tell that properties should be copied and added to a new object (generally it is used to add elements to an array). Nevertheles, you can see fast in case of deleting an array, the easiest is to return a new name filtering the unwanted element.
 
-Por otra parte, según las guías de diseño de Redux, es recomendable no tratar al estado como un árbol gigantesco de objetos sino de una manera algo más parecida a una base de datos, donde se tiene constancia de los identificadores de los objetos por un lado y de los mismos por otro. Esto ha demostrado ser cómodo en algunas ocasiones, ya que por ejemplo es muy sencillo saber el total de `DaliBox` que hay en una vista en un momento dado, recorrerlos o saber las relaciones de parentesco que hay entre ellos, dado que se guardan los identificadores de los `DaliBox` hijos y luego se dispone de un diccionario con todos ellos para acceder a sus datos en concreto.
+Also, after the design guides of Redux, it is recommended not to treat the state as a gigantic tree of objects but more as a database, where you can know the ids of elements somewhere from one place or another. This has been shown to be comfortable sometimes, i.e. it is very easy to know how many `DaliBox` there is in a view in a certain moment, go through them or tell the parentship relationships between them, because that the identifiers are stored of the `DaliBox` children and there is a dictionary of them to access to its data.
 
-## Descripción
-A continuación, se puede observar un estado de ejemplo y tras ello, una breve descripción de los elementos más relevantes.
+## Description
+These are the elements of the state and after, a brief descriptions of the most relevant elements.
 
 ```javascript
 {
@@ -740,37 +740,36 @@ A continuación, se puede observar un estado de ejemplo y tras ello, una breve d
     }
 }
 ```
+- Everything here is in the object _present_ because when the application is being executed, in reality the it is saved the actual state, the past, the future and the actions history, to undo and redo them.
+- _globalConfig_ is a dictionary that has the global proyect configuration. In the section [Configuración Global](https://github.com/ging/dali_editor/wiki/GlobalConfig) every of the properties are explained.
+- _boxesById_ is a dictionary that contains every `DaliBox` using its identifier as key. It can be appreciated that every of the has a lot of information:
+ -_id_: tells if it is a `DaliBox`, the identifier begins with "bo-", if it is a `DaliBoxSortable`, begins with "bs-".
+ - _parent_: parent identifier. It can be either a view (page or sections) or another `DaliBox`.
+ - _container: container identifier. If it is a child of a `DaliBox`, it will be store inside a `SortableContainer`, and this property will store the identifier of itself (this `SortableContainer` and probably other will appear as `DaliBox` children).
+ - _children_: array with children identifiers (refering to `SortableContainer`, and not to `DaliBox`),
+ - _sortableContainers_: dictionary that contains the definition of every `SortableContainer` children of the actual `DaliBox`. These have an ids array (this time `DaliBox`), height and distribution of columns and rows of the `SortableContainer`.
+ - _content_: JSON that discraves the HTML of the plugin template.
+ - _text_: variable that saves the exact output of CKEditor to restore it when editing again. It is only used if the plugin has activated text edition.
+ - _draggable_: boolean that tells if you can drag inside its container.
+ - _resizable_: boolean that tells if you can modify its size manually.
+ - _col_: column number taht is inside its `SortableContainer`.
+ - _row_: row number that is inside its `SortableContainer`
+ - _position_: Dictionary that includes information about the position of a `DaliBox`. Precisely:
+    - _x_: Position **x**.
+    - _y_: Position **y**.
+    - _type_: Can be a floating box (`absolute`) or ordered (`relative`)
+- _boxSelected_: stores the identifier of the `DaliBox` selecting or -1 if none
+- _boxes_ it is an array where al `DaliBox` identifiers are inside a course.
+- _navItemsIds_ it is an array where all identfiers of every views (page and sections) are.
+- _navItemsById_ it is a dictionary that contains all views using its identifier as key (as prefix "se-" for sections and "pa-" for pages). Also, there is always a ghost view with a 0 identifier that is the parent of every single view.
+- _navItemSelected_ stores the unique identifier of the view that is being edited
+- _containedViewsById_ it is a dictionary that contains every contained view using its identifier as key (it is used "cv-" as prefix to distinguish from the others). It is important to tell that, because all the views are at the same level, the object `parent` of every of them references the `DaliBox` and tells the concrete place where it is linked. In the example is clearly understood.
+- _containedViewSelected_ stores the unique identifier of the contained view that is being edited
+- _indexSelected_ stores the unique identifier of the contained view or view that is being edited in the index, in other words, the one that can be deleted, create pages, etc.
+- _toolbarsById_ it is a dictionary with every toolbar of the `DaliBox`, using as an identifier key of the correspondant `DaliBox`. The following properties are specially relevant:
+ - _controls_: contains the buttons defition of the toolbar the way is specified in the plugin. Also, a series of buttons appear automatically, like the height buttons and width when `DaliBox` is inside a `SortableContainer` or a textbox to specify the alias.
+ - _config_: stores plugin configuration.
+ - _state_: store plugin state. The [rich plugins](https://github.com/ging/dali_editor/wiki/RichPlugins) have an object `__marks` inside its state where they store the marks
 
-- Todo está englobado en el objeto _present_ porque cuando la aplicación se está ejecutando, en realidad se guarda el estado actual, el pasado, el futuro y el historial de acciones, para poder deshacerlas y rehacerlas.
-- _globalConfig_ es un diccionario que contiene la configuración global del proyecto. En la sección de [Configuración Global](https://github.com/ging/dali_editor/wiki/GlobalConfig) se explica cada una de las propiedades
-- _boxesById_ es un diccionario que contiene todas los `DaliBox` usando su identificador como clave. Se puede apreciar que  cada una tiene mucha información entre la que destaca:
- - _id_: si se trata de un `DaliBox`, el identificador empieza por "bo-", si es un `DaliBoxSortable`, por "bs-".
- - _parent_: el identificador del padre. Puede ser tanto una vista (página o sección) como otro `DaliBox`.
- - _container_: el identificador del contenedor. Si es hijo de un `DaliBox`, estará alojado en un `SortableContainer` y esta propiedad guarda el identificador del mismo (este `SortableContainer` y probablemente otros aparecerán como hijos del  `DaliBox` padre.
- - _children_: array de identificadores de hijos (se refiere a `SortableContainer`, no a `DaliBox`).
- - _sortableContainers_: diccionario que contiene la definición de todos los `SortableContainer` hijos del `DaliBox` actual. Estos tienen un array de identificadores (esta vez de `DaliBox`), altura y distribución de filas y columnas del `SortableContainer`.
- - _content_: JSON que describe el HTML de la plantilla del plugin.
- - _text_: variable que guarda la salida exacta del CKEditor para reestablecerla al volver a editar. Sólo se usa si el plugin ha activado la edición de texto.
- - _draggable_: Booleano que indica si se puede arrastrar dentro de su contenedor.
- - _resizable_: Booleano que indica si se puede modificar su tamaño manualmente.
- - _col_: Número de columna en el que está dentro de su `SortableContainer`.
- - _row_: Número de fila en el que está dentro de su `SortableContainer`.
- - _position_: Diccionario que incluye información sobre el posicionamento de un `DaliBox`. Concretamente:
-    - _x_: Posición **x**.
-    - _y_: Posición **y**.
-    - _type_: Puede ser una caja flotante (`absolute`) o ordenada (`relative`)
-- _boxSelected_ almacena el identificador del `DaliBox` seleccionado o -1 si no hay ninguno.
-- _boxes_ es un array con todos los identificadores de todos los `DaliBox` en el curso.
-- _navItemsIds_ es un array con todos los identificadores de todas las vistas (páginas y secciones) del curso.
-- _navItemsById_ es un diccionario que contiene todas las vistas usando su identificador como clave (como prefijo se usa "se-" para las secciones y "pa-" para las páginas). Es de destacar que siempre existe una vista fantasma con identificador 0 que es el padre del resto.
-- _navItemSelected_ almacena el identificador único de la vista que se está editando.
-- _containedViewsById_ es un diccionario que contiene todas las vistas contenidas usando su identificador como clave (se usa "cv-" como prefijo para distinguirse de las demás vistas). Es importante destacar que, como todas las vistas contenidas están al mismo nivel), el objeto `parent` de cada una hace referencia a las `DaliBox` y marca concreta desde las que se enlaza. En el ejemplo se ve claramente.
-- _containedViewSelected_ almacena el identificador único de la vista contenida que se está editando.
-- _indexSelected_ almacena el identificador único de la vista contenida o vista que se está editando en el índice, es decir, la que se puede eliminar, crear páginas hijas/hermanas, etc.
-- _toolbarsById_ es un diccionario con todas las barras de herramientas de los `DaliBox`, usando como clave el identificador del `DaliBox` correspondiente. Las siguientes propiedades son especialmente relevantes:
- - _controls_: contiene la definición de los botones de la barra de herramientas tal y como se especifique en el plugin. Además, aparecen una serie de botones de manera automática, como pueden ser los controles de altura y anchura cuando el `DaliBox` está dentro de un `SortableContainer` o una caja de texto para especificar el alias.
- - _config_: almacena la configuración del plugin.
- - _state_: almacena el estado del plugin. Los [plugins enriquecidos](https://github.com/ging/dali_editor/wiki/RichPlugins) tienen un objeto `__marks` dentro de su estado donde almacenan las marcas.
-
-## Mejoras futuras
-Eliminar las propiedades del estado que ya no se usen o que sean redundantes
+## Future improvement
+Delete properties of a state that are not used or are redundant
