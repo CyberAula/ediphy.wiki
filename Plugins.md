@@ -1,15 +1,15 @@
 ## Dali.Plugins
-Este objeto contiene los métodos necesarios para cargar los plugins y obtener las definiciones y las instancias de los mismos, además de una serie de propiedades y funciones internas.
+This object contains the neccesary methods to load the plugins and to obtain the definitions and instances of themselves , also a series of properties and internal functions.
 
-- **pluginInstancesList**: este objeto contiene las instancias de los plugins.
-- **plugins**: este array contiene los nombres de todos los plugins que se quieren cargar en la aplicación.
-- **loadPluginFile**: dado el nombre de un plugin, esta función hace una llamada AJAX para cargar el fichero del plugin, tanto el del modo "editor" como el del modo "visor" (si lo tuviera). Por el formato que tienen los plugins, al ser cargados se añaden automáticamente a los objetos `Dali.Plugins` y `Dali.Visor.Plugins`. Esto se hace dentro de un `Promise`, para que al finalizar la llamada AJAX se puedan resolver y ejecutar el código que se desee (en este caso, instanciar los plugins).
-Hasta aquí eran propiedades privadas. Las siguientes están accesibles.
-- **get**: dado el nombre de un plugin, devuelve su instancia.
-- **getAll**: devuelve las instancias de todos los plugins.
-- **getPluginsInView**: dado el identificador de una vista y un parámetro booleano, este método hace una llamada a la API para obtener los plugins añadidos a la vista indicada. Si el booleano es positivo, entonces sólo se devolverán aquellos que hayan especificado un alias. Funciona de manera asíncrona.
-- **getPluginsInCurrentView**: esta función hace una llamada al método **getPluginsInView** sin especificar de qué vista se quieren obtener los plugins.
-- **loadAllAsync**: esta función crea un `Promise` por cada uno de los plugins declarados en el array **plugins** mencionado más arriba, llama a **loadPluginFile** y al finalizar añade a la lista **pluginInstancesList** la instancia del plugin. Debido a la interrelación existente entre `BasePlugin` y la definición del plugin (se hacen llamadas a los métodos del otro desde ambas partes) el procedimiento es instanciar un `Dali.Plugin`, instanciar la definición del plugin seleccionado pasando como parámetro el `Dali.Plugin` anterior, asignar la nueva instancia al `Dali.Plugin` original usando el método **create** y finalmente, asignarla a la lista de instancias **pluginInstancesList**. Se puede ver el código a continuación:
+- **pluginInstancesList**: this object contains plugins instances.
+- **plugins**: this array contains the names of every plugin that wants to be loaded in the application.
+- **loadPluginFile**: given the plugin name, this function makes an asynchronous call to load the plugin file in the "editor" mode and in "visor" mode. Because of the plugin format, when loaded they are automatically added to the objects `Dali.Plugins` and `Dali.Visor.Plugins`. This is done inside a `Promise`, that needs to be ended in the asyncronous called so can be resolved and executed the deried code (in this case, plugins instance). So far these plugin properties were private. The following are accessible:
+- **get**: given the name to a plugin, returns its instance.
+- **getAll** : return instances of all plugins.
+- **getPluginsInView**: given the identifier of a view and a boolean parameter, this method makes an API called to obtain the plugins added to the given view. If boolean is positive, the only will return the ones that specified an alias. It works in an asyncronous way.
+- **getPluginsInCurrentView**: this function makes a call to the method **getPluginsInView** without telling which view are coming the plugins from.
+- **loadAllAsync**: this function creates
+esta función crea un `Promise` por cada uno de los plugins declarados en el array **plugins** mencionado más arriba, llama a **loadPluginFile** y al finalizar añade a la lista **pluginInstancesList** la instancia del plugin. Debido a la interrelación existente entre `BasePlugin` y la definición del plugin (se hacen llamadas a los métodos del otro desde ambas partes) el procedimiento es instanciar un `Dali.Plugin`, instanciar la definición del plugin seleccionado pasando como parámetro el `Dali.Plugin` anterior, asignar la nueva instancia al `Dali.Plugin` original usando el método **create** y finalmente, asignarla a la lista de instancias **pluginInstancesList**. Se puede ver el código a continuación:
 
 ```javascript 
 var plugin = new Dali.Plugin();
@@ -17,18 +17,16 @@ plugin.create(Dali.Plugins[name](plugin));
 pluginInstancesList[name] = plugin;
 ```
 
- Esta función devuelve una nueva `Promise` que con la lista de `Promise`s creadas anteriormente, lo que hace que todo el método sea asíncrono.
+ This function returns a new `Promise` that whit `Promises` List create before, makes that everything in the method will be asynchronous.
+
 
 ## Dali.Visor.Plugins
-Este objeto expone los métodos para trabajar con la lista de instancias de los plugins adecuadas al formato requerido por el visor y por el exportador (definición "modo visor"). Estos son:
+This object exposes the methods to work with the instances list of the plugins in the proper format required by visor and exporter ("visor mode" definition). These are:
 
-- **get**: devuelve la instancia del plugin cuyo nombre es pasado como parámetro.
+- **get**: returns the instance which plugin is passed as parameter.
 
-- **getAll**: devuelve las instancias de todos los plugins.
+- **getAll**: returns instances of every plugin.
 
-- **add**: crea una instancia de nueva de un plugin y la añade a la lista. En todo momento sólo va a haber una instancia de un plugin; si por alguna razón este método fuera llamado dos veces para el mismo plugin, la anterior instancia es sobreescrita. Recibe como parámetro el nombre del plugin. Si encuentra la definición del plugin específica para el "modo visor", usa esta para instanciar el plugin, en caso contrario, usa la definición del "modo editor". Esto se hace del mismo modo que los `Dali.Plugin`.
+- **add**: creates new instance of a plugin and adds it to the list. At any given time, there will be only one instance of a plugin; if for some reason this method was called twice by the same plugin, the instance before is overwritten. Recieves as parameter the plugin name. If the definition of the plugin was found for "visor mode", use this to instanciate the plugin, otherwise, use the definition of "editor mode". This is done the same mode as `Dali.Plugin`.
 
-Además, al cargar los plugins, sus definiciones se van guardando en este objeto.
-
-##Mejoras futuras#
-Compilar todos los archivos de plugins en uno solo para evitar tener que hacer una petición por plugin al servidor
+Also, when loading the plugins, its definitions keep saving in this object.

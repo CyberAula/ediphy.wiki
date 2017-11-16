@@ -1,29 +1,29 @@
-## Descripción
-Según las guías de diseño de Redux, los reductores han de ser funciones puras, es decir, no pueden tener efectos colaterales y tienen que ser determinísticos, dada una entrada, la salida siempre será igual. En concreto, las entradas a una función reductora son una porción del estado y una acción y la salida es una nueva versión del estado entregado modificado de manera acorde a la acción.
+## Description
+In Redux design guides, reductors should be, pure functions, in other words, they shouldn't have colateral efects and should be deterministics, given an entrance, the exit should be always the same. Precisely, the entrance to a reducting funtcion are a portion of the state and an action and exist is the new version of the state delivered and modified accordingly to the action.
 
-Aparte del requisito de la "pureza", el otro es que un reductor siempre debe devolver algo. El principal motivo es que el estado se construye a partir de los resultados de los distintos reductores, no existe como tal de manera independiente y se reconstruye según los resultados de los reductores. 
+Outside the "purity" requirement, other is that reductor always needs to return something. The main reason is because the state is built from results of different reducers, and it does not exist as in a different part and reconstructed upon the reducers results.
 
-Redux proporciona un método llamado _"combineReducers"_ que lo que hace es, dado un objeto especial, devuelve un único reductor que engloba a todos los demás y que podrá usarse para construir el almacén. Este objeto especial es el que define la forma que va a tener el estado, ya que contiene las funciones reductoras asociadas a una clave. Por tanto, al construir el almacén, se invocará al método _"combineReducers"_, que llamará uno por uno a todos los reductores especificados sin pasarles ningún argumento y, dado que están obligados a devolver siempre un valor, el valor por defecto que devuelvan será el valor inicial para la porción del estado a la que están asociados. Posteriormente, cuando se lance una acción, también se llamará a este método que proporcionará a cada reductor el valor que devolvió la última vez (su porción del estado) y la acción lanzada. Si se desea que la acción afecte a esa parte del estado, entonces se devolverá una nueva versión, si no, se devolverá la entregada.
+Redux provides a method called _"combineReducers"_ its purpose is, given an special object, return an only reducer that takes everything else and that could be used to build the "warehouse". This special object is the one that describes the shape that the state will have, because it contains the reducer functions associated with a key. Therefore, when building the warehouse, it will called the method _"combineReducers"_, that will call one by one different reducers specified without taking any argument and, because they are obliged to return always a value, the default value, that return will be the initial value for the state portion that are associated to. Afterwards, when an action is thrown, also this method will be called that will provide every reducer the last returned value (its state portion) and the thrown action. If is desired that the action affects this part of the state, then it will be returned a new version, else, the delivered.
 
-A continuación, se explicarán los reductores utilizados, pero sin entrar demasiado en detalle:
+Now, used reducers will be explain, not deeply:
 
-|Clave asignada|Nombre de la función|Forma del resultado|Función que realiza|
+|Asigned key|Name of the function|Shape of result|Function that makes|
 |---  |---   |---  |---    |
-|globalConfig|globalConfig|```{ title: Nuevo curso,  version: '1.0.0', difficulty: 'easy', ... }```|Configuración global del curso|
-|pageModalToggled|togglePageModal|```{value: false, caller: "bo-124214"}```|Usado para desplegar el modal de selección de vista al crear una nueva|
-|boxesById|boxesById|```{"bo-124214": caja0, "bo-124215": caja1}```|Crea el diccionario que contiene todas las cajas|
-|boxSelected|boxSelected|```"bo-124214"```|Indica la caja seleccionada|
-|boxes|boxesIds|```["bo-124214", "bo-124215"]```|Crea el array de identificadores de cajas|
-|navItemsIds|navItemsIds|```[0, "se-123321"]```|Crea el array de identificadores de vistas|
-|navItemSelected|navItemSelected|```"se-123321"```|Indica la vista seleccionada|
-|navItemsById|navItemsById|```{0: seccion0, "se-123321": vista0}```|Crea el diccionario que contiene todas las vistas|
-|toolbarsById|toolbarsById|```{"bo-124214": barra0, "bo-124215": barra1}```|Crea el diccionario que contiene todas las barras de herramientas|
-|containedViewSelected|containedViewSelected|```"cv-123321"```|Indica la vista contenida seleccionada|
-|containedViewsById|containedViewsById|```{"cv-123321": vista0, "cv-456321": vista1}```|Crea el diccionario que contiene todas las vistas contenidas|
-|indexSelected|indexSelected|```"se-123321"``` o ```"cv-123321"```|Indica la vista o vista contenida seleccionada en el índice para poder eliminarla, crear vistas hermanas/hijas, etc.|
+|globalConfig|globalConfig|```{ title: New course,  version: '1.0.0', difficulty: 'easy', ... }```| Global Config of the file|
+|pageModalToggled|togglePageModal|```{value: false, caller: "bo-124214"}```|Used to deploy the selection modal when creating a new one|
+|boxesById|boxesById|```{"bo-124214": caja0, "bo-124215": caja1}```|Creates the dictionary that containes all the boxes|
+|boxSelected|boxSelected|```"bo-124214"```|Tells the selected box|
+|boxes|boxesIds|```["bo-124214", "bo-124215"]```|Creates the array of boxes identifiers|
+|navItemsIds|navItemsIds|```[0, "se-123321"]```|Creates the array of views identifiers|
+|navItemSelected|navItemSelected|```"se-123321"```|Tells the selected view|
+|navItemsById|navItemsById|```{0: seccion0, "se-123321": vista0}```|Creates the dictionary that contains every view|
+|toolbarsById|toolbarsById|```{"bo-124214": barra0, "bo-124215": barra1}```|Creates the dictionary that have every toolbar|
+|containedViewSelected|containedViewSelected|```"cv-123321"```|Tells the selected contained view|
+|containedViewsById|containedViewsById|```{"cv-123321": vista0, "cv-456321": vista1}```|Creates the dictionary that has every contained view|
+|indexSelected|indexSelected|```"se-123321"``` o ```"cv-123321"```|Tells the view or contained view selected by the index to be deleted, create brother/children views, etc.|
+|Asigned key|Name of the function|Shape of result|Function that makes|
 
+Also, there is the reducer _"sortableContainers" taht generates the property _"sortableContainers_ of the `DaliBox`, but it doesn't belong to the general state else it is only invoked from the reducer _"boxesById"_. As said before, reducers also attend to actions that consider convenient, in example, _"boxesById"_ listens to the relative actions to `DaliBox`(create, deletes, modify, move, etc.) as the ones in the `SortableContainer`(creates, resizing, change rows and cells distribution, etc.) that's because correspondant reducer is contained inside.
 
-Además, está el reductor _"sortableContainers" que genera la propiedad _"sortableContainers"_ de los `DaliBox`, pero no forma parte del estado general sino que sólo es invocado desde el reductor _"boxesById"_. Como se ha dicho antes, los reductores atienden a las acciones que consideran convenientes, por ejemplo, _"boxesById"_ atiende tanto a las relativas a los `DaliBox`(crear, eliminar, modificar, mover, etc.) como a las de los `SortableContainer`(crear, cambiar el tamaño, cambiar la distribución de filas o columnas, etc.) ya que el reductor correspondiente está contenido dentro.
-
-## Mejoras futuras
-Conseguir un anidamiento de reductores mayor y unos nombre más descriptivos
+## Future improvement
+Get better reducer nesting and better naming

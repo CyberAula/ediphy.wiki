@@ -1,23 +1,22 @@
 ## Plugins Enriquecidos
 
-Los plugins enriquecidos son aquellos que son capaces de interactuar con el resto de la aplicación, en lugar de estar restringidos únicamente al área del plugin. En concreto, los plugins enriquecidos contienen "hotspots" que permiten navegar entre las distintas secciones de un curso o incluso lanzar vistas emergentes (vistas contenidas).
-Los objetos que permiten enlazar estos plugins con distinto contenido se llaman marcas. Las marcas son pequeños iconos que aparecen en el plugin y conducen a un contenido distinto cuando el usuario hace click. Depende del tipo de plugin, las marcas toman distintos valores (píxeles x,y para imagenes, coordenadas para mapa, tiempo para vídeo, etc.)
-A continuación se expondrán los campos adicionales que precisan los plugins enriquecidos respecto de los normales.
+Rich Plugins are the ones that are able to to interact with the rest of the application, instead of being restricted only to a plugin area. Concretely, enriched plugins have "hotspots" that allow to navigate between different sections of a course or even to through emerging views (contained views). Objects allow to link these plugins with different content are called marks. Marks are small icons that appear in the plugin and drive to a certain content when the use does click. Depending on the kind of plugin, marks take different values (pixels x,y for images, coordinates fora  map, and time for the video, etc.)
+Some additional fields would be exposed that precise enriched plugins from normals.
 
-### Campos adicionales de configuración: 
+### Aditional configuration fields:
 #### `getConfig`
 
-Por supuesto, para que un plugin sea enriquecido, lo primero que hay que hacer es marcar como `true` el campo `isRich`. 
-Además es necesario configurar el campo `marksType` como se explica a continuación.
+Of course, for a plugin to be Rich, first of all that has to be done is to flag `true` in `isRich` field.
+Also it is neccesary to config the `marksType` field as in the following explanation.
 
-* **`isRich`**: `true` para hacer que un plugin sea enriquecido.
-* **`marksType`**: Un array con un único objeto javascript con las siguientes propiedades:
-    * **`name`**: Nombre del tipo de marca. Por ejempo 'Coordenadas', 'Posición', 'Momento', etc.
-    * **`format`**: Pista para el usuario de cual debe ser el formato de la marca. Por ejemplo:  '[Lat,Lng]',
-    * **`default`**: Valor por defecto de la marca. Por ejemplo: '40.452,-3.727' para coordenadas.
-    * **`defaultColor`**: Color por defecto del icono de la marca. Por ejemplo: '#222222',
+* **`isRich`**: `true` to make the plugin Rich
+* **`marksType`**: An array with an only javascript object with the following properties:
+    * **`name`**: Name for this kind of mark. i.e. 'Coordinates', 'Position', 'Moment', etc.
+    * **`format`**: Tip for the user to know which is the mark format. i.e. '[Lat,Lng]',
+    * **`default`**: Default value of the mark. i.e. '40.452,-3.727' for coordinates.
+    * **`defaultColor`**: Default color for mark icon. i.e.: '#222222',
     
-Ejemplo:
+Example:
 
 ```javascript
 {
@@ -36,26 +35,25 @@ Ejemplo:
 
     
 
-### Funciones adicionales:
+### Additional functions:
 
 #### `parseRichMarkInput(...value)`
  
-Esta función debe convertir las coordenadas del punto que se clicó al crear la marca, en el valor que queremos que tome la marca.
+This function must convert point coordinates that was clicked when creating the mark, in the value that we wnats the mark to take.
 
-Disponemos del parámetro `value``, que es un array con los siguientes atributos:
+We have the parameter `value`` available that is an array with the following attributes:
+* `value[0]`: Number of pixels from the left edge to the creation marks zone.
+* `value[1]`: Number of pixels from the top edge of the creation marks zone.
+* `value[2]`: Width pixels of the mark creation zone.
+* `value[3]`: Width pixels of the mark creation zone.
 
-* `value[0]`: Número de px desde el extremo izquierdo de la zona de creación de marcas.
-* `value[1]`: Número de px desde el extremo superior de la zona de creación de marcas.
-* `value[2]`: Ancho en px de la zona de creación de marcas.
-* `value[3]`: Alto en px de la zona de creación de marcas.
+The icon represents a mark <img src="https://image.flaticon.com/icons/png/512/33/33622.png" width="20" height="20" /> has 24px width and 26px height, 
+so in case we want to position it from its bottom edge, we should sum 12 to value[0], and 26 to value[1].
 
-El icono que representa una marca <img src="https://image.flaticon.com/icons/png/512/33/33622.png" width="20" height="20" /> tiene 24px de ancho y 26px de alto, 
-por lo que si queremos posicionarlo desde su pico inferior, debemos sumarle 12 a value[0], y 26 a value[1].
-
-Debemos devolver el valor de la ubicación en el formato que hemos especificado en el campo  `marksType`:
+We should return the location value in the specified format in the field `marksType`:
 
 
-Ejemplo:
+Example:
 
 ```javascript
  parseRichMarkInput: function(...value) {
@@ -69,11 +67,12 @@ Ejemplo:
 
 #### `validateValueInput(value)`
 
-Cuando se introduce el valor de la marca directamente (a través del modal), es necesario comprobar que sea un valor correcto.
-El parámetro `value` contiene el valor introducido por el usuario. Tras comprobar si es válido podemos devolver un objeto con los siguientes atributos:
-* *`isWrong`*: Boolean que vale `true` si el valor es incorrecto y `false` si es correcto.
-* *`value`*: El valor definitivo que se almacenará en la marca. Sólo es necesario cuando el valor es correcto. Puede ser el original o se puede alterar (redondear, por ejemplo).
-* *`message`*: El mensaje de error que se le muestra al usuario. Sólo es necesario cuando el valor es incorrecto.
+When a value of a mark is directly input (through the modal), it is neccesary to check that is a correct value.
+The `value` parameter contains the input value by the user. To check if this is valid we can return an object with the following attributes:
+`value` parameter contains the user input. After checking if it is valid we can return an object with the following attributes:
+* *`isWrong`*: Boolean that is `true` if the value is incorrect and `false` if correct
+* *`value`*: Definitive value that the mark will store. It is only neccesary when the value is correct. Can be the original or can be altered(rounding, as example)
+* *`message`*: Error message that is shown to the user. Only neccesary when value is incorrect.
 
 ```javascript
 validateValueInput: function(value) {
@@ -94,12 +93,13 @@ validateValueInput: function(value) {
 ```
 
 
-### Mostrando las marcas en el plugin
+### Showing plugin marks
 
 #### `getRenderTemplate`
 
-Es responsabilidad del creador de plugins el mostrar las marcas en el componente. Esto se realizará desde `getRenderTemplate`.
-Las marcas se almacenan en el estado de la siguiente manera:
+It is the creator responsability for the plugin to show components mark. This will happen from `getRenderTemplate`.
+The marks are stored in the state the following way:
+
 ```javascript
 state: {
     ...,
@@ -116,7 +116,7 @@ state: {
     }
 }
 ```
-Por lo que tendremos que utilizar esa información para renderizar las marcas en el HTML de nuestro plugin. A continuación se muestra un ejemplo de un plugin de imagen con marcas hecho en React.
+Therefore we should use these all information to render HTML marks for our plugin. Now an image plugin with marks is shown as an example made in React.
 
 ```javascript
 getRenderTemplate: function(state) {
@@ -154,18 +154,18 @@ getRenderTemplate: function(state) {
     }
 ```
 
-Como se ve en el ejemplo, hay que tener en cuenta varios puntos importantes:
-* La zona de creación de marcas debe estar marcada con la clase `dropableRichZone`
-* Debemos parsear el valor de las marcas para obtener, en este caso, las coordenadas ***x*** e ***y*** por separado.
-* Como se ha mencionado antes, al posicionar las marcas tenemos que tener en cuenta el offset de *12px* horizontal y *24px* vertical del cursor.
-* Es necesario envolver la marca en el componente `MarkEditor` para poder editar las marcas arrastrándolas.
-* Se debe especificar también una plantilla para el **visor** en la que se muestren las marcas sin el envoltorio de `MarkEditor`.
+As seen in the example, there are several points to know:
+* Creation mark zone should marked by the class `dropableRichZone`
+* We should parse the value of the marks to obtain, in this case, the coordinates ***x*** and ***y*** separately
+* As said before, when setting the mark position we should realize the offset of *12px* horizontal and *24px* vertical of the cursor.
+* It is neccesary to wrap the mark in the component `MarkEditor` to be able to edit the marks dragging them.
+* It also should be specified in a **visor** template where the marks are shown withouth the wrap of `MarkEditor`.
 
-### Avanzado: Creación de marcas
+### Advanced: Mark Creation
 
-La API de plugins gestiona internamente la creación de marcas, por lo que si estás desarrollando un plugin no debes preocuparte por eso.
-Si por el contrario quieres contribuir al desarrollo del editor en general, puede que te interese saber como se gestionan las marcas dentro del estado del plugin.
-En la `toolbar` de la `DaliBox` de un plugin enriquecido se añade el objeto `__marks`, que contiene todas las marcas de dicha `DaliBox`. Un ejemplo de `__marks` es el siguiente:
+The plugins API manages internally the marks creation, in case you are developing the plugin you shouldn't care about it.
+On the contrary if you want to contribute to the general editor development, it can be interesting to know how these marks are managed inside the plugin state.
+In the `toolbar` of the `DaliBox` of a Rich Plugin `__marks` object is added, and contain all the marks from that `DaliBox`. In example of `__marks` is the following: siguiente:
 
 ```javascript
 __marks: {
@@ -181,16 +181,16 @@ __marks: {
 }
 ```
 
-A continuacion se explicará el significado de cada propiedad:
-* **`color`**: El color que tendrá la marca, en formato hex.
-* **`connectMode`**: El tipo de enlace de la marca. En principio existen 3:
-    * **`new`**: Enlaza a una vista contenida nueva, que se crea a la vez que la marca.  Ejemplo: `cv-14892323234342`.
-    * **`existing`**: Enlaza a una vista o vista contenida existente. Ejemplo: `pa-3232323234342`.
-    * **`url`**: Enlaza a una URL externa. Ejemplo: 'https://github.com'
-* **`connection`**: El destino de la marca. Puede ser una vista contenida, una vista normal o una URL externa.
-* **`displayMode`**: Por ahora siempre toma el valor `"navigate"`.
-* **`id`**: Identificador único de la marca, debe coincidir con la key que se le proporciona en el objecto `__marks`
-* **`title`**: Título de la marca.
-* **`value`**: Valor de la marca.
+Here it is explained the meaning of every property:
+* **`color`**: Mark color in hex format.
+* **`connectMode`**: Kind of link for the mark. Mainly 3:
+    * **`new`**: Links to a new contained view, that is created at the same time as the mark. Example: `cv-14892323234342`.
+    * **`existing`**: Links to an existant view or contained view. Example:`pa-3232323234342`.
+    * **`url`**: Link to an external URL. Example: 'https://github.com'.
+* **`connection`**: The mark destination. Can be a contained view, a new view or an external URL.
+* **`displayMode`**: For now, always take the `"navigate"` value.
+* **`id`**: Unique mark identifier, should be the same as the key provided in the object `__marks`.
+* **`title`**: Mark title.
+* **`value`**: Mark value.
 
-Tienes acceso a todas estas propiedades desde el fichero de definición del plugin, por lo que puedes usarlas para influir en la forma en la que se muestran las marcas.
+You have access to all these properties from the definition plugin file, so you can use them to influence the form that marks are shown.
