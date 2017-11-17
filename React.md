@@ -1,5 +1,5 @@
 ## Introduction
-React is a Javascript library for creating web user interfaces that was developed by Facebook. It is used by many companies such as AirBnb, BBC, DailyMotion, Fotocasa, IMDb... beside sFacebook itself and Instagram or Whatsapp Web. It can be thought of as the V in MVC (Model-View-Controller).
+React is a Javascript library for creating web user interfaces that was developed by Facebook. It is used by many companies such as AirBnb, BBC, DailyMotion, Fotocasa, IMDb... along with Facebook itself and Instagram or Whatsapp Web. It can be thought of as the V in MVC (Model-View-Controller).
 
 ## Key concepts
 - **Declarative**: the interfaces are bound to the data in a way that if the data changes so does the view, in an automatic way.
