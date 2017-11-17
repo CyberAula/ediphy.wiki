@@ -1,15 +1,13 @@
-## Introducción
-Redux es un contenedor de estado predecible para aplicaciones Javascript. Ayuda a escribir aplicaciones que se comportan de manera consistente, se ejecutan en distintos entornos (cliente, servidor y nativo) y fáciles de testear. Además de eso, aporta grandes facilidades al desarrollo, como edición en vivo de código combinado con un debugger que permite saltos en el tiempo.
+## Introduction
+Redux is a predictable state container for JavaScript apps. It helps you write applications that behave consistently, run in different environments (client, server, and native), and are easy to test. On top of that, it provides a great developer experience, such as live code editing combined with a time traveling debugger. You can use Redux together with React, or with any other view library. It is tiny (2kB, including dependencies).
 
-Se puede usar con cualquier librería de vistas, pero se lleva especialmente bien con React y es muy ligero (2kB incluyendo dependencias).
+## Key ideas
+Redux is another turn of the screw around the pillars of [Flux](https://github.com/facebook/flux), but it avoids its complexity by extracting key ideas from [Elm](http://elm-lang.org/). Its fundamental concepts could be stated in the following way:
+- The whole state of the application is kept in a tree at a single store. 
+- The only way to change the state is by emitting an action, which is a JS object describing what is happening.
+- In order to specify the actions that change the state, pure reducer functions need to be written (reducers).
 
-## Ideas clave
-Redux da una vuelta de tuerca sobre los pilares de [Flux](https://github.com/facebook/flux), pero evita su complejidad tomando ideas clave de [Elm](http://elm-lang.org/). Sus conceptos fundamentales se podrían enunciar del siguiente modo:
-- Todo el estado de la aplicación se guarda en un árbol de objetos dentro de un único almacén (en inglés, "store").
-- La única manera de cambiar el estado es emitir una acción, un objeto describiendo qué ha pasado.
-- Para especificar cómo las acciones cambian el estado, se escriben funciones reductoras "puras" o reductores (en inglés, "reducers").
-
-Si se compara con Flux, hay una diferencia muy importante y es que Redux ni tiene un Dispatcher ni soporta varios almacenes. Por contra, hay un único almacén con una única función reductora raíz. Al tiempo que la aplicación crece, en vez de ir añadiendo almacenes, lo recomendable es dividir el reductor raíz en reductores más pequeños que operen independientemente unos de otros en distintas partes del estado. Se puede comparar con React en el sentido de que hay un componente padre formado por muchos componentes hijos pequeños.
+If compared to Flux, hay una diferencia muy importante y es que Redux ni tiene un Dispatcher ni soporta varios almacenes. Por contra, hay un único almacén con una única función reductora raíz. Al tiempo que la aplicación crece, en vez de ir añadiendo almacenes, lo recomendable es dividir el reductor raíz en reductores más pequeños que operen independientemente unos de otros en distintas partes del estado. Se puede comparar con React en el sentido de que hay un componente padre formado por muchos componentes hijos pequeños.
 
 Esta arquitectura puede parecer demasiado compleja para aplicaciones pequeñas, pero lo bueno de este patrón es su habilidad para escalar y al mismo tiempo permite herramientas de desarrollo muy potentes ya que se puede detectar cada mutación del estado, su causa y sus consecuencias.
 
