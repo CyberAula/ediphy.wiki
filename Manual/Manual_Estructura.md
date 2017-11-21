@@ -1,5 +1,5 @@
-![Índice](https://raw.githubusercontent.com/wiki/ging/dali_editor/img/indice.jpg)
-Utilizando Dalí podrás crear cursos on-line de forma fácil y luego exportarlos para publicarlos en la plataforma que desees.
+![Índice](https://raw.githubusercontent.com/wiki/ging/ediphy/img/indice.jpg)
+Utilizando Ediphy podrás crear cursos on-line de forma fácil y luego exportarlos para publicarlos en la plataforma que desees.
 A la izquierda de la aplicación encontrarás la zona correspondiente al índice podrás ver y editar la estructura del curso.
 Un curso puede tener secciones y páginas. Las **secciones** son directorios para agrupar y organizar mejor el contenido. Pueden contener otras secciones o páginas.
 Las **páginas** pueden ser de dos tipos:

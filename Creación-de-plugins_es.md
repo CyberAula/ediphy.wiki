@@ -18,7 +18,7 @@ Antes de ponernos a programar nuestro plugin debemos crear las carpetas y los fi
     _Estructura típica de un plugin_
 
     ```
-    dali_editor/plugins
+    ediphy/plugins
      └── <NombreDelPlugin>
         ├── <NombreDelPlugin>.js
         ├── locales
@@ -130,7 +130,7 @@ Aquí podremos configurar el plugin. Es prácticamente el único método obligat
 getConfig: function () {
   return {
     name: <NombreDelPlugin>,
-    displayName: Dali.i18n.t('PluginName'),
+    displayName: Ediphy.i18n.t('PluginName'),
     category: 'image',
     aspectRatioButtonConfig: {
       location: ["main", "__sortable"],
@@ -141,7 +141,7 @@ getConfig: function () {
 }
 ```
 - **`name`**: debe ser una cadena de texto con el <NombreDelPlugin> que hemos utilizado todo el tiempo.
-- **`displayName`** (opcional): es el nombre que aparecerá en la aplicación de cara al usuario. Si no se especifica, se usará **name**. Se puede usar un valor de los archivos de traducción usando _Dali.i18n.t("clave")_ siendo "clave" la clave asignada en estos archivos.
+- **`displayName`** (opcional): es el nombre que aparecerá en la aplicación de cara al usuario. Si no se especifica, se usará **name**. Se puede usar un valor de los archivos de traducción usando _Ediphy.i18n.t("clave")_ siendo "clave" la clave asignada en estos archivos.
 - **`category`** (opcional): define a qué sección de la barra superior debe añadirse, toma uno de los siguientes valores ("text", "image", "multimedia" ). Si no se asigna ninguno, tendrá por defecto el valor "text", si se asigna uno inválido, el plugin no aparecerá en la barra superior.
 - **`icon`** (opcional): especifica el icono que aparecerá junto al nombre del plugin, debe seleccionarse de esta lista [iconos](https://material.io/icons/). Por defecto vale "fa-cogs" (es un engranaje). En caso de que iconFromUrl (a continuación) sea verdadero, podrá utilizarse cualquier imagen desde una url en vez de un icono de la lista anterior.
 - **`iconFromUrl`** (opcional): es un valor booleano que permite utilizar imágenes en vez de iconos en el apartado icon. Por defecto, es falso.
@@ -174,23 +174,23 @@ getToolbar: function () {
       __name: "Main",
       accordions: {
         basic: {
-          __name: Dali.i18n.t('BasicVideo.Video'),
+          __name: Ediphy.i18n.t('BasicVideo.Video'),
           icon: 'link',
           buttons: {
             url: {
-              __name: Dali.i18n.t('BasicVideo.URL'),
+              __name: Ediphy.i18n.t('BasicVideo.URL'),
               type: 'text',
               value: base.getState().url,
               autoManaged: false
             },
             controls: {
-              __name: Dali.i18n.t('BasicVideo.Show_controls'),
+              __name: Ediphy.i18n.t('BasicVideo.Show_controls'),
               type: 'checkbox',
               checked: base.getState().controls,
               autoManaged: false
             },
             autoplay: {
-              __name: Dali.i18n.t('BasicVideo.Autoplay'),
+              __name: Ediphy.i18n.t('BasicVideo.Autoplay'),
               type: 'checkbox',
               checked: base.getState().autoplay,
               autoManaged: false
@@ -198,11 +198,11 @@ getToolbar: function () {
           }
         },
         style: {
-          __name: Dali.i18n.t('BasicVideo.box_style'),
+          __name: Ediphy.i18n.t('BasicVideo.box_style'),
           icon: 'palette',
           buttons: {
             padding: {
-              __name: Dali.i18n.t('BasicVideo.padding'),
+              __name: Ediphy.i18n.t('BasicVideo.padding'),
               type: 'number',
               value: 0,
               min: 0,
@@ -210,13 +210,13 @@ getToolbar: function () {
               max: 100
             },
             borderStyle: {
-              __name: Dali.i18n.t('BasicVideo.border_style'),
+              __name: Ediphy.i18n.t('BasicVideo.border_style'),
               type: 'select',
               value: 'solid',
               options: ['none', 'hidden', 'dotted', 'dashed', 'solid', 'double', 'groove', 'ridge', 'inset', 'outset', 'initial', 'inherit']
             },
             borderColor: {
-              __name: Dali.i18n.t('BasicVideo.border_color'),
+              __name: Ediphy.i18n.t('BasicVideo.border_color'),
               type: 'color',
               value: '#000000'
             }
@@ -381,7 +381,7 @@ Las dependencias de un módulo de node habitualmente se definen en un [package.j
 }
 ```
 
-En un plugin de Dali Editor se permiten tres tipos de dependencias:
+En un plugin de Ediphy se permiten tres tipos de dependencias:
 - **Dependencia de npm**: se pueden obtener los repositorios de [npm](https://www.npmjs.com), habitualmente son públicas pero pueden ser privadas, son librerías javascript empaquetadas dentro de un repositorio de npm. Dentro del package.json deben estar en el apartado dependencies. Si quiere utilizarse un nombre global para la dependencia utilizada debe utilizarse -> config -> aliases.
 
 - **Dependencia local**: para inyectar directamente una librería de javascript dentro de la aplicación se deben usar las dependencias locales. Dentro del JSON deben estar dentro de -> config -> dependencies.

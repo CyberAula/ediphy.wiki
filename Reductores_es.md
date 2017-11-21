@@ -23,7 +23,7 @@ A continuación, se explicarán los reductores utilizados, pero sin entrar demas
 |indexSelected|indexSelected|```"se-123321"``` o ```"cv-123321"```|Indica la vista o vista contenida seleccionada en el índice para poder eliminarla, crear vistas hermanas/hijas, etc.|
 
 
-Además, está el reductor _"sortableContainers" que genera la propiedad _"sortableContainers"_ de los `DaliBox`, pero no forma parte del estado general sino que sólo es invocado desde el reductor _"boxesById"_. Como se ha dicho antes, los reductores atienden a las acciones que consideran convenientes, por ejemplo, _"boxesById"_ atiende tanto a las relativas a los `DaliBox`(crear, eliminar, modificar, mover, etc.) como a las de los `SortableContainer`(crear, cambiar el tamaño, cambiar la distribución de filas o columnas, etc.) ya que el reductor correspondiente está contenido dentro.
+Además, está el reductor _"sortableContainers" que genera la propiedad _"sortableContainers"_ de los `EditorBox`, pero no forma parte del estado general sino que sólo es invocado desde el reductor _"boxesById"_. Como se ha dicho antes, los reductores atienden a las acciones que consideran convenientes, por ejemplo, _"boxesById"_ atiende tanto a las relativas a los `EditorBox`(crear, eliminar, modificar, mover, etc.) como a las de los `SortableContainer`(crear, cambiar el tamaño, cambiar la distribución de filas o columnas, etc.) ya que el reductor correspondiente está contenido dentro.
 
 ## Mejoras futuras
 Conseguir un anidamiento de reductores mayor y unos nombre más descriptivos

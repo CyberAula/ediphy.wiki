@@ -4,7 +4,7 @@ En la siguiente tabla se muestra el resumen de acciones:
 
 |Tipo|Payload|Función|Descripción|
 |---  |--- |--- |---  |
-|ADD_BOX| `{ids, draggable, resizable, content, toolbar, config, state, initialParams}`  | addBox | Añade un `DaliBox`.|
+|ADD_BOX| `{ids, draggable, resizable, content, toolbar, config, state, initialParams}`  | addBox | Añade un `EditorBox`.|
 |ADD_NAV_ITEM| `{ id, name, parent, type, position, hasContent }` | addNavItem | Añade una vista.|
 |ADD_RICH_MARK| `{ parent, mark, state }` | addRichMark | Añade una marca.|
 |CHANGE_COLS| `{id, parent, distribution, boxesAffected}` | changeCols | Cambia la distribución de columnas en un `SortableContainer`.|
@@ -12,44 +12,44 @@ En la siguiente tabla se muestra el resumen de acciones:
 |CHANGE_GLOBAL_CONFIG| `{prop, value}` | changeGlobalConfig | Edita la configuración global.|
 |CHANGE_NAV_ITEM_NAME| `{id, title}` | changeNavItemName | Renombra una vista.|
 |CHANGE_ROWS| `{id, parent, column, distribution, boxesAffected}` | changeRows | Cambia la distribución de filas en una columna dada de un `SortableContainer`.|
-|CHANGE_SORTABLE_PROPS| `{id, parent, prop, value}` | changeSortableProps | Actualiza el estado de un `DaliBoxSortable`.|
+|CHANGE_SORTABLE_PROPS| `{id, parent, prop, value}` | changeSortableProps | Actualiza el estado de un `EditorBoxSortable`.|
 |CHANGE_UNIT_NUMBER| `{id, value}` | changeUnitNumber | Cambia el numero de unidad de una vista.|
-|DELETE_BOX| `{id, parent, container, children}` | deleteBox | Borra un `DaliBox`.|
+|DELETE_BOX| `{id, parent, container, children}` | deleteBox | Borra un `EditorBox`.|
 |DELETE_CONTAINED_VIEW| `{ids, boxes, parent}` | deleteContainedView | Borra una vista contenida.|
 |DELETE_NAV_ITEM| `{ ids, parent, boxes, containedViews, linkedBoxes }` | deleteNavItem | Borra una vista.|
 |DELETE_SORTABLE_CONTAINER| `{ ids parent, children }` | deleteSortableContainer | Borra un `SortableContainer`.|
-|DROP_BOX| `{ id, row, col }` | dropBox | Suelta caja en una celda de un `DaliBoxSortable`.|
+|DROP_BOX| `{ id, row, col }` | dropBox | Suelta caja en una celda de un `EditorBoxSortable`.|
 |EDIT_RICH_MARK| `{ parent, state, mark, oldConnection, newConnection }` | editRichMark | Edita una marca.|
 |EXPAND_NAV_ITEM| `{id, value}` | expandNavItem | Expande una sección.|
 |FETCH_VISH_RESOURCES_SUCCESS| `{result}` | fetchVishResourcesSuccess | Resultado de importar recursos de VISH.|
 |IMPORT_STATE| `{state}`| importState | Importa estado.
 |INDEX_SELECT| `{id}` | selectIndex | Selecciona una vista/vista contenida para editarla en el índice.
-|MOVE_BOX| `{id, x, y, position, parent, container}` | moveBox | Asigna una nueva posición a un `DaliBox`.
+|MOVE_BOX| `{id, x, y, position, parent, container}` | moveBox | Asigna una nueva posición a un `EditorBox`.
 |REORDER_BOXES| `{ parent, container, order }` | reorderBoxes | Reordena las cajas dentro de un mismo parent.|
-|REORDER_SORTABLE_CONTAINER| `{ ids, parent }` | reorderSortableContainer | Reordena las distintas filas de un `DaliBoxSortable`.|
+|REORDER_SORTABLE_CONTAINER| `{ ids, parent }` | reorderSortableContainer | Reordena las distintas filas de un `EditorBoxSortable`.|
 |REORDER_NAV_ITEM| `{ id, newParent, oldParent, idsInOrder, childrenInOrder }` | reorderNavItem | Reordena las vistas (se pueden cambiar las relaciones de parentesco).|
-|RESIZE_BOX| `{ id, widthButton, heightButton }` | resizeBox  | Cambia el tamaño de un `DaliBox`).|
+|RESIZE_BOX| `{ id, widthButton, heightButton }` | resizeBox  | Cambia el tamaño de un `EditorBox`).|
 |RESIZE_SORTABLE_CONTAINER| `{id, parent, height}` | resizeSortableContainer | Cambia el tamaño de un `SortableContainer`.|
-|SELECT_BOX| `{id}` | selectBox | selecciona un `DaliBox`.|
+|SELECT_BOX| `{id}` | selectBox | selecciona un `EditorBox`.|
 |SELECT_CONTAINED_VIEW| `{id}` | selectContainedView | Selecciona una vista contenida.|
 |SELECT_NAV_ITEM| `{id}` | selectNavItem | Selecciona una vista.|
 |SET_BUSY| `{value, msg}` | setBusy | Servidor ocupado.|
-|TOGGLE_TEXT_EDITOR| `{caller, value}` | toggleTextEditor | Activa la edición de texto de un `DaliBox`.|
-|UPDATE_BOX| `{id, content, toolbar, state}` | updateBox | Actualiza el contenido de un `DaliBox`. |
+|TOGGLE_TEXT_EDITOR| `{caller, value}` | toggleTextEditor | Activa la edición de texto de un `EditorBox`.|
+|UPDATE_BOX| `{id, content, toolbar, state}` | updateBox | Actualiza el contenido de un `EditorBox`. |
 |UPDATE_TOOLBAR| `{id, tab, accordions, name, value}` | updateToolbar | Actualiza la barra de herramientas, ya sea porque cambia la distribución de botones o alguno de sus valores.|
 |UPLOAD_IMAGE| `{url}` | uploadImage | Sube una imagen.|
-|VERTICALLY_ALIGN_BOX| `{id, verticalAlign}` | verticallyAlignBox | Alínea [verticalmente](https://www.w3schools.com/cssref/pr_pos_vertical-align.asp) una `DaliBox`. |
+|VERTICALLY_ALIGN_BOX| `{id, verticalAlign}` | verticallyAlignBox | Alínea [verticalmente](https://www.w3schools.com/cssref/pr_pos_vertical-align.asp) una `EditorBox`. |
 
 
 A continuación se presenta la lista detallada de los tipos ("type") de acciones usadas en el proyecto y una tabla con las propiedades de la carga ("payload"), junto con una breve descripción:
 
 - **ADD_BOX**
-	* **Descripción**: Crea una `DaliBox` o una `DaliBoxSortable`.
+	* **Descripción**: Crea una `EditorBox` o una `EditorBoxSortable`.
     * **Uso**: ``{type: ADD_BOX, payload: {ids, draggable, resizable, content, toolbar, config, state, initialParams}``
     
         |Propiedad | Descripción | Ejemplo|
         |---  |---  |--- |
-        |ids  | Identificadores únicos del `parent`, el `container` y la `DaliBox` en sí | `{id: "bo-1503570010369", parent: "bs-1497983247797", container: "sc-1503570010368"}`|
+        |ids  | Identificadores únicos del `parent`, el `container` y la `EditorBox` en sí | `{id: "bo-1503570010369", parent: "bs-1497983247797", container: "sc-1503570010368"}`|
         |draggable  | Valor booleano que indica si la nueva caja es arrastrable| `false` |
         |resizable  | Valor booleano que indica si la nueva caja es redimensionable| `false` |
         |content  | Contenido a renderizar por la caja. Se obtiene empleando la API de plugins. | ... |
@@ -78,11 +78,11 @@ A continuación se presenta la lista detallada de los tipos ("type") de acciones
         
         |Propiedad|Descripción| Ejemplo|
         |---  |---  |--- |
-        |parent  |Identificador único del `DaliBox` en la que se sitúa la marca| `bo-2726282760493` |
+        |parent  |Identificador único del `EditorBox` en la que se sitúa la marca| `bo-2726282760493` |
         |mark  | Información de la marca | { id: 'rm-123567890123', title: 'Nueva marca', connectMode: 'existing', connection: 'pa-9862763413223', displayMode: 'navigate', value: '45.4,34.3', color: '#333333'}` |
-        |state  |Nuevo estado de la `DaliBox` con las marcas actualizadas|`{url: '...', __ marks: { rm-123567890123: {...}}}`|
+        |state  |Nuevo estado de la `EditorBox` con las marcas actualizadas|`{url: '...', __ marks: { rm-123567890123: {...}}}`|
         
-    ***En la propiedad `connection`, las marcas que enlacen con nuevas vistas contenidas deberán [Ver apartado de creación de marcas en Plugins Enriquecidos](https://github.com/ging/dali_editor/wiki/RichPlugins)
+    ***En la propiedad `connection`, las marcas que enlacen con nuevas vistas contenidas deberán [Ver apartado de creación de marcas en Plugins Enriquecidos](https://github.com/ging/ediphy/wiki/RichPlugins)
         
 - **CHANGE_COLS**
 	* **Descripción**: Cambia la distribución de columnas en un `SortableContainer`.
@@ -91,9 +91,9 @@ A continuación se presenta la lista detallada de los tipos ("type") de acciones
         |Propiedad|Descripción| Ejemplo|
         |---  |---  |--- |
         |id  | Identificador unico del `SortableContainer` en edición | `sc-313456765342` |
-        |parent  | Identificador unico del `DaliBoxSortable` en edición | `bs-983456765342`|
+        |parent  | Identificador unico del `EditorBoxSortable` en edición | `bs-983456765342`|
         |distribution  | Array de distribución de columnas | Dos columnas cada una 50% del ancho `[50,50]` |
-        |boxesAffected  | Las `DaliBox` en el mismo `SortableContainer`| `['bo-423423423', 'bo-1034934834']` |
+        |boxesAffected  | Las `EditorBox` en el mismo `SortableContainer`| `['bo-423423423', 'bo-1034934834']` |
         
 - **CHANGE_CONTAINED_VIEW_NAME**
 	* **Descripción**: Cambia la distribución de filas en una columna dada de un `SortableContainer`.
@@ -113,7 +113,7 @@ A continuación se presenta la lista detallada de los tipos ("type") de acciones
         |prop  | Propiedad global que se desea modificar | `title` |
         |value  |Nuevo valor de la propiedad | `Curso de programación` |
         
-      ***En la [página de GlobalConfig](https://github.com/ging/dali_editor/wiki/GlobalConfig) se pueden ver todas las propiedades disponibles.
+      ***En la [página de GlobalConfig](https://github.com/ging/ediphy/wiki/GlobalConfig) se pueden ver todas las propiedades disponibles.
       
       ***Si deseamos modificar todo el estado de una vez, podemos pasar como `prop` `"STATE"` y como `value`, el nuevo estado completo.
         
@@ -133,19 +133,19 @@ A continuación se presenta la lista detallada de los tipos ("type") de acciones
         |Propiedad|Descripción| Ejemplo|
         |---  |---  |--- |
         |id  | Identificador unico del `SortableContainer` en edición | `sc-313456765342` |
-        |parent  | Identificador unico del `DaliBoxSortable` en edición | `bs-983456765342`|
+        |parent  | Identificador unico del `EditorBoxSortable` en edición | `bs-983456765342`|
         |column  | Número de columna en el que se encuentran dichas filas | Primera columna `0` |
         |distribution  | Array de distribución de filas | Dos filas cada una 50% del alto `[50,50]` |
-        |boxesAffected  | Las `DaliBox` en el mismo `SortableContainer`| `['bo-423423423', 'bo-1034934834']` |        
+        |boxesAffected  | Las `EditorBox` en el mismo `SortableContainer`| `['bo-423423423', 'bo-1034934834']` |
         
 - **CHANGE_SORTABLE_PROPS**
-	* **Descripción**: Actualiza el estado de un `DaliBoxSortable`.
+	* **Descripción**: Actualiza el estado de un `EditorBoxSortable`.
     * **Uso**: ``{type: CHANGE_SORTABLE_PROPS, payload: {id, parent, prop, value}}``
         
         |Propiedad|Descripción| Ejemplo|
         |---  |---  |--- |
         |id  | Identificador unico del `SortableContainer` en edición | `sc-313456765342` |
-        |parent  | Identificador unico del `DaliBoxSortable` en edición | `bs-983456765342`|
+        |parent  | Identificador unico del `EditorBoxSortable` en edición | `bs-983456765342`|
         |prop  |Propiedad a modificar| `textAlign` |
         |value  |Nuevo valor para esa propiedad| `left`|
         
@@ -159,15 +159,15 @@ A continuación se presenta la lista detallada de los tipos ("type") de acciones
         |value  |Nuevo valor de la unidad | `2` |
 
 - **DELETE_BOX**
-	* **Descripción**: Borra un `DaliBox`.
+	* **Descripción**: Borra un `EditorBox`.
     * **Uso**: ``{type: DELETE_BOX, payload: {id, parent, container, children}}``
         
         |Propiedad|Descripción| Ejemplo|
         |---  |---  |--- |
-        |id  | Identificador único del `DaliBox` a eliminar | `bo-4343253665656` |
-        |parent  | Identificador único del padre de la `DaliBox`, puede ser un `DaliBoxSortable` o una vista del tipo `slide` | `bs-4564564564456` o `pa-3453453545654`| 
-        |container  |Identificador único del contenedor de la `DaliBox`, puede ser un `SortableContainer` ó 0 si es una caja flotante (en `slides`)| `0` ó `sc-55756755675` |
-        |children  | Descendientes de la `DaliBox`| [] |
+        |id  | Identificador único del `EditorBox` a eliminar | `bo-4343253665656` |
+        |parent  | Identificador único del padre de la `EditorBox`, puede ser un `EditorBoxSortable` o una vista del tipo `slide` | `bs-4564564564456` o `pa-3453453545654`|
+        |container  |Identificador único del contenedor de la `EditorBox`, puede ser un `SortableContainer` ó 0 si es una caja flotante (en `slides`)| `0` ó `sc-55756755675` |
+        |children  | Descendientes de la `EditorBox`| [] |
         
 - **DELETE_CONTAINED_VIEW**
 	* **Descripción**: Borra una vista contenida.
@@ -177,7 +177,7 @@ A continuación se presenta la lista detallada de los tipos ("type") de acciones
         |---  |---  |--- |
         |ids  |Identificador único de la vista contenida |`cv-6756847835673673` |
         |boxes  |Cajas de dicha vista contenida| `['bs-246525214562', 'bo-55645636345634', 'bo-75783686583568']` |
-        |parent  |`DaliBox` desde la que se enlaza a la vista contenida | `bo-54545345353` |
+        |parent  |`EditorBox` desde la que se enlaza a la vista contenida | `bo-54545345353` |
         
 - **DELETE_NAV_ITEM**
 	* **Descripción**: Borra una vista.
@@ -199,16 +199,16 @@ A continuación se presenta la lista detallada de los tipos ("type") de acciones
         |Propiedad|Descripción| Ejemplo|
         |---  |---  |--- |
         |id  | Identificador único del `SortableContainer` | `sc-35345345353453` |
-        |parent  | Identificador único del `DaliBoxSortable` del que depende el `SortableContainer` | `bs-3453453453345` |
-        |children  | Todas las `DaliBox`que cuelgan del contenedor |`['bo-234243243244', 'bo-3434534534534534', 'bo-67657575675675']` |
+        |parent  | Identificador único del `EditorBoxSortable` del que depende el `SortableContainer` | `bs-3453453453345` |
+        |children  | Todas las `EditorBox`que cuelgan del contenedor |`['bo-234243243244', 'bo-3434534534534534', 'bo-67657575675675']` |
 
 - **DROP_BOX**
-	* **Descripción**: Suelta caja en una celda de un `DaliBoxSortable`.
+	* **Descripción**: Suelta caja en una celda de un `EditorBoxSortable`.
     * **Uso**: ``{type: DROP_BOX, payload: {id, row, col}}``
         
         |Propiedad|Descripción| Ejemplo|
         |---  |---  |--- |
-        |id  | Identificador único de la `DaliBox` movida | `bo-34534543534535` |
+        |id  | Identificador único de la `EditorBox` movida | `bo-34534543534535` |
         |row  | Número de fila destino| `1`|
         |col  | Número de columna destino|`2` |
 
@@ -219,8 +219,8 @@ A continuación se presenta la lista detallada de los tipos ("type") de acciones
         
         |Propiedad|Descripción| Ejemplo|
         |---  |---  |--- |
-        |parent  | Identificador único de `DaliBox` al que pertenece la marca| `bo-3434344333434`|
-        |state  | Nuevo estado del `DaliBox` | { ..., __marks: { ... } |
+        |parent  | Identificador único de `EditorBox` al que pertenece la marca| `bo-3434344333434`|
+        |state  | Nuevo estado del `EditorBox` | { ..., __marks: { ... } |
         |mark  | Identificado único de la marca | `rm-434343344343443` |
         |oldConnection  | Antigua conexión de la marca | `cv-435345345345345: {...}`|
         |newConnection  | Nueva conexión de la marca |`pa-223345345345345` |
@@ -259,17 +259,17 @@ A continuación se presenta la lista detallada de los tipos ("type") de acciones
         |id | Identificador único de la vista o vista contenida seleccionada | `se-3453534543535` o `pa-345345435344` o `cv-3433453453453454` |        
 
 - **MOVE_BOX**
-	* **Descripción**: Asigna una nueva posición a un `DaliBox`.
+	* **Descripción**: Asigna una nueva posición a un `EditorBox`.
     * **Uso**: ``{type: MOVE_BOX, payload: {id, x, y, position, parent, container}}``
         
         |Propiedad|Descripción| Ejemplo|
         |---  |---  |--- |
-        |id  | Identificador único del `DaliBox` |'bo-4534534534543535` |
+        |id  | Identificador único del `EditorBox` |'bo-4534534534543535` |
         |x  | Nueva coordenada ***x***| `50` |
         |y  | Nueva coordenada ***y***| `10`|
         |position  | Si se trata de una caja flotante u ordenada |`absolute` o `relative` |
-        |parent  | Identificador único del padre de la `DaliBox`, puede ser un `DaliBoxSortable` o una vista del tipo `slide` | `bs-4564564564456` o `pa-3453453545654`| 
-        |container  |Identificador único del contenedor de la `DaliBox`, puede ser un `SortableContainer` ó 0 si es una caja flotante (en `slides`)| `0` ó `sc-55756755675` |
+        |parent  | Identificador único del padre de la `EditorBox`, puede ser un `EditorBoxSortable` o una vista del tipo `slide` | `bs-4564564564456` o `pa-3453453545654`|
+        |container  |Identificador único del contenedor de la `EditorBox`, puede ser un `SortableContainer` ó 0 si es una caja flotante (en `slides`)| `0` ó `sc-55756755675` |
                 
 
 - **REORDER_BOXES**
@@ -278,9 +278,9 @@ A continuación se presenta la lista detallada de los tipos ("type") de acciones
         
         |Propiedad|Descripción| Ejemplo|
         |---  |---  |--- |
-        |parent  | Identificador único del padre de la `DaliBox`, puede ser un `DaliBoxSortable` o una vista del tipo `slide` | `bs-4564564564456` o `pa-3453453545654`| 
-        |container  |Identificador único del contenedor de la `DaliBox`, puede ser un `SortableContainer` ó 0 si es una caja flotante (en `slides`)| `0` ó `sc-55756755675` |
-        |order  | Array con todos los `Dalibox` hijos ordenados| `['bo-2334534534534', 'bo-5435345345345', 'bo-433534534534']` |
+        |parent  | Identificador único del padre de la `EditorBox`, puede ser un `EditorBoxSortable` o una vista del tipo `slide` | `bs-4564564564456` o `pa-3453453545654`|
+        |container  |Identificador único del contenedor de la `EditorBox`, puede ser un `SortableContainer` ó 0 si es una caja flotante (en `slides`)| `0` ó `sc-55756755675` |
+        |order  | Array con todos los `EditorBox` hijos ordenados| `['bo-2334534534534', 'bo-5435345345345', 'bo-433534534534']` |
 
 - **REORDER_NAV_ITEM**
 	* **Descripción**: Reordena las vistas (se pueden cambiar las relaciones de parentesco).
@@ -295,23 +295,23 @@ A continuación se presenta la lista detallada de los tipos ("type") de acciones
         |childrenInOrder  | Todas las vistas hijas de la vista movida | `[]` (en este caso ninguna, porque solo las secciones tienen hijos) |
 
 - **REORDER_SORTABLE_CONTAINER**
-	* **Descripción**: Reordena los distintas contenedores de un `DaliBoxSortable`.
+	* **Descripción**: Reordena los distintas contenedores de un `EditorBoxSortable`.
     * **Uso**: ``{type: REORDER_SORTABLE_CONTAINER, payload: { ids, parent }}``
         
         |Propiedad|Descripción| Ejemplo|
         |---  |---  |--- |
         |ids | Lista ordenada de los `SortableContainer`| `['sc-43453453453', 'sc-23223232323', 'sc-121212121212']` |
-        |parent  | `DaliBoxSortable` padre | `bs-234423423423432` |
+        |parent  | `EditorBoxSortable` padre | `bs-234423423423432` |
 
 - **RESIZE_BOX**
-	* **Descripción**: Cambia el tamaño de un `DaliBox`).
+	* **Descripción**: Cambia el tamaño de un `EditorBox`).
     * **Uso**: ``{type: RESIZE_BOX, payload: { id, widthButton, heightButton }}``
         
         |Propiedad|Descripción| Ejemplo|
         |---  |---  |--- |
-        |id  | Identificador único del `DaliBox` |`bo-232442342222` |
-        |widthButton  | Nuevo ancho del `DaliBox` | `40%` |
-        |heightButton  | Nuevo alto del `DaliBox`  | `20%` |
+        |id  | Identificador único del `EditorBox` |`bo-232442342222` |
+        |widthButton  | Nuevo ancho del `EditorBox` | `40%` |
+        |heightButton  | Nuevo alto del `EditorBox`  | `20%` |
 
 - **RESIZE_SORTABLE_CONTAINER**
 	* **Descripción**: Cambia el tamaño de un `SortableContainer`.
@@ -320,16 +320,16 @@ A continuación se presenta la lista detallada de los tipos ("type") de acciones
         |Propiedad|Descripción| Ejemplo|
         |---  |---  |--- |
         |id  | Identificador único del `SortableContainer` |`sc-232442342222` |
-        |parent  | `DaliBoxSortable` padre | `bs-234423423423432` |
+        |parent  | `EditorBoxSortable` padre | `bs-234423423423432` |
         |height  | Nueva altura (en px)| `200` |
 
 - **SELECT_BOX**
-	* **Descripción**: Selecciona un `DaliBox`.
+	* **Descripción**: Selecciona un `EditorBox`.
     * **Uso**: ``{type: SELECT_BOX, payload: {id}}``
         
         |Propiedad|Descripción| Ejemplo|
         |---  |---  |--- |
-        |id  | Identificador único del `DaliBox` seleccionado |`bo-232442342222` |
+        |id  | Identificador único del `EditorBox` seleccionado |`bo-232442342222` |
 
 - **SELECT_CONTAINED_VIEW**
 	* **Descripción**: Selecciona una vista contenida.
@@ -357,22 +357,22 @@ A continuación se presenta la lista detallada de los tipos ("type") de acciones
         |msg  | Mensaje que se muestra al usuario tras el cambio | `'Guardando...'` |
 
 - **TOGGLE_TEXT_EDITOR**
-	* **Descripción**: Activa la edición de texto de un `DaliBox`.
+	* **Descripción**: Activa la edición de texto de un `EditorBox`.
     * **Uso**: ``{type: TOGGLE_TEXT_EDITOR, payload: {caller, value}}``
         
         |Propiedad|Descripción| Ejemplo|
         |---  |---  |--- |
-        |caller  | Identificador único del `DaliBox` para el que se desea activar la edición de texto |`bo-33434343343434`|
+        |caller  | Identificador único del `EditorBox` para el que se desea activar la edición de texto |`bo-33434343343434`|
         |value  | Valor booleano que indica si está activada o desactivada la edición de texto | `true` o `false` |
 
 
 - **UPDATE_BOX**
-	* **Descripción**: Actualiza el contenido de un `DaliBox`.
+	* **Descripción**: Actualiza el contenido de un `EditorBox`.
     * **Uso**: ``{type: UPDATE_BOX, payload: {id, content, toolbar, state}}``
 
         |Propiedad|Descripción| Ejemplo|
         |---  |---  |--- |
-        |id  | Identificador único del `DaliBox` a actualizar |`bo-33434343343434`|
+        |id  | Identificador único del `EditorBox` a actualizar |`bo-33434343343434`|
         |content  | Contenido HTML generado por la API de plugins. | ... |
         |toolbar  | Toolbar actualizada  | {...} |
         |state  | Estado actualizado | {...} |
@@ -383,7 +383,7 @@ A continuación se presenta la lista detallada de los tipos ("type") de acciones
         
         |Propiedad|Descripción| Ejemplo|
         |---  |---  |--- |
-        |id  | Identificador único del elemento a modificar ( ya sea una vista, un `DaliBox`, etc.| `bo-232323232323` |
+        |id  | Identificador único del elemento a modificar ( ya sea una vista, un `EditorBox`, etc.| `bo-232323232323` |
         |tab  | Siempre vale `main`. En un futuro se contempla que la toolbar tenga distintas pestañas.|`main` |
         |accordions  | Secciones de la toolbar | `{style:{...}, source: {...}` |
         |name  | Nombre del campo  a actualizar | `borderStyle` |
@@ -398,11 +398,11 @@ A continuación se presenta la lista detallada de los tipos ("type") de acciones
         |url  | URL de la imagen subida| `http://miimagen.com` |
 
 - **VERTICALLY_ALIGN_BOX**
-	* **Descripción**: Alínea verticalmente una `DaliBox`.
+	* **Descripción**: Alínea verticalmente una `EditorBox`.
     * **Uso**: ``{type: CHANGE_ROWS, payload: {id, verticalAlign}}``
         
         |Propiedad|Descripción| Ejemplo|
         |---  |---  |--- |
-        |id  | Identificador único del `DaliBox` | `bo-2323223254545`|
+        |id  | Identificador único del `EditorBox` | `bo-2323223254545`|
         |verticalAlign  | Valor de alineación vertical (CSS) | `middle` |
         

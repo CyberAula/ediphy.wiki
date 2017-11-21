@@ -1,4 +1,4 @@
-## Dali.API
+## Ediphy.API
 This object exposes three methods in charge of emitting and managing events that are used in the communication between plugins and the core. These are:
 
 - **addMenuButton**: this is called to initialize plugins, it calls an event of the type _"addMenubutton"_ that is listened by the component `PlugginRibbon` and adds a button to itself with the configuration provided as parameter in JSON format(text,icon,etc.) so it can be used later.
@@ -6,9 +6,9 @@ This object exposes three methods in charge of emitting and managing events that
 - **openConfig**: it is called when it is needed to have access to the configuration modal when using complex plugins. It works in an asyncronous way, because it returns the reference to the `div` that has to be rendered. Recieves two parameteres, plugin name whose modal want to have access and a boolean teeling if this is the first time it is accessed (it is mandatory for `render` method in the plugin).
 Throws an event _"openconfig"_ kind that is executed by the component `PluginConfigModal` and makes to display it. Once done, answers the provided event providing `div` reference mentioned before. Normally, this method is called from the component `PluginToolbar` when clicking the button "open configuration" or when creating the plugin. Promised were used to implement this.
 
-- **renderPlugin**: this is the most common method used to render plugins. Calls a _"render"_ event type that is listened inside `DaliApp` and depending on the "isUpdating" parameter, it throws an action or another to create or update a `DaliBox` in the application state. Also, it recieves JSON parameters telling the HTML that needs to be rendered, the toolbar, the configuration, its state, a bunch of IDs (the one refering `DaliBox` itself, its parent and its container) and a series of initial parameters that `DaliBox` want to have (i.e. position or size).
+- **renderPlugin**: this is the most common method used to render plugins. Calls a _"render"_ event type that is listened inside `EditorApp` and depending on the "isUpdating" parameter, it throws an action or another to create or update a `EditorBox` in the application state. Also, it recieves JSON parameters telling the HTML that needs to be rendered, the toolbar, the configuration, its state, a bunch of IDs (the one refering `EditorBox` itself, its parent and its container) and a series of initial parameters that `EditorBox` want to have (i.e. position or size).
 
-## Dali.API.Private
+## Ediphy.API.Private
 This object exposes a dictionary with all kinds of events used and also five methods thata are in charge of emitting and listening the events in a generic way.
 
 An event always have a property called `emit` that is a text chain and it uniquely identifies respect the rest of them. Also, if this events want to be answered, it should have an `answer` property that is also a text chain that is used to uniquely identify it (we recommend to use same word as `emit` does adding the subfix "_back").

@@ -23,7 +23,7 @@ Now, used reducers will be explain, not deeply:
 |indexSelected|indexSelected|```"se-123321"``` o ```"cv-123321"```|Tells the view or contained view selected by the index to be deleted, create brother/children views, etc.|
 |Asigned key|Name of the function|Shape of result|Function that makes|
 
-Also, there is the reducer _"sortableContainers" taht generates the property _"sortableContainers_ of the `DaliBox`, but it doesn't belong to the general state else it is only invoked from the reducer _"boxesById"_. As said before, reducers also attend to actions that consider convenient, in example, _"boxesById"_ listens to the relative actions to `DaliBox`(create, deletes, modify, move, etc.) as the ones in the `SortableContainer`(creates, resizing, change rows and cells distribution, etc.) that's because correspondant reducer is contained inside.
+Also, there is the reducer _"sortableContainers" taht generates the property _"sortableContainers_ of the `EditorBox`, but it doesn't belong to the general state else it is only invoked from the reducer _"boxesById"_. As said before, reducers also attend to actions that consider convenient, in example, _"boxesById"_ listens to the relative actions to `EditorBox`(create, deletes, modify, move, etc.) as the ones in the `SortableContainer`(creates, resizing, change rows and cells distribution, etc.) that's because correspondant reducer is contained inside.
 
 ## Future improvement
 Get better reducer nesting and better naming

@@ -7,7 +7,7 @@ The folder structure of the project is as follows:
  
 
 ````
-dali_editor
+ediphy
 ├── _editor
 |  ├── components
 |  └── containers

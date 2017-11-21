@@ -12,8 +12,8 @@ First clone this repo and install the dependencies:
  
 
 ```bash
-git clone https://github.com/ging/dali_editor.git
-cd dali_editor
+git clone https://github.com/ging/ediphy.git
+cd ediphy
 npm install
 ```
 Once installed, you can run the dev server as follows:

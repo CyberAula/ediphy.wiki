@@ -5,7 +5,7 @@ La estructura de directorios del proyecto es la siguiente:
 
 
 ````
-dali_editor
+ediphy
 ├── _editor
 |  ├── components
 |  └── containers

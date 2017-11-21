@@ -1,5 +1,5 @@
 Existen una serie de acciones que puedes realizar para hacer más fácil la edición de un curso o cuando hayas terminado.
-![Dali Editor](https://raw.githubusercontent.com/wiki/ging/dali_editor/img/navbar.png)
+![Ediphy](https://raw.githubusercontent.com/wiki/ging/ediphy/img/navbar.png)
 
 ### Previsualizar
 Para ver como está quedando tu trabajo puedes previsualizarlo haciendo click en el botón ***Previsualizar*** de la barra superior de navegación.
@@ -16,7 +16,7 @@ Si te equivocas editando, o borras algo sin querer, siempre puedes deshacer y re
 Antes de acabar de editar tu curso y exportarlo para utilizarlo en un entorno real, debes configurarlo para que tu audiencia tenga más información sobre algunas de sus propiedades.
 Para acceder a esta configuración debes hacer click en el *Menú* de la esquina superior derecha y luego en ***Configuración global***.
 
-![Dali Editor](https://raw.githubusercontent.com/wiki/ging/dali_editor/img/configglobal.png)
+![Ediphy](https://raw.githubusercontent.com/wiki/ging/ediphy/img/configglobal.png)
 
 El significado de cada opción es el siguiente:
  * **Título del curso**: Cómo vas a llamar al curso. Recuerda que también puedes editarlo en la esquina superior izquierda, en la barra de navegación.

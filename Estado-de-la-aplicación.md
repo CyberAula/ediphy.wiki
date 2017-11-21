@@ -5,7 +5,7 @@ To change the state, you will mainly use the function [`Object.assign`](https://
 
 To know exactly how these two features work, better check the docs, but mainly they mix both objects and return a new one, in the case of `Object.assign`, the first parameter is an empty object (it is returned and filled with the function result), the second is the original object (the correspondant state part) and the third is an object with the second property that wants to be changed and its new values. In case of a spread notation, it is used to tell that properties should be copied and added to a new object (generally it is used to add elements to an array). Nevertheles, you can see fast in case of deleting an array, the easiest is to return a new name filtering the unwanted element.
 
-Also, after the design guides of Redux, it is recommended not to treat the state as a gigantic tree of objects but more as a database, where you can know the ids of elements somewhere from one place or another. This has been shown to be comfortable sometimes, i.e. it is very easy to know how many `DaliBox` there is in a view in a certain moment, go through them or tell the parentship relationships between them, because that the identifiers are stored of the `DaliBox` children and there is a dictionary of them to access to its data.
+Also, after the design guides of Redux, it is recommended not to treat the state as a gigantic tree of objects but more as a database, where you can know the ids of elements somewhere from one place or another. This has been shown to be comfortable sometimes, i.e. it is very easy to know how many `EditorBox` there is in a view in a certain moment, go through them or tell the parentship relationships between them, because that the identifiers are stored of the `EditorBox` children and there is a dictionary of them to access to its data.
 
 ## Description
 These are the elements of the state and after, a brief descriptions of the most relevant elements.
@@ -741,35 +741,35 @@ These are the elements of the state and after, a brief descriptions of the most 
 }
 ```
 - Everything here is in the object _present_ because when the application is being executed, in reality the it is saved the actual state, the past, the future and the actions history, to undo and redo them.
-- _globalConfig_ is a dictionary that has the global proyect configuration. In the section [Configuración Global](https://github.com/ging/dali_editor/wiki/GlobalConfig) every of the properties are explained.
-- _boxesById_ is a dictionary that contains every `DaliBox` using its identifier as key. It can be appreciated that every of the has a lot of information:
- -_id_: tells if it is a `DaliBox`, the identifier begins with "bo-", if it is a `DaliBoxSortable`, begins with "bs-".
- - _parent_: parent identifier. It can be either a view (page or sections) or another `DaliBox`.
- - _container: container identifier. If it is a child of a `DaliBox`, it will be store inside a `SortableContainer`, and this property will store the identifier of itself (this `SortableContainer` and probably other will appear as `DaliBox` children).
- - _children_: array with children identifiers (refering to `SortableContainer`, and not to `DaliBox`),
- - _sortableContainers_: dictionary that contains the definition of every `SortableContainer` children of the actual `DaliBox`. These have an ids array (this time `DaliBox`), height and distribution of columns and rows of the `SortableContainer`.
+- _globalConfig_ is a dictionary that has the global proyect configuration. In the section [Configuración Global](https://github.com/ging/ediphy/wiki/GlobalConfig) every of the properties are explained.
+- _boxesById_ is a dictionary that contains every `EditorBox` using its identifier as key. It can be appreciated that every of the has a lot of information:
+ -_id_: tells if it is a `EditorBox`, the identifier begins with "bo-", if it is a `EditorBoxSortable`, begins with "bs-".
+ - _parent_: parent identifier. It can be either a view (page or sections) or another `EditorBox`.
+ - _container: container identifier. If it is a child of a `EditorBox`, it will be store inside a `SortableContainer`, and this property will store the identifier of itself (this `SortableContainer` and probably other will appear as `EditorBox` children).
+ - _children_: array with children identifiers (refering to `SortableContainer`, and not to `EditorBox`),
+ - _sortableContainers_: dictionary that contains the definition of every `SortableContainer` children of the actual `EditorBox`. These have an ids array (this time `EditorBox`), height and distribution of columns and rows of the `SortableContainer`.
  - _content_: JSON that discraves the HTML of the plugin template.
  - _text_: variable that saves the exact output of CKEditor to restore it when editing again. It is only used if the plugin has activated text edition.
  - _draggable_: boolean that tells if you can drag inside its container.
  - _resizable_: boolean that tells if you can modify its size manually.
  - _col_: column number taht is inside its `SortableContainer`.
  - _row_: row number that is inside its `SortableContainer`
- - _position_: Dictionary that includes information about the position of a `DaliBox`. Precisely:
+ - _position_: Dictionary that includes information about the position of a `EditorBox`. Precisely:
     - _x_: Position **x**.
     - _y_: Position **y**.
     - _type_: Can be a floating box (`absolute`) or ordered (`relative`)
-- _boxSelected_: stores the identifier of the `DaliBox` selecting or -1 if none
-- _boxes_ it is an array where al `DaliBox` identifiers are inside a course.
+- _boxSelected_: stores the identifier of the `EditorBox` selecting or -1 if none
+- _boxes_ it is an array where al `EditorBox` identifiers are inside a course.
 - _navItemsIds_ it is an array where all identfiers of every views (page and sections) are.
 - _navItemsById_ it is a dictionary that contains all views using its identifier as key (as prefix "se-" for sections and "pa-" for pages). Also, there is always a ghost view with a 0 identifier that is the parent of every single view.
 - _navItemSelected_ stores the unique identifier of the view that is being edited
-- _containedViewsById_ it is a dictionary that contains every contained view using its identifier as key (it is used "cv-" as prefix to distinguish from the others). It is important to tell that, because all the views are at the same level, the object `parent` of every of them references the `DaliBox` and tells the concrete place where it is linked. In the example is clearly understood.
+- _containedViewsById_ it is a dictionary that contains every contained view using its identifier as key (it is used "cv-" as prefix to distinguish from the others). It is important to tell that, because all the views are at the same level, the object `parent` of every of them references the `EditorBox` and tells the concrete place where it is linked. In the example is clearly understood.
 - _containedViewSelected_ stores the unique identifier of the contained view that is being edited
 - _indexSelected_ stores the unique identifier of the contained view or view that is being edited in the index, in other words, the one that can be deleted, create pages, etc.
-- _toolbarsById_ it is a dictionary with every toolbar of the `DaliBox`, using as an identifier key of the correspondant `DaliBox`. The following properties are specially relevant:
- - _controls_: contains the buttons defition of the toolbar the way is specified in the plugin. Also, a series of buttons appear automatically, like the height buttons and width when `DaliBox` is inside a `SortableContainer` or a textbox to specify the alias.
+- _toolbarsById_ it is a dictionary with every toolbar of the `EditorBox`, using as an identifier key of the correspondant `EditorBox`. The following properties are specially relevant:
+ - _controls_: contains the buttons defition of the toolbar the way is specified in the plugin. Also, a series of buttons appear automatically, like the height buttons and width when `EditorBox` is inside a `SortableContainer` or a textbox to specify the alias.
  - _config_: stores plugin configuration.
- - _state_: store plugin state. The [rich plugins](https://github.com/ging/dali_editor/wiki/RichPlugins) have an object `__marks` inside its state where they store the marks
+ - _state_: store plugin state. The [rich plugins](https://github.com/ging/ediphy/wiki/RichPlugins) have an object `__marks` inside its state where they store the marks
 
 ## Future improvement
 Delete properties of a state that are not used or are redundant

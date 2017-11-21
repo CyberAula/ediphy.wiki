@@ -165,7 +165,7 @@ As seen in the example, there are several points to know:
 
 The plugins API manages internally the marks creation, in case you are developing the plugin you shouldn't care about it.
 On the contrary if you want to contribute to the general editor development, it can be interesting to know how these marks are managed inside the plugin state.
-In the `toolbar` of the `DaliBox` of a Rich Plugin `__marks` object is added, and contain all the marks from that `DaliBox`. In example of `__marks` is the following: siguiente:
+In the `toolbar` of the `EditorBox` of a Rich Plugin `__marks` object is added, and contain all the marks from that `EditorBox`. In example of `__marks` is the following: siguiente:
 
 ```javascript
 __marks: {

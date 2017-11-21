@@ -18,7 +18,7 @@ Before we start our plugin we need to create the folders and the files needed:
     _Typical plugin structure_
 
     ```
-    dali_editor/plugins
+    ediphy/plugins
      └── <PluginName>
         ├── <PluginName>.js
         ├── locales
@@ -129,7 +129,7 @@ Here we can set up the plugin. It is basically the only mandatory method (rest o
 getConfig: function () {
   return {
     name: <PluginName>,
-    displayName: Dali.i18n.t('PluginName'),
+    displayName: Ediphy.i18n.t('PluginName'),
     category: 'image',
     aspectRatioButtonConfig: {
       location: ["main", "__sortable"],
@@ -140,7 +140,7 @@ getConfig: function () {
 }
 ```
 - **`name`**: it should be a text chain with <PluginName> we used all the time.
-- **`displayName`** (optional): it is the name that will appear in the application and that the user will see. If it is not specified, it will be used **name**. A value from the translation files can be used using _Dali.i18n.t("key)_ being key the key assigned in this local files.
+- **`displayName`** (optional): it is the name that will appear in the application and that the user will see. If it is not specified, it will be used **name**. A value from the translation files can be used using _Ediphy.i18n.t("key)_ being key the key assigned in this local files.
 - **`category`** (optional): define which sections in the top bar should be added to. Takes one of the following values ("text", "image", "multimedia"). If none is assigned, it will have the value "text" by default, if the assigned is invalid, plugin won't appear.
 - **`icon`** (optional): tells which icon will have next to the plugin name, it should be choosen from this list [iconos](https://material.io/icons/). By default it will be "fa-cogs" (which is an engine). In case iconFromUrl (the following) is true, any image from an url can be used instead.
 - **`iconFromUrl`** (optional): a boolean value that allows to use images instead of icons in the icon option. By default, it is false.
@@ -173,23 +173,23 @@ getToolbar: function () {
       __name: "Main",
       accordions: {
         basic: {
-          __name: Dali.i18n.t('BasicVideo.Video'),
+          __name: Ediphy.i18n.t('BasicVideo.Video'),
           icon: 'link',
           buttons: {
             url: {
-              __name: Dali.i18n.t('BasicVideo.URL'),
+              __name: Ediphy.i18n.t('BasicVideo.URL'),
               type: 'text',
               value: base.getState().url,
               autoManaged: false
             },
             controls: {
-              __name: Dali.i18n.t('BasicVideo.Show_controls'),
+              __name: Ediphy.i18n.t('BasicVideo.Show_controls'),
               type: 'checkbox',
               checked: base.getState().controls,
               autoManaged: false
             },
             autoplay: {
-              __name: Dali.i18n.t('BasicVideo.Autoplay'),
+              __name: Ediphy.i18n.t('BasicVideo.Autoplay'),
               type: 'checkbox',
               checked: base.getState().autoplay,
               autoManaged: false
@@ -197,11 +197,11 @@ getToolbar: function () {
           }
         },
         style: {
-          __name: Dali.i18n.t('BasicVideo.box_style'),
+          __name: Ediphy.i18n.t('BasicVideo.box_style'),
           icon: 'palette',
           buttons: {
             padding: {
-              __name: Dali.i18n.t('BasicVideo.padding'),
+              __name: Ediphy.i18n.t('BasicVideo.padding'),
               type: 'number',
               value: 0,
               min: 0,
@@ -209,13 +209,13 @@ getToolbar: function () {
               max: 100
             },
             borderStyle: {
-              __name: Dali.i18n.t('BasicVideo.border_style'),
+              __name: Ediphy.i18n.t('BasicVideo.border_style'),
               type: 'select',
               value: 'solid',
               options: ['none', 'hidden', 'dotted', 'dashed', 'solid', 'double', 'groove', 'ridge', 'inset', 'outset', 'initial', 'inherit']
             },
             borderColor: {
-              __name: Dali.i18n.t('BasicVideo.border_color'),
+              __name: Ediphy.i18n.t('BasicVideo.border_color'),
               type: 'color',
               value: '#000000'
             }

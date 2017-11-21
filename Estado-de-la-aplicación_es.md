@@ -5,7 +5,7 @@ Para cambiar el estado, principalmente se usa la función [`Object.assign`](http
 
 Para saber exactamente cómo funcionan estas dos características, lo mejor es consultar la documentación, pero a grandes rasgos lo que hacen es fusionar dos objetos y devolver uno nuevo, en el caso de `Object.assign`, el primer parámetro es un objeto vacío (es el que se devuelve y se rellena con el resultado de la función), el segundo es el objeto original (la parte del estado correspondiente) y el tercero es un objeto con las propiedades del segundo que se desean cambiar y sus nuevos valores. En el caso de la notación dispersa, se usa para indicar que se deben copiar todas las propiedades del objeto indicado y añadir las siguientes a un objeto nuevo (generalmente se usa para añadir elementos a un array). Sin embargo, se puede ver rápidamente que en el caso de querer borrar un elemento de un array, lo más sencillo es devolver uno nuevo filtrando el elemento no deseado.
 
-Por otra parte, según las guías de diseño de Redux, es recomendable no tratar al estado como un árbol gigantesco de objetos sino de una manera algo más parecida a una base de datos, donde se tiene constancia de los identificadores de los objetos por un lado y de los mismos por otro. Esto ha demostrado ser cómodo en algunas ocasiones, ya que por ejemplo es muy sencillo saber el total de `DaliBox` que hay en una vista en un momento dado, recorrerlos o saber las relaciones de parentesco que hay entre ellos, dado que se guardan los identificadores de los `DaliBox` hijos y luego se dispone de un diccionario con todos ellos para acceder a sus datos en concreto.
+Por otra parte, según las guías de diseño de Redux, es recomendable no tratar al estado como un árbol gigantesco de objetos sino de una manera algo más parecida a una base de datos, donde se tiene constancia de los identificadores de los objetos por un lado y de los mismos por otro. Esto ha demostrado ser cómodo en algunas ocasiones, ya que por ejemplo es muy sencillo saber el total de `EditorBox` que hay en una vista en un momento dado, recorrerlos o saber las relaciones de parentesco que hay entre ellos, dado que se guardan los identificadores de los `EditorBox` hijos y luego se dispone de un diccionario con todos ellos para acceder a sus datos en concreto.
 
 ## Descripción
 A continuación, se puede observar un estado de ejemplo y tras ello, una breve descripción de los elementos más relevantes.
@@ -742,35 +742,35 @@ A continuación, se puede observar un estado de ejemplo y tras ello, una breve d
 ```
 
 - Todo está englobado en el objeto _present_ porque cuando la aplicación se está ejecutando, en realidad se guarda el estado actual, el pasado, el futuro y el historial de acciones, para poder deshacerlas y rehacerlas.
-- _globalConfig_ es un diccionario que contiene la configuración global del proyecto. En la sección de [Configuración Global](https://github.com/ging/dali_editor/wiki/GlobalConfig) se explica cada una de las propiedades
-- _boxesById_ es un diccionario que contiene todas los `DaliBox` usando su identificador como clave. Se puede apreciar que  cada una tiene mucha información entre la que destaca:
- - _id_: si se trata de un `DaliBox`, el identificador empieza por "bo-", si es un `DaliBoxSortable`, por "bs-".
- - _parent_: el identificador del padre. Puede ser tanto una vista (página o sección) como otro `DaliBox`.
- - _container_: el identificador del contenedor. Si es hijo de un `DaliBox`, estará alojado en un `SortableContainer` y esta propiedad guarda el identificador del mismo (este `SortableContainer` y probablemente otros aparecerán como hijos del  `DaliBox` padre.
- - _children_: array de identificadores de hijos (se refiere a `SortableContainer`, no a `DaliBox`).
- - _sortableContainers_: diccionario que contiene la definición de todos los `SortableContainer` hijos del `DaliBox` actual. Estos tienen un array de identificadores (esta vez de `DaliBox`), altura y distribución de filas y columnas del `SortableContainer`.
+- _globalConfig_ es un diccionario que contiene la configuración global del proyecto. En la sección de [Configuración Global](https://github.com/ging/ediphy/wiki/GlobalConfig) se explica cada una de las propiedades
+- _boxesById_ es un diccionario que contiene todas los `EditorBox` usando su identificador como clave. Se puede apreciar que  cada una tiene mucha información entre la que destaca:
+ - _id_: si se trata de un `EditorBox`, el identificador empieza por "bo-", si es un `EditorBoxSortable`, por "bs-".
+ - _parent_: el identificador del padre. Puede ser tanto una vista (página o sección) como otro `EditorBox`.
+ - _container_: el identificador del contenedor. Si es hijo de un `EditorBox`, estará alojado en un `SortableContainer` y esta propiedad guarda el identificador del mismo (este `SortableContainer` y probablemente otros aparecerán como hijos del  `EditorBox` padre.
+ - _children_: array de identificadores de hijos (se refiere a `SortableContainer`, no a `EditorBox`).
+ - _sortableContainers_: diccionario que contiene la definición de todos los `SortableContainer` hijos del `EditorBox` actual. Estos tienen un array de identificadores (esta vez de `EditorBox`), altura y distribución de filas y columnas del `SortableContainer`.
  - _content_: JSON que describe el HTML de la plantilla del plugin.
  - _text_: variable que guarda la salida exacta del CKEditor para reestablecerla al volver a editar. Sólo se usa si el plugin ha activado la edición de texto.
  - _draggable_: Booleano que indica si se puede arrastrar dentro de su contenedor.
  - _resizable_: Booleano que indica si se puede modificar su tamaño manualmente.
  - _col_: Número de columna en el que está dentro de su `SortableContainer`.
  - _row_: Número de fila en el que está dentro de su `SortableContainer`.
- - _position_: Diccionario que incluye información sobre el posicionamento de un `DaliBox`. Concretamente:
+ - _position_: Diccionario que incluye información sobre el posicionamento de un `EditorBox`. Concretamente:
     - _x_: Posición **x**.
     - _y_: Posición **y**.
     - _type_: Puede ser una caja flotante (`absolute`) o ordenada (`relative`)
-- _boxSelected_ almacena el identificador del `DaliBox` seleccionado o -1 si no hay ninguno.
-- _boxes_ es un array con todos los identificadores de todos los `DaliBox` en el curso.
+- _boxSelected_ almacena el identificador del `EditorBox` seleccionado o -1 si no hay ninguno.
+- _boxes_ es un array con todos los identificadores de todos los `EditorBox` en el curso.
 - _navItemsIds_ es un array con todos los identificadores de todas las vistas (páginas y secciones) del curso.
 - _navItemsById_ es un diccionario que contiene todas las vistas usando su identificador como clave (como prefijo se usa "se-" para las secciones y "pa-" para las páginas). Es de destacar que siempre existe una vista fantasma con identificador 0 que es el padre del resto.
 - _navItemSelected_ almacena el identificador único de la vista que se está editando.
-- _containedViewsById_ es un diccionario que contiene todas las vistas contenidas usando su identificador como clave (se usa "cv-" como prefijo para distinguirse de las demás vistas). Es importante destacar que, como todas las vistas contenidas están al mismo nivel), el objeto `parent` de cada una hace referencia a las `DaliBox` y marca concreta desde las que se enlaza. En el ejemplo se ve claramente.
+- _containedViewsById_ es un diccionario que contiene todas las vistas contenidas usando su identificador como clave (se usa "cv-" como prefijo para distinguirse de las demás vistas). Es importante destacar que, como todas las vistas contenidas están al mismo nivel), el objeto `parent` de cada una hace referencia a las `EditorBox` y marca concreta desde las que se enlaza. En el ejemplo se ve claramente.
 - _containedViewSelected_ almacena el identificador único de la vista contenida que se está editando.
 - _indexSelected_ almacena el identificador único de la vista contenida o vista que se está editando en el índice, es decir, la que se puede eliminar, crear páginas hijas/hermanas, etc.
-- _toolbarsById_ es un diccionario con todas las barras de herramientas de los `DaliBox`, usando como clave el identificador del `DaliBox` correspondiente. Las siguientes propiedades son especialmente relevantes:
- - _controls_: contiene la definición de los botones de la barra de herramientas tal y como se especifique en el plugin. Además, aparecen una serie de botones de manera automática, como pueden ser los controles de altura y anchura cuando el `DaliBox` está dentro de un `SortableContainer` o una caja de texto para especificar el alias.
+- _toolbarsById_ es un diccionario con todas las barras de herramientas de los `EditorBox`, usando como clave el identificador del `EditorBox` correspondiente. Las siguientes propiedades son especialmente relevantes:
+ - _controls_: contiene la definición de los botones de la barra de herramientas tal y como se especifique en el plugin. Además, aparecen una serie de botones de manera automática, como pueden ser los controles de altura y anchura cuando el `EditorBox` está dentro de un `SortableContainer` o una caja de texto para especificar el alias.
  - _config_: almacena la configuración del plugin.
- - _state_: almacena el estado del plugin. Los [plugins enriquecidos](https://github.com/ging/dali_editor/wiki/RichPlugins) tienen un objeto `__marks` dentro de su estado donde almacenan las marcas.
+ - _state_: almacena el estado del plugin. Los [plugins enriquecidos](https://github.com/ging/ediphy/wiki/RichPlugins) tienen un objeto `__marks` dentro de su estado donde almacenan las marcas.
 
 ## Mejoras futuras
 Eliminar las propiedades del estado que ya no se usen o que sean redundantes

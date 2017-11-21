@@ -165,7 +165,7 @@ Como se ve en el ejemplo, hay que tener en cuenta varios puntos importantes:
 
 La API de plugins gestiona internamente la creación de marcas, por lo que si estás desarrollando un plugin no debes preocuparte por eso.
 Si por el contrario quieres contribuir al desarrollo del editor en general, puede que te interese saber como se gestionan las marcas dentro del estado del plugin.
-En la `toolbar` de la `DaliBox` de un plugin enriquecido se añade el objeto `__marks`, que contiene todas las marcas de dicha `DaliBox`. Un ejemplo de `__marks` es el siguiente:
+En la `toolbar` de la `EditorBox` de un plugin enriquecido se añade el objeto `__marks`, que contiene todas las marcas de dicha `EditorBox`. Un ejemplo de `__marks` es el siguiente:
 
 ```javascript
 __marks: {
