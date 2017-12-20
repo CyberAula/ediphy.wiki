@@ -8,10 +8,10 @@ It is very easy to take react existant plugins and integrate them inside an apli
 ` yarn run create-plugin "Name Of The plugin"`
 This will create a folder inside the directory `plugins` named `NameOfThePlugin` containing all the files you need. 
 
-In order to include it in Ediphy you need to add it to pluginList in  **~/core/config.es6** .
-The plugin that you have created will provide a simple plugin that displays a div with the text "Hello Ediphy". If you take a close look to the template, you can see that the second word (Ediphy) is bound to the state, which can be changed from the toolbar. This plugin should be taken as a starting point for more complex plugins. A folder to hold the language translation (`locales`) and a folder for the viewer template will also be created.
-
-The command also allows specifying the plugin category (examle: `yarn run create-plugin "Name Of The plugin" category text`), and whether the plugin is rich (`yarn run create-plugin "Name Of The plugin" category text`) or if it does not need a viewer template (`yarn run create-plugin "Name Of The plugin" no-visor`).
+2. In order to include it in Ediphy you need to add it to pluginList in  **~/core/config.es6** .
+The plugin that you have created will provide a simple plugin that displays a div with the text "Hello Ediphy". If you take a close look to the template, you can see that the second word (Ediphy) is bound to the state, which can be changed from the toolbar. 
+This plugin should be taken as a starting point for more complex plugins. A folder to hold the language translation (`locales`) and a folder for the viewer template will also be created.
+The command also allows specifying the plugin category (example: `yarn run create-plugin "Name Of The plugin" category text`), and whether the plugin is rich (`yarn run create-plugin "Name Of The plugin" category text`) or if it does not need a viewer template (`yarn run create-plugin "Name Of The plugin" no-visor`).
 
 #### Option 2: From scratch
 Before we start our plugin we need to create the folders and the files needed:
