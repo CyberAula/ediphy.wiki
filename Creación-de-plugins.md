@@ -3,7 +3,12 @@ If you want to create your own plugin, you're in the right section in the docs. 
 It is very easy to take react existant plugins and integrate them inside an aplication as plugins.
 
 ### Enviroment preparation
+#### Option 1: Using the CLI
+1. From the project directory run:
+` yarn run create-plugin "Name Of The plugin"`
+This will create a folder inside the directory `plugins` named `NameOfThePlugin` containing all the files you need. 
 
+#### Option 2: From scratch
 Before we start our plugin we need to create the folders and the files needed:
 
 1. We create a folder inside the plugin in the following folder:
