@@ -8,7 +8,7 @@ Es muy fácil tomar componentes de React ya existentes e integrarlos en la aplic
 ` yarn run create-plugin "Nombre Del Plugin"`
 Esto creará una nueva carpeta dentro del directorio `plugins` llamada `NOmbreDelPlugin`, que contiene todos los ficheros que se necesitan.
 
-Para añadir el plugin a Ediphy, lo único que hay que hacer es incluirlo en la lista `pluginList` del fichero **~/core/config.es6**.
+2. Para añadir el plugin a Ediphy, lo único que hay que hacer es incluirlo en la lista `pluginList` del fichero **~/core/config.es6**.
 
 El plugin que se crea es un plugin simple que muestra un div con el texto "Hello Ediphy". Si se observa la plantilla, se puede combrobar que la segunda palabra está ligada al estado del plugin, pudiendo configurarse desde la toolbar.
 
