@@ -3,7 +3,20 @@ Si deseas crear tu propio plugin, estás en la sección correcta de la documenta
 Es muy fácil tomar componentes de React ya existentes e integrarlos en la aplicación como plugins.
 
 ### Preparación del entorno
+#### Opción 1: Usando la CLI
+1. Desde el directorio del proyecto ejecuta el siguiente comando:
+` yarn run create-plugin "Nombre Del Plugin"`
+Esto creará una nueva carpeta dentro del directorio `plugins` llamada `NOmbreDelPlugin`, que contiene todos los ficheros que se necesitan.
 
+Para añadir el plugin a Ediphy, lo único que hay que hacer es incluirlo en la lista `pluginList` del fichero **~/core/config.es6**.
+
+El plugin que se crea es un plugin simple que muestra un div con el texto "Hello Ediphy". Si se observa la plantilla, se puede combrobar que la segunda palabra está ligada al estado del plugin, pudiendo configurarse desde la toolbar.
+
+Este plugin debe usarse como un punto de partida para plugins más complejos. El comando lanzado también crea una carpeta para traducciones (`locales`), de momento español e inglés, y otra para la plantilla de visualización.
+
+El comando también permite especificar una serie de acciones, como la categoría a la que pertenece el plugin (ejemplo: `yarn run create-plugin "Nombre Del Plugin" category text`), si es un plugin enriquecido  (`yarn run create-plugin "Nombre Del Plugin" category text`) o si no necesita una plantilla de visualización (`yarn run create-plugin "Nombre Del Plugin" no-visor`).
+
+#### Option 2: Desde cero
 Antes de ponernos a programar nuestro plugin debemos crear las carpetas y los ficheros necesarios para ello:
 
 1. Creamos una carpeta con el nombre del Plugin en el siguiente directorio:
