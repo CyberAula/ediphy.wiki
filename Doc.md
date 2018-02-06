@@ -6,7 +6,7 @@ Next, you will find the first steps needed to setup and run the application so y
 
 ## Installation
 
-In order to install this project you will need node 6.x.x (latest), npm. and git.
+In order to install this project you will need node 6.x.x (latest), `yarn`. and `git`.
 
 First clone this repo and install the dependencies:
  
@@ -14,7 +14,7 @@ First clone this repo and install the dependencies:
 ```bash
 git clone https://github.com/ging/ediphy.git
 cd ediphy
-yarn install
+yarn 
 yarn upgrade
 ```
 Once installed, you can run the dev server as follows:
