@@ -3,6 +3,6 @@ Since it is a web platform, you will not have to install additional software on 
 In the following image one can see Ediphy's interface. Your first step will be customizing the course name. In order to do that, double-click "Course title" on the top-left cornet and type the name you want.
 Move on to the next section if you would like to learn how courses are structured.
 
-![Ediphy](https://raw.githubusercontent.com/wiki/ging/ediphy/img/main.jpg)
+![Ediphy](https://raw.githubusercontent.com/wiki/ging/ediphy/img/main_en.png)
 
 
