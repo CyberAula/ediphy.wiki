@@ -1,4 +1,4 @@
-## ENGLISH
+# ENGLISH
 - [Home](https://github.com/ging/ediphy/wiki)
 - [User manual](https://github.com/ging/ediphy/wiki/Manual_Intro)
   - [Course Structure](https://github.com/ging/ediphy/wiki/Manual_Estructura)
