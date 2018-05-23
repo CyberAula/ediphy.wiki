@@ -29,7 +29,7 @@
     - [Ejercicios](https://github.com/ging/ediphy/wiki/Exercises)
 - [Interesting links](https://github.com/ging/ediphy/wiki/Enlaces-de-inter%C3%A9s)
 
-## ESPAÑOL
+# ESPAÑOL
 - [Introducción](https://github.com/ging/ediphy/wiki/Home_es)
 - [Manual de usuario](https://github.com/ging/ediphy/wiki/Manual_Intro_es)
   - [Estructura del curso](https://github.com/ging/ediphy/wiki/Manual_Estructura_es)
