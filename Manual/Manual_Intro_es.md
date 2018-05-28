@@ -1,4 +1,4 @@
-Ediphy es una herramienta web de autoría de recursos de* e-Learning* que permite crear material educativo on-line con una gran variedad de contenido.
+Ediphy es una herramienta web de autoría de recursos de _e-Learning_ que permite crear material educativo on-line con una gran variedad de contenido.
 
 Al ser una plataforma web, no es necesario instalar ningún software adicional para utilizarla. Además, podrás visualizar el contenido que crees con Ediphy desde cualquiera de tus dispositivos.
 
