@@ -1,12 +1,11 @@
 ![Índice](https://raw.githubusercontent.com/wiki/ging/ediphy/img/indice.jpg)
-Utilizando Ediphy podrás crear cursos on-line de forma fácil y luego exportarlos para publicarlos en la plataforma que desees.
-A la izquierda de la aplicación encontrarás la zona correspondiente al índice podrás ver y editar la estructura del curso.
-Un curso puede tener secciones y páginas. Las **secciones** son directorios para agrupar y organizar mejor el contenido. Pueden contener otras secciones o páginas.
-Las **páginas** pueden ser de dos tipos:
- * **Documentos**: Son similares a una página web convencional, con contenido alineado y una barra de *scroll* vertical para desplazarse por el contenido de la página.
+A la izquierda de la aplicación encontrarás la zona correspondiente al índice podrás ver y editar la estructura del documento.
+Un documento puede tener documentos y páginas, que se pueden agrupar en distintas **secciones** para organizar mejor el contenido.
+A continuación se explican las diferencias entre **páginas** y **diapositivas**:
+ * **Páginas**: Son similares a una página web convencional, con contenido alineado y una barra de *scroll* vertical para desplazarse por el contenido de la página.
  * **Diapositivas**: Están basadas en los slideshows tradicionales. Conservan la relación de aspecto y su contenido es flotante y escala con la pantalla.
 
-El elemento cuyo contenido estás visualizando y editando aparecerá con el fondo más oscuro. Para cambiar de página, haz doble-click sobre el elemento que desees pasar a primer plano.
+La página o diapositiva cuyo contenido estás visualizando y editando aparecerá con el fondo más oscuro en el índice. Para seleccionar un elemento distinto, haz doble-click sobre él y pásara a primer plano.
 En cambio, el elemento que estás editando en el índice aparecerá con letras azules. Para seleccionar otro elemento haz un solo click en el elemento que desear editar. Además, si el elemento sobre el que estás haciendo click es una sección, esta se desplegará/replegará para ocultar o mostrar su contenido según te convenga.
 
 Para editar la estructura del índice puedes usar la barra de iconos de la parte inferior. Presta especial atención al elemento que tienes seleccionado (en azul) porque las modificaciones que introduzcas se harán a partir de éste. Las posibles acciones son:
