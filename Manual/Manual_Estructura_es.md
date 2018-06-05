@@ -37,7 +37,7 @@ En la _toolbar_ de las páginas encontramos distintas secciones, cada una con di
       * **Subtítulo**: Decide si deseas mostrar un subtítulo bajo el título de la página en la cabecera. Puedes modificarlo a tu gusto, tanto desde la _toolbar_ como desde el canvas.
       * **Breadcrumb**: Muestra en la cabecera la jerarquía de secciones en las que se encuentra la vista actual.
       * **Nº de página**: Muestra en la cabecera el nº de página/diapositiva (introducir manualmente).
-  * **Score**: Si estás elaborando material educativo en el que te interese que exista una puntuación y un control del progreso de los alumnos, en esta sección podrás configurar cual es el peso de la página o diapositiva con respecto al total del curso. Por defecto, todas las páginas tienen un peso de 10.
+  * **Puntuación**: Si estás elaborando material educativo en el que te interese que exista una puntuación y un control del progreso de los alumnos, en esta sección podrás configurar cual es el peso de la página o diapositiva con respecto al total del curso. Por defecto, todas las páginas tienen un peso de 10.
 
    Una vez que ya has configurado tu página estás listo para crear contenido en ella. Continúa en la siguiente sección para aprender como funcionan los _**Plugins**_.
 
