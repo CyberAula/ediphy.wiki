@@ -4,5 +4,5 @@ Ediphy es una herramienta de código libre de autoría de recursos de aprendizaj
 Es un proyecto desarrollado en Javascript (ES6), junto con librerías como React y Redux.
 Empleamos npm como gestor de paquetes y webpack como servidor de desarrollo.
 
-
+Puedes echarle un vistazo en http://ging.github.io/ediphy/
 
