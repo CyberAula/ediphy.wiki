@@ -3,5 +3,5 @@ En el menú superior derecho de Ediphy existe una opción llamada "Importar", qu
 
 ![Importar Contenido](https://raw.githubusercontent.com/wiki/ging/ediphy/img/import.png)
 
-También puedes utilizar el portapapeles para pegar contenido procedente de otras fuentes, como de un editor de texto o de imágenes.
+Puedes subir tus propias imágenes, vídeos, canciones, ficheros PDF, ficheros csv y ficheros MoodleXML. También puedes utilizar el portapapeles para pegar contenido procedente de otras fuentes, como de un editor de texto o de imágenes.
 
