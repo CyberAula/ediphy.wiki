@@ -67,20 +67,16 @@ Otro atajo común a todos las cajas de un documento (no diapositiva), es el bot�
 Algunos plugins requieren una configuración demasiado extensa como para hacerla desde la toolbar. Estos plugins cuentan con una pantalla de configuración a la que se acede desde la toolbar o desde los atajos.
  
 ### Plugins enriquecidos
-Los plugins enriquecidos son plugins especiales en los que puedes insertar marcas que actuarán como enlace a otro contenido: otra página, una web externa o una vista contenida.
-En estos plugins verás un icono especial en los atajos que podrás arrastrar hacia dentro del plugin para crear una marca. Al hacerlo, te saldrá una ventana para que configures la marca como desees. Por defecto, las marcas creadas desde los atajos crean vistas contenidas; aparecerá una nueva vista contenida en el índice con el mismo nombre que hayas puesto a la marca y será del mismo tipo (si estabas en una diapositiva, la página que se creará será una diapositiva).
+Los plugins enriquecidos son plugins especiales en los que puedes insertar **marcas** que actuarán como enlace a otro contenido: otra página, una web externa o una vista contenida.
+En estos plugins verás un icono especial en los atajos que podrás arrastrar hacia dentro del plugin para crear una marca. Al hacerlo, te saldrá una ventana para que configures la marca como desees. Por defecto, las marcas creadas desde los atajos crean vistas contenidas; aparecerá una nueva vista contenida en el índice con el mismo nombre que hayas puesto a la marca y será del mismo tipo (si estabas en una diapositiva, la página que se creará será una diapositiva). Otras de las configuraciones posibles son enlazar la marca con una vista ya existente, con contenido externo (el enlace que decidas) o sacar un mensaje emergente que podrás personalizar.
+
+![RichMarksModal](https://raw.githubusercontent.com/wiki/ging/ediphy/img/richmarksmodal.png)
 
 
-![RichMarksModal](https://raw.githubusercontent.com/wiki/ging/ediphy/img/richmarksmodal.gif)
-
-Al hacer doble-click sobre la vista contenida podrás añadirle la información que desees, ya que se trata de una página como cualquier otra, en la que puedes arrastrar todos los plugins que quieras.
-Puedes editar la marca en la toolbar del plugin en el que se encuentra. Puedes modificar su nombre, color, posición y destino. También puedes moverla arrastrando la marca sobre el plugin.
-La funcionalidad de arrastrar una marca desde el atajo es un tanto limitada, por lo que si deseas tener el control del destino de la marca desde el principio, puedes crearla haciendo click en el botón *Añadir marca* desde la toolbar.
-
-![CrearMarcas](https://raw.githubusercontent.com/wiki/ging/ediphy/img/marks.gif)
-
+Si decides la opción por defecto, se creará una vista contenida. Para personalizar esta vista puedes hacer doble clic sobre su nombre en la parte inferior del índice. Puedes arrastrar contenido desde la barra superior como en cualquier otra vista.
+Independientemente del destino de la marca que selecciones, puedes modificar su nombre, su posición y su color a la hora de crearla y también desde la toolbar una vez que has creado la marca. También puedes moverla arrastrándola sobre la caja donde se encuentra. 
+ 
 A la hora de visualizar el curso, estos plugins tendrán la siguiente funcionalidad:
 ![VerMarcas](https://raw.githubusercontent.com/wiki/ging/ediphy/img/previewmarks.gif)
 
-En la sección de ***Acciones adicionales*** aprenderás a previsualizar y exportar el curso entre otras cosas.
 
