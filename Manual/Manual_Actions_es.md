@@ -13,32 +13,28 @@ Si te equivocas editando, o borras algo sin querer, siempre puedes deshacer y re
 
 
 ### Configuración global
-Antes de acabar de editar tu curso y exportarlo para utilizarlo en un entorno real, debes configurarlo para que tu audiencia tenga más información sobre algunas de sus propiedades.
+Antes de acabar de editar tu documento y exportarlo para utilizarlo en un entorno real, debes configurarlo para que tu audiencia tenga más información sobre algunas de sus propiedades.
 Para acceder a esta configuración debes hacer click en el *Menú* de la esquina superior derecha y luego en ***Configuración global***.
 
 ![Ediphy](https://raw.githubusercontent.com/wiki/ging/ediphy/img/configglobal.png)
 
 El significado de cada opción es el siguiente:
- * **Título del curso**: Cómo vas a llamar al curso. Recuerda que también puedes editarlo en la esquina superior izquierda, en la barra de navegación.
- * **Descripción**: Breve descripción sobre el contenido del curso.
- * **Autor**: Nombre del autor del curso.
- * **Idioma**: Idioma en el que se imparte el curso.
+ * **Título del documento**: Cómo vas a llamar al documento. Recuerda que también puedes editarlo en la esquina superior izquierda, en la barra de navegación.
+ * **Descripción**: Breve descripción sobre el contenido del documento.
+ * **Autor**: Nombre del autor del documento.
+ * **Idioma**: Idioma en el que se imparte el documento.
  * **Licencia**: Licencia con la que se distribuye. Puede ser de dominio público o con una licencia Creative Commons. Las licencias Creative Commons son una vía simple y estandarizada de otorgar permisos de derechos de autor a sus trabajos. Puedes consultar información sobre las licencias Creative Commons [aquí](https://creativecommons.org/licenses/?lang=es)
- * **Palabras clave**: Palabras que ayudan a categorizar el curso según su temática.
- * **Dificultad**: Dificultad del curso (muy fácil, fácil, medio, difícil, muy difícil)
- * **Edad recomendada**: Rango de edad para el que se destina el curso.
+ * **Palabras clave**: Palabras que ayudan a categorizar el documento según su temática.
+ * **Dificultad**: Dificultad del contenido (muy fácil, fácil, medio, difícil, muy difícil)
+ * **Edad recomendada**: Rango de edad para el que se destina el documento.
  * **Tiempo típico de aprendizaje**: Tiempo estimado de duración.
- * **Contexto**: Tipo de audiencia para el que está pensado el curso (educación básica, superior, formación laboral...)
+ * **Contexto**: Tipo de audiencia para el que está pensado el documento (educación básica, superior, formación laboral...)
  * **Relación de aspecto en diapositivas**: Elegir si las diapositivas se prefieren en formato 16:9 o 4:3, según la pantalla para la que estén destinadas.
  * **Navegación en visualización**: Elegir si se desea mostrar la barra lateral de navegación o los botones de alante/atrás en el modo previsualización.
- * **Estado**: Estado actual del curso (borrador, terminado, etc.)
+ * **Estado**: Estado actual del documento (borrador, terminado, etc.)
 
 
 ### Abrir/guardar
-Para continuar editando tu curso en otro momento puedes guardarlo con el botón ***Guardar***. Por defecto, se autoguarda cada 30 segundos, para evitar que pierdas información si, por ejemplo, pierdes la conexión a Internet de repente.
-Para abrir un curso que habías guardado puedes hacer click en ***Abrir*** dentro del *Menú* de la esquina superior derecha.
-
-### Exportar
-Una vez que hayas terminado, puedes exportar tu curso en formato HTML para usarlo como quieras, o exportarlo en SCORM para subirlo a tu LMS favorito (como moodle, por ejemplo). Puedes acceder a estas dos opciones dentro del *Menú*.
-
-
+Para continuar editando tu documento en otro momento puedes guardarlo con el botón ***Guardar***. Por defecto, se autoguarda cada 30 segundos, para evitar que pierdas información si, por ejemplo, pierdes la conexión a Internet de repente.
+Para abrir un documento que habías guardado puedes hacer click en ***Abrir*** dentro del *Menú* de la esquina superior derecha.
+ 
