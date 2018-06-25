@@ -1,38 +1,45 @@
-La unidad mínima de contenido en la que se basa Ediphy es una caja que contiene un plugin. Existen diversos plugins atendiendo a distintas necesidades, y se agrupan en tres categorias según su temática.
+Ediphy permite insertar contenido de diversa índole gracias a los _plugins_, que se agrupan en cinco categorias según su temática.
 
  * **Texto**: Plugins en los que predomina la inclusión de texto en cualquier variante (párrafos, tablas, etc.)
-    * **Texto básico**: Caja de texto editable y formateable.
+    * **Texto básico**: Caja de texto editable y personalizable.
     * **Tabla**: Tabla filtrable y ordenable.
- * **Imágenes**: Plugins en los que se muestran imágenes
-     * **Imagen básica**: Imagen subida o desde URL
-     * **Imagen enriquecida**: Imagen con *puntos calientes* que enlazan a otras partes del curso o a webs externas.
+ * **Imágenes**: Plugins en los que se muestran imágenes.
+     * **Imagen**: Imagen en la que se pueden insertar *puntos calientes* que enlazan a otras partes del curso o a webs externas.
      * **Gráfica**: Representa una gráfica a partir de los datos proporcionados.
- * **Multimedia**: Plugins con contenido reproducible/interactivo
-     * **Reproductor básico**: Vídeo desde URL.
-     * **Reproductor enriquecido**: Vídeo con *puntos calientes* que enlazan a otras partes del curso o a webs externas.
-     * **Tour virtual**: Mapa con *puntos calientes* que enlazan a otras partes del curso o a webs externas.
+ * **Multimedia**: Plugins con contenido reproducible/interactivo.
+     * **Reproductor vídeo**:  Vídeo en el que se pueden insertar *puntos calientes* que enlazan a otras partes del curso o a webs externas.
+ * **Objetos**: Plugins que muestran contenido complejo.
+     * **Tour virtual**: Mapa en el que se pueden insertar *puntos calientes* que enlazan a otras partes del curso o a webs externas.
      * **Página web**: Página web incrustada.
+ * **Evaluación**: Plugins que crean actividades autoevaluables.
+     * **Respuesta única**: Actividad que consta de una pregunta con múltiples soluciones posibles de las cuales sólo una es correcta.
+     * **Respuesta múltiple**: Actividad que consta de una pregunta con múltiples soluciones posibles de las cuales varias pueden ser correctas (o ninguna)
+     * **Respuesta libre**: Actividad que consta de una pregunta de respuesta abierta.
+     * **Introducir valor**: Actividad que consta de una campo para rellenar con un valor numérico o textual.
+     * **Verdadero o Falso**: Actividad en la que se deben clasificar como verdaderos o falsos una serie de enunciados.
 
- Para introducir un plugin en el canvas, sólo tenemos que arrastrarlo desde la barra superior, como se muestra en la imagen;
+
+
+ Para crear una instancia de un _plugin_ en el canvas, sólo tenemos que arrastrar el botón con su nombre desde la barra superior, como se muestra en la imagen;
 
 ![Arrastrar plugins](https://raw.githubusercontent.com/wiki/ging/ediphy/img/arrastrar.gif)
 
-Como estamos en un documento, y no en una diapositiva, el plugin arrastrado se alineará al centro de la primera fila del documento.
-Si abrimos ahora la toolbar, vemos que aparecen las propiedades del plugin que tenemos seleccionado. Cada plugin tiene unas opciones de configuración diferentes, pero todos tienen en común el panel de ***Estructura***, donde se customiza el ancho y alto del plugin, si se mantiene la relación de aspecto al redimensionarlo, etc. En los documentos, los plugins pueden estar ordenados (posición relativa) o flotando en su contenedor (posición absoluta) y además su tamao puede darse en porcentaje o pixeles. En cambio, en las diapositivas, el tamaño solo puede ser relativo, ya que el contenido escala con la página, y el posicionamiento, absoluto (plugins flotantes).
-Otra sección común de la toolbar es la de ***Estilo***. En ella podrás personalizar el estilo del plugin: el borde, el fondo, etc.
+Como estamos en una página, y no en una diapositiva, la caja que se ha creado al arrastrar el botón con el nombre del _plugin_ se alineará al centro de la primera fila del documento.
+Si abrimos ahora la barra de herramientas lateral, vemos que aparecen las propiedades de la caja que tenemos seleccionada. Cada _plugin_ tiene unas opciones de configuración diferentes, pero todos tienen en común el panel de ***Estructura***, donde se customiza el ancho y alto del _plugin_, si se mantiene la relación de aspecto al redimensionarlo, etc. En los documentos, las cajas están ordenads (posición relativa) y además su tamaño puede darse en porcentaje o píxeles. En cambio, en las diapositivas, el tamaño sólo puede ser relativo, ya que el contenido escala con la página, y el posicionamiento, absoluto (cajas flotantes).
+Otra sección común de la barra de herramientas es la de ***Estilo***. En ella podrás personalizar el estilo del la caja: el borde, el fondo, etc.
 Prueba a crear contenido tanto en las diapositivas como en los documentos y mira las diferencias.
 
 #### En documentos
 
 ![Toolbar](https://raw.githubusercontent.com/wiki/ging/ediphy/img/toolbar.png)
 
-Una propiedad especial de los documentos es que tienen una serie de bloques ordenables que ocupan todo el ancho de la pantalla. Cada vez que arrastres contenido en la zona gris, se creará uno de esos bloques. Puedes eliminarlo pulsando el icono de la papelara de la esquina inferior izquieda, o cambiarlos de orden arrastrándolos desde el icono de las flechas.
-Para configurar estos bloques, haz click sobre el fondo de cualquiera de ellos (sin pulsar en ningún plugin) y en la toolbar obsevarás que aparecen una serie de paneles llamados *Bloque 1*, *Bloque 2*, *Bloque 3*... correspondientes a cada uno de los bloques que has creado. Estas son las propiedades que puedes configurar:
- * **Altura**: Por defecto, los bloques crecen a medida que lo hace su contenido. Sin embargo, si tenemos algun plugin con posicionamiento absoluto (flotante), el bloque lo ignorará y no tendrá en cuenta su altura. En ese caso tenemos que definir una altura fija para el bloque.
- * **Alineación**: Podemos decidir hacia donde se alínean los plugins del bloque (izquierda, derecha o centro). Sólo afectará a los plugins con posicionamiento relativo (ordenados).
- * **Layout**: Se trata de un dibujo que permite visualizar la estructura del bloque. Inicialmente se trata de un   **Layout**: Se trata de un  que permite visualizar la estructura del bloque. Inicialmente se trata de un rectángulo azul, pero si editamos las siguientes propiedades veremos como cambia.
- * **Nº columnas**: Podemos dividir cada bloque en columnas. Por defecto veremos que se reparten equitativamente a lo largo del ancho de la pantalla. Si pulsamos la tuerca podemos cambiar esto y poner, por ejemplo, que una ocupe el 80% y la otra el 20%. En ese caso introduciríamos `80 20`.
- * **Nº filas en col. x**: Podemos dividir cada columna en distintas filas. Por defecto veremos que se reparten equitativamente a lo largo del alto de la columna. Si pulsamos la tuerca podemos personalizarlo, al igual que las columnas. Al cambiar esta configuración y la anterior vemos como cambia el *Layout* mencionado anteriormente.
+Una propiedad especial de los documentos es que tienen una serie de bloques ordenables que ocupan todo el ancho de la pantalla. Cada vez que arrastres contenido en la zona gris, se creará uno de esos bloques. Puedes eliminarlo pulsando el icono de la papelera de la esquina inferior izquierda, o cambiarlos de orden arrastrándolos desde el icono de las flechas.
+Para configurar estos bloques, haz clic sobre el fondo de cualquiera de ellos (sin pulsar en ninguna caja) y en la _toolbar_ observarás que aparecen una serie de paneles llamados *Bloque 1*, *Bloque 2*, *Bloque 3*... correspondientes a cada uno de los bloques que has creado. Estas son las propiedades que puedes configurar:
+ * **Altura**: Por defecto, los bloques crecen a medida que lo hace su contenido, pero podemos querer definir una altura fija para el mismo.
+ * **Alineación**: Podemos decidir hacia donde se alinean las cajas del bloque (izquierda, derecha o centro).
+ * **Layout**: Se trata de un dibujo que permite visualizar la estructura del bloque. Inicialmente se trata de un rectángulo azul, pero si editamos las siguientes propiedades veremos como cambia.
+     * **Nº columnas**: Podemos dividir cada bloque en columnas. Por defecto veremos que se reparten equitativamente a lo largo del ancho de la pantalla. Si pulsamos la tuerca podemos cambiar esto y poner, por ejemplo, que una ocupe el 80% y la otra el 20%. En ese caso introduciríamos `80 20`.
+     * **Nº filas en col. x**: Podemos dividir cada columna en distintas filas. Por defecto veremos que se reparten equitativamente a lo largo del alto de la columna. Si pulsamos la tuerca podemos personalizarlo, al igual que las columnas. Al cambiar esta configuración y la anterior vemos como cambia el *Layout* mencionado anteriormente.
  * **Estilo**: Las siguientes propiedades permiten personalizar el estilo de cada bloque, como el fondo, el borde, etc.
 
  Una vez que has customizado cada bloque como quieres, puedes arrastrar los plugins a cualquiera de las celdas que has creado.
@@ -72,11 +79,4 @@ A la hora de visualizar el curso, estos plugins tendrán la siguiente funcionali
 ![VerMarcas](https://raw.githubusercontent.com/wiki/ging/ediphy/img/previewmarks.gif)
 
 En la sección de ***Acciones adicionales*** aprenderás a previsualizar y exportar el curso entre otras cosas.
-
-
-
-
-
-
-
 
