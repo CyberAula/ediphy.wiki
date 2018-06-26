@@ -78,13 +78,13 @@ export function <NombreDelPlugin>(base){
   return{
     init: function(){
     },
-    getConfig: function(){
+    getConfig: function(state){
     },
     getToolbar: function(){
     },
     getInitialState: function(){
     },
-    getRenderTemplate: function(state){
+    getRenderTemplate: function(state, props){
     },
     getConfigTemplate: function(state){
     },
@@ -104,7 +104,7 @@ export function <NombreDelPlugin>(base){
   return{
     init: function(){
     },
-    getRenderTemplate: function(state){
+    getRenderTemplate: function(state, props){
     },
     _funciones auxiliares_: function(event, element, parent){
     }
@@ -117,7 +117,7 @@ export function <NombreDelPlugin>(base){
 
 Una vez que tenemos la estructura de ficheros y el esqueleto necesario para desarrollar nuestro plugin vamos a ir rellenando poco a poco cada una de las partes del mismo.
 
-Observamos es que nuestro plugin recibe como parámetro un objeto _base_. Este hace referencia al plugin base del que todos los plugins de la aplicación dependen. Principalmente lo necesitaremos para hacer uso de los métodos ```getState```, ```setState``` y ```registerExtraFunction```, que veremos más adelante en detalle.
+Observamos es que nuestro plugin recibe como parámetro un objeto _base_. Este hace referencia al plugin base del que todos los plugins de la aplicación dependen. Principalmente lo necesitaremos para hacer uso del método ```registerExtraFunction```, que veremos más adelante en detalle.
 
 #### init
 Este método se usa para inicializar parámetros necesarios para el correcto funcionamiento del plugin. Se ejecuta una sola vez mientras se carga la aplicación. Un ejemplo es el registro de las funciones "extra" llamando a ```base.registerExtraFunction(fn, alias)```, siendo _fn_ la referencia a la función que queremos utilizar y _alias_ un parámetro opcional que se usará como alias para la función "extra" en el selector de funciones. Un ejemplo de esto sería:
@@ -181,7 +181,7 @@ También en `getConfig()` se especifican los valores iniciales de ancho y alto. 
 Aquí se configura los botones que queremos que aparezcan en la barra de herramientas. Básicamente se compone de tres partes, pestañas, acordeones y botones (las pestañas por el momento están deshabilitadas ya que sólo puede haber una).
 
 ```
-getToolbar: function () {
+getToolbar: function (state) {
   return {
     main: {
       __name: "Main",
@@ -193,19 +193,19 @@ getToolbar: function () {
             url: {
               __name: Ediphy.i18n.t('BasicVideo.URL'),
               type: 'text',
-              value: base.getState().url,
+              value: state.url,
               autoManaged: false
             },
             controls: {
               __name: Ediphy.i18n.t('BasicVideo.Show_controls'),
               type: 'checkbox',
-              checked: base.getState().controls,
+              checked: state.controls,
               autoManaged: false
             },
             autoplay: {
               __name: Ediphy.i18n.t('BasicVideo.Autoplay'),
               type: 'checkbox',
-              checked: base.getState().autoplay,
+              checked: state.autoplay,
               autoManaged: false
             }
           }
@@ -281,16 +281,9 @@ getInitialState: function () {
   };
 }
 ```
+ 
 
-#### handleToolbar(name, value)
-Como ya se ha dicho antes, cuando se declara que el botón no es **`autoManaged`** y cambia su valor, este método es invocado recibiendo como parámetros la clave del botón y el nuevo valor. Lo habitual es usarlo para cambiar valores del estado.
-```
-handleToolbar: function (name, value) {
-  base.setState(name, value);
-}
-```
-
-#### getRenderTemplate(state)
+#### getRenderTemplate(state, props)
 Esta es, junto con **`getConfig`** la otra única función obligatoria (excepto si se configura para que necesite texto, que la genera automáticamente si no existiera).
 El objetivo de este método es devolver una cadena de texto puede hacerse o bien concatenándolas o bien generando los elementos usando _document.createElement()_, asignándole los valores y devolviendo `innerHTML` (suponiendo que el **flavor** seleccionado sea "plain"). Siempre se debe devolver un único elemento raíz y no debe ser una etiqueta con autocierre.
 ```
@@ -333,8 +326,7 @@ Se llama esta función al activar/desactivar los pointerEvents en los plugins qu
 ```javascript
 pointerEventsCallback: function(bool, toolbarState) {
     // Muestra los controles manuales solo cuando pointer events está activado
-    base.setState('showControls', bool);
-}
+ }
 ```
 
 
