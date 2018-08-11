@@ -1,44 +1,43 @@
-Existen una serie de acciones que puedes realizar para hacer más fácil la edición de un curso o cuando hayas terminado.
+There is a series of actions that you can perform in order to make the edition process easier.
+
 ![Ediphy](https://raw.githubusercontent.com/wiki/ging/ediphy/img/navbar.png)
 
-### Previsualizar
-Para ver como está quedando tu trabajo puedes previsualizarlo haciendo click en el botón ***Previsualizar*** de la barra superior de navegación.
-Superpuesto a la edición aparecerá el visor con una vista preliminar de tu trabajo. Puedes navegar por las distintas secciones usando la barra lateral o los botones de navegación.
+### Preview
 
-### Pantalla completa
-Para editar más comodamente, puedes ampliar el editor a pantalla completa, pulsando el botón ***Fullscreen*** de la barra de navegación superior. También el modo previsualización tiene su propio botón de pantalla completa en los botones de navegación mencionados anteriormente.
+In order to see how your document is coming along, you can preview it by clicking in the button ***Preview*** at the top bar.
+A popup window will appear showing what the document will look like when finished. You can browse the different sections and pages you've created using the left navigation bar or the arrows.
 
-### Deshacer/Rehacer
-Si te equivocas editando, o borras algo sin querer, siempre puedes deshacer y rehacer tus cambios utilizando los correspondientes botones en la barra superior. También puedes utilizar las teclas Control + Z y Control + Y respectivamente.
+### FullScreen
+In order to gain space to make the editing more comfortable, you can use the editor in full screen by clicking the ***Fulscreen*** button in the top bar. You can also do this within the preview mode.
 
+### Undo/Redo
+If you make a mistake or delete something unintentionally, you can always undo your latest changes or redo them by using the ***Undo***/***Redo*** buttons or the keyboard shortcuts (```Ctrl+Z``` for undo and ````Ctrl+Y``` for Redo).
 
-### Configuración global
-Antes de acabar de editar tu curso y exportarlo para utilizarlo en un entorno real, debes configurarlo para que tu audiencia tenga más información sobre algunas de sus propiedades.
-Para acceder a esta configuración debes hacer click en el *Menú* de la esquina superior derecha y luego en ***Configuración global***.
+### Global Configuration
+Before you finish your document and you export it for its use in a learning environment. you must configure it in order to let your audience know more information about some of its properties.
+In order to access the configuration screen, you must click the top-right menu and select the ***Global Configuration*** option.
 
 ![Ediphy](https://raw.githubusercontent.com/wiki/ging/ediphy/img/configglobal.png)
 
-El significado de cada opción es el siguiente:
- * **Título del curso**: Cómo vas a llamar al curso. Recuerda que también puedes editarlo en la esquina superior izquierda, en la barra de navegación.
- * **Descripción**: Breve descripción sobre el contenido del curso.
- * **Autor**: Nombre del autor del curso.
- * **Idioma**: Idioma en el que se imparte el curso.
- * **Licencia**: Licencia con la que se distribuye. Puede ser de dominio público o con una licencia Creative Commons. Las licencias Creative Commons son una vía simple y estandarizada de otorgar permisos de derechos de autor a sus trabajos. Puedes consultar información sobre las licencias Creative Commons [aquí](https://creativecommons.org/licenses/?lang=es)
- * **Palabras clave**: Palabras que ayudan a categorizar el curso según su temática.
- * **Dificultad**: Dificultad del curso (muy fácil, fácil, medio, difícil, muy difícil)
- * **Edad recomendada**: Rango de edad para el que se destina el curso.
- * **Tiempo típico de aprendizaje**: Tiempo estimado de duración.
- * **Contexto**: Tipo de audiencia para el que está pensado el curso (educación básica, superior, formación laboral...)
- * **Relación de aspecto en diapositivas**: Elegir si las diapositivas se prefieren en formato 16:9 o 4:3, según la pantalla para la que estén destinadas.
- * **Navegación en visualización**: Elegir si se desea mostrar la barra lateral de navegación o los botones de alante/atrás en el modo previsualización.
- * **Estado**: Estado actual del curso (borrador, terminado, etc.)
+The meaning of each of the fields available is as follows:
+ * **Document title**: How you're going to name the document. Remember that you can edit the title from the top left corner of the index, right below the top bar.
+ * **Description**: Brief description of the document's content.
+ * **Avatar**: Thumbnail of the document.
+ * **Author**: Name of the author of the document.
+ * **Language**: Language of the document's content.
+ * **License**: License under which the document is distributed. It can be open source or have a Creative Commons License. Creative Commons License are a simple and standardized way to grant rights for using your work. You can learn more about them in [this link](https://creativecommons.org/licenses)
+ * **Keywords**: Words that help categorize your work regarding its topic.
+ * **Difficulty**: Difficulty of the content (very easy, easy, medium, hard, very hard).
+ * **Recommended age**: Age range for which the document is targeted.
+ * **Typical learning time**: Estimated duration time.
+ * **Show global score**: Option to show the score obtained from consuming the exercises in the document.
+ * **Minimum time per page**: Minimum time that the user needs to remain in a page in order to consider it completed.
+ * **Context**: Type of audience that the content is intended at (school, professional training, etc.)
+ * **Slide aspect ratio**: Whether the slides are going to be 16:9 or 4:3, depending on the screen they are going to be consumed at.
+ * **Preview navigation**: Wheter the side navigation bar is shown when viewing the document or not. Same with the navigation arrows and the keyboard.
+ * **Status**: Current status of the document(draft/final)
 
-
-### Abrir/guardar
-Para continuar editando tu curso en otro momento puedes guardarlo con el botón ***Guardar***. Por defecto, se autoguarda cada 30 segundos, para evitar que pierdas información si, por ejemplo, pierdes la conexión a Internet de repente.
-Para abrir un curso que habías guardado puedes hacer click en ***Abrir*** dentro del *Menú* de la esquina superior derecha.
-
-### Exportar
-Una vez que hayas terminado, puedes exportar tu curso en formato HTML para usarlo como quieras, o exportarlo en SCORM para subirlo a tu LMS favorito (como moodle, por ejemplo). Puedes acceder a estas dos opciones dentro del *Menú*.
+### Save
+If you want to save your changes so you can keep editing in another mment, you can use the ***Save*** button. By default, it autosaves every 30 seconds, in order to avoid data loss if, for instance, your Internet connection goes down all of a sudden.
 
 
