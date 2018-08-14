@@ -22,7 +22,7 @@ This will create a folder inside the directory `plugins` named `NameOfThePlugin`
       'Webpage',
       'CajasColor',
       'Container',
-      'NombreDelPlugin', // ESTE ES EL PLUGIN QUE SE ACABA DE CREAR
+      'NombreDelPlugin', // THIS IS THE PLUGIN THAT YOU HAVE JUST CREATED
     ],
     availableLanguages:[
       'en',
@@ -41,13 +41,13 @@ In the rest of the sections of this docs you'll get to know the meaning of these
 The directory hierarchy that the CLI command creates is the following:
     ```
     PROJECT_DIR/plugins
-     └── <NombreDelPlugin>
-        ├── <NombreDelPlugin>.js
+     └── <NameOfThePlugin>
+        ├── <NameOfThePlugin>.js
         ├── locales
         |  ├── en.js
         |  └── es.js
         └── visor
-           └── <NombreDelPlugin>.js
+           └── <NameOfThePlugin>.js
 
     ```
 
