@@ -1,8 +1,10 @@
 En esta sección se detallará la forma en la que se define la barra de herramientas lateral del plugin, así como su estado particular.
-El estado de un plugin es un objeto JavaScript que contiene información necesaria para poder mostrar adecuadamente una instancia del plugin. Normalmente, el autor de contenidos de Ediphy puede modificar algunas propiedades del estado de una instancia del plugin a través de la barra de herramientas lateral.
+El estado de un plugin es un objeto JavaScript que contiene información necesaria para poder mostrar adecuadamente una instancia del plugin.
+Normalmente, el autor de contenidos de Ediphy puede modificar algunas propiedades del estado de una instancia del plugin a través de la barra de herramientas lateral.
 
 #### getToolbar
-Este método se emplea para configurar los botones que queremos que aparezcan en la barra de herramientas. Básicamente se compone de tres partes, pestañas, acordeones y botones (las pestañas por el momento están deshabilitadas ya que sólo puede haber una, la pestaña principal o "Main").
+Este método se emplea para configurar los botones que queremos que aparezcan en la barra de herramientas.
+Básicamente se compone de tres partes, pestañas, acordeones y botones (las pestañas por el momento están deshabilitadas ya que sólo puede haber una, la pestaña principal o "Main").
 
 ```javascript
 getToolbar: function (state) {
@@ -11,23 +13,23 @@ getToolbar: function (state) {
       __name: "Main",
       accordions: {
         basic: {
-          __name: Ediphy.i18n.t('BasicVideo.Video'),
+          __name: 'Video',
           icon: 'link',
           buttons: {
             url: {
-              __name: Ediphy.i18n.t('BasicVideo.URL'),
+              __name: 'URL',
               type: 'text',
               value: state.url,
               autoManaged: false
             },
             controls: {
-              __name: Ediphy.i18n.t('BasicVideo.Show_controls'),
+              __name: 'Controls',
               type: 'checkbox',
               checked: state.controls,
               autoManaged: false
             },
             autoplay: {
-              __name: Ediphy.i18n.t('BasicVideo.Autoplay'),
+              __name: 'Autoplay',
               type: 'checkbox',
               checked: state.autoplay,
               autoManaged: false
@@ -35,11 +37,11 @@ getToolbar: function (state) {
           }
         },
         style: {
-          __name: Ediphy.i18n.t('BasicVideo.box_style'),
+          __name: 'Style',
           icon: 'palette',
           buttons: {
             padding: {
-              __name: Ediphy.i18n.t('BasicVideo.padding'),
+              __name: 'Padding',
               type: 'number',
               value: 0,
               min: 0,
@@ -47,13 +49,13 @@ getToolbar: function (state) {
               max: 100
             },
             borderStyle: {
-              __name: Ediphy.i18n.t('BasicVideo.border_style'),
+              __name: 'Border style',
               type: 'select',
               value: 'solid',
               options: ['none', 'hidden', 'dotted', 'dashed', 'solid', 'double', 'groove', 'ridge', 'inset', 'outset', 'initial', 'inherit']
             },
             borderColor: {
-              __name: Ediphy.i18n.t('BasicVideo.border_color'),
+              __name: 'Border color',
               type: 'color',
               value: '#000000'
             }
@@ -65,7 +67,8 @@ getToolbar: function (state) {
 }
 ```
 
-Como se puede ver, al igual que en ```getConfig``` aquí se devuelve un objeto con toda la estructura. A continuación se explicará su estructura y la de sus descendientes.
+Como se puede ver, al igual que en ```getConfig``` aquí se devuelve un objeto con toda la estructura.
+A continuación se explicará su estructura y la de sus descendientes.
 - Este objeto va a tener como propiedades las pestañas (ya hemos dicho antes que de momento sólo puede haber una, que es la pestaña "main"). Obviamente, no puede haber dos pestañas con el mismo nombre
 - Cada pestaña será al mismo tiempo un objeto con dos propiedades, `__name` (que es una cadena de texto y puede tener el valor que se desee, incluso sacado de los ficheros de traducción) y `accordions`, que es un diccionario con todos los acordeones que contiene esta pestaña.
 - Cada uno de los acordeones tendrá una clave única por el que se le identificará y una serie de propiedades:
@@ -108,3 +111,4 @@ getInitialState: function () {
 }
 ```
  
+Para saber cómo asociar el estado con la interfaz que verá el usuario al crear contenido con el plugin, consulta la sección ***Interfaz***

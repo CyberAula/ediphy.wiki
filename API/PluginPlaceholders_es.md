@@ -1,7 +1,4 @@
 
-## Contenedores de plugins
-
-
 Si en cualquier momento se desea que una caja creada por un plugin pueda alojar a cajas creadas con otros plugins es necesario declarar la propiedad ``isComplex: true`` en la configuración del plugin y definir la zona destinada para este propósito en la interfaz del plugin. Para ello se emplea el componente ``PluginPlaceholder``.
 Dentro de la función ``getRenderTemplate`` se puede declarar uno o varios componentes ``PluginPlaceholder``, que admiten las siguientes propiedades:
 

@@ -1,3 +1,8 @@
+Algunos plugins son demasiado complejos como para ser configurados desde la barra de herramientas. En su lugar, es más conveniente personalizarlos desde una ventana de configuración.
+Este es el caso de los plugins avanzados. Éstos tienen un campo adicional en la función **`getConfig`** que se llama **`needsConfigModal`** con valor `true`.
+
+Para definir la interfaz de la ventana de configuración se emplea el siguinte método:
+
 #### getConfigTemplate(id,state, updateState, props)
 Su funcionamiento es el mismo que el de **`getRenderTemplate`**, solo que la interfaz que genera es para el diálogo de configuración del plugin.
 Obtiene como parámetros los siguientes valores:

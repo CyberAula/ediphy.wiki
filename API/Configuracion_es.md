@@ -7,13 +7,13 @@ export function <NombreDelPlugin>(base){
     },
     getConfig: function(state){
     },
-    getToolbar: function(){
+    getToolbar: function(state){
     },
     getInitialState: function(){
     },
     getRenderTemplate: function(state, props){
     },
-    getConfigTemplate: function(state){
+    getConfigTemplate: function(id,state,updateState,props){
     },
 
   }
@@ -22,7 +22,9 @@ export function <NombreDelPlugin>(base){
 
 A continuación se detallará la utilidad de algunos de los métodos necesarios para el plugin.
 #### init
-Este método se usa para inicializar parámetros necesarios para el correcto funcionamiento del plugin. Se ejecuta una sola vez mientras se carga la aplicación. Un ejemplo es la descarga de un script necesario para el uso del plugin, por ejemplo la API de Google Maps.
+Este método se usa para inicializar parámetros necesarios para el correcto funcionamiento del plugin.
+Se ejecuta una sola vez mientras se carga la aplicación.
+Un ejemplo es la descarga de un script necesario para el uso del plugin, por ejemplo la API de Google Maps.
 En la mayoría de los casos no será necesario emplear este método.
 ```
 export function BasicImage(base) {
@@ -40,7 +42,9 @@ export function BasicImage(base) {
 
 
 #### getConfig
-Aquí podremos especificar configuración concreta de este plugin. Es prácticamente el único método obligatorio (el resto son más o menos opcionales). Debe devolver un objeto con la configuración:
+Aquí podremos especificar configuración concreta de este plugin.
+Es prácticamente el único método obligatorio (el resto son más o menos opcionales).
+Debe devolver un objeto con la configuración:
 ```
 getConfig: function () {
   return {
