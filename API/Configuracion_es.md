@@ -1,5 +1,3 @@
-
-## Preparación del esqueleto para el editor
 El fichero ```plugins/<NombreDelPlugin>/<NombreDelPlugin>.js``` es el fichero principal del plugin. En él se define la interfaz que tendrá en Ediphy, cómo el usuario va a poder customizar su contenido, qué características particulares tiene, etc.
 
 ```
@@ -22,7 +20,7 @@ export function <NombreDelPlugin>(base){
 }
 ```
 
-
+A continuación se detallará la utilidad de algunos de los métodos necesarios para el plugin.
 #### init
 Este método se usa para inicializar parámetros necesarios para el correcto funcionamiento del plugin. Se ejecuta una sola vez mientras se carga la aplicación. Un ejemplo es la descarga de un script necesario para el uso del plugin, por ejemplo la API de Google Maps.
 En la mayoría de los casos no será necesario emplear este método.
@@ -66,7 +64,7 @@ getConfig: function () {
 - **`needsPointerEvents`** (opcional): valor booleano que añade un atajo del plugin que permite manipular el plugin con el ratón en modo edición, en lugar de solo en visualización, facilitando así su configuración (ejemplo de uso: centrar y zoom mapa). Por defecto es falso.
 - **`limitToOneInstance`** (opcional): valor booleano que permite limitar a una instancia del plugin por página.
 - **`createFromLibrary`** (opcional): esta propiedad indica si se puede crear una instancia del plugin directamente desde la ventana de importación de contenidos. Se trata de un array cuyo primer valor indica el tipo MIME con el que está asociado este plugin y el segundo valor indica cuál es la parte del estado del plugin con la que está asociada ese tipo MIME. Por ejemplo, en el caso de las imágenes el valor que tomaría esta propiedad sería el siguiente: ```['image/*', 'url']```.
-- **`searchIcon`** (opcional): valor booleano que indica si se añade un atajo del plugin que permita cambiar fácilmente su contenido a través de a ventana de importación de contenido. Si ya se ha especificado el valor del tipo MIME y la parte del estado con la que está asociada el contenido en el apratado anterior, será suficiente con otorgarle a este campo el valor ```true```. También se puede especificar un array con valores diferentes o escribir el string ```type````
+- **`searchIcon`** (opcional): valor booleano que indica si se añade un atajo del plugin que permita cambiar fácilmente su contenido a través de a ventana de importación de contenido. Si ya se ha especificado el valor del tipo MIME y la parte del estado con la que está asociada el contenido en el apratado anterior, será suficiente con otorgarle a este campo el valor ```true```. También se puede especificar un array con valores diferentes o escribir el string ```type```.
 - **`isComplex`** (opcional): valor booleano que indica si este plugin puede contener instancias de otros plugins en su interior.
 
 También en `getConfig()` se especifican los valores iniciales de ancho y alto. Las slides solo pueden tener plugins con medidas relativas(%) ya que escalan al tamaño de la pantalla.
@@ -75,3 +73,5 @@ También en `getConfig()` se especifican los valores iniciales de ancho y alto. 
 - **`initialWidthSlide`**: Especifica el ancho inicial del plugin en las slides.  Si no se especifica, el valor por defecto es `initialWidth`. Puede ser un valor en porcentaje  o 'auto'. Es necesario especificarlo cuando `ìnitialWidth` se da en px.
 - **`initialHeightSlide`**: Especifica el alto inicial del plugin en las slides. Si no se especifica, el valor por defecto es `initialHeight`. Puede ser un valor en porcentaje o 'auto'. Es necesario especificarlo cuando `ìnitialHeight` se da en px.
 
+
+Continúa en la sección **Estado y barra de herramientas*** para seguir personalizando el plugin.

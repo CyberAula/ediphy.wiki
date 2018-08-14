@@ -1,8 +1,10 @@
+En esta sección se detallará la forma en la que se define la barra de herramientas lateral del plugin, así como su estado particular.
+El estado de un plugin es un objeto JavaScript que contiene información necesaria para poder mostrar adecuadamente una instancia del plugin. Normalmente, el autor de contenidos de Ediphy puede modificar algunas propiedades del estado de una instancia del plugin a través de la barra de herramientas lateral.
 
 #### getToolbar
-Aquí se configura los botones que queremos que aparezcan en la barra de herramientas. Básicamente se compone de tres partes, pestañas, acordeones y botones (las pestañas por el momento están deshabilitadas ya que sólo puede haber una, la pestaña principal o "Main").
+Este método se emplea para configurar los botones que queremos que aparezcan en la barra de herramientas. Básicamente se compone de tres partes, pestañas, acordeones y botones (las pestañas por el momento están deshabilitadas ya que sólo puede haber una, la pestaña principal o "Main").
 
-```
+```javascript
 getToolbar: function (state) {
   return {
     main: {
@@ -98,7 +100,7 @@ Como se puede ver, al igual que en ```getConfig``` aquí se devuelve un objeto c
 
 #### getInitialState
 Aquí se define el estado que se quiera que tenga el plugin. Ediphy se encarga de mantener los valores de cada instancia y de modificar el estado cada vez que se maneja la toolbar.
-```
+```javascript
 getInitialState: function () {
   return {
     url: 'http://nemanjakovacevic.net/wp-content/uploads/2013/07/placeholder.png'

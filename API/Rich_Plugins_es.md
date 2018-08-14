@@ -1,5 +1,3 @@
-## Plugins Enriquecidos
-
 Los plugins enriquecidos son aquellos que son capaces de interactuar con el resto de la aplicación, en lugar de estar restringidos únicamente al área del plugin. En concreto, los plugins enriquecidos contienen "hotspots" que permiten navegar entre las distintas secciones de un curso o incluso lanzar vistas emergentes (vistas contenidas).
 Los objetos que permiten enlazar estos plugins con distinto contenido se llaman marcas. Las marcas son pequeños iconos que aparecen en el plugin y conducen a un contenido distinto cuando el usuario hace click. Depende del tipo de plugin, las marcas toman distintos valores (píxeles x,y para imagenes, coordenadas para mapa, tiempo para vídeo, etc.)
 A continuación se expondrán los campos adicionales que precisan los plugins enriquecidos respecto de los normales.

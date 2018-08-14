@@ -1,4 +1,3 @@
-## Manual para la creación de un plugin
 Si deseas crear tu propio plugin, estás en la sección correcta de la documentación. Puedes basarte en los ya existentes para poder crear el tuyo propio.
 Es muy fácil tomar componentes de React ya existentes e integrarlos en la aplicación como plugins.
 
@@ -56,3 +55,4 @@ La estructura de directorios que crea el comando de la CLI es la siguiente:
 
     ```
 
+En la sección ***Configuración*** aprenderás a customizar el plugin para lograr la funcionalidad que deseas.
