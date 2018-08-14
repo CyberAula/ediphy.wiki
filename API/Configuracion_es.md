@@ -78,4 +78,4 @@ También en `getConfig()` se especifican los valores iniciales de ancho y alto. 
 - **`initialHeightSlide`**: Especifica el alto inicial del plugin en las slides. Si no se especifica, el valor por defecto es `initialHeight`. Puede ser un valor en porcentaje o 'auto'. Es necesario especificarlo cuando `ìnitialHeight` se da en px.
 
 
-Continúa en la sección **Estado y barra de herramientas*** para seguir personalizando el plugin.
+Continúa en la sección **Estado y barra de herramientas** para seguir personalizando el plugin.
