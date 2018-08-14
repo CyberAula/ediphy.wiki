@@ -1,17 +1,18 @@
-En esta sección se detalla como especificar la interfaz que tendrá el contenido creado con el plugin. Esto se hace en la función **`getRenderTemplate`**.
+This section details how to specify the interface that the content created by the plugin will have. The following function is in charge of this:
 
 #### getRenderTemplate(state, props)
-Esta es, junto con **`getConfig`** la única otra función obligatoria (excepto si se configura para que necesite texto, que la genera automáticamente si no existiera).
-En función del estado del plugin (recibido como parámetro), se puede devolver una interfaz u otra.
+This is, together with **`getConfig`** , the only function that is mandatory. Depending on the state of the plugin (received as an argument), a different interface can be displayed.
+
 ```
 getRenderTemplate: function (state) {
   return <img src={state.url}/>;
 }
 ```
 
-Si la interfaz es sencilla se puede definir toda la interfaz directamente el código JSX en la función **`getRenderTemplate`**, el cual es similar al método **`render`** de React.
-Si la interfaz es más compleja y requiere el uso de métodos  de React avanzados como **`componentWillReceiveProps`**, **`componentDidUpdate`**,etc. se recomienda definir un componente en un fichero aparte y que **`getRenderTemplate`** sólo renderize dicho componente
 
 
 
-En la sección ***Visor*** se detalla como definir la interfaz para el modo de visualización de Ediphy.
+If the interface is simple, it can be directly defined in JSX code as the return value of the **`getRenderTemplate`** function, which is similar to the **`render`** React method.
+If the interface is complex and requires the use of more advanced React methods, such as **`componentWillReceiveProps`**, **`componentDidUpdate`**,etc., it is recommended to define a component in a separate file and let **`getRenderTemplate`** render said component.
+
+In the ***Viewer*** section, you can detail how to define the interface of the plugin for the viewer mode in Ediphy.

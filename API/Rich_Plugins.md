@@ -1,5 +1,3 @@
-## Plugins Enriquecidos
-
 Rich Plugins are the ones that are able to to interact with the rest of the application, instead of being restricted only to a plugin area. Concretely, enriched plugins have "hotspots" that allow to navigate between different sections of a course or even to through emerging views (contained views). Objects allow to link these plugins with different content are called marks. Marks are small icons that appear in the plugin and drive to a certain content when the use does click. Depending on the kind of plugin, marks take different values (pixels x,y for images, coordinates fora  map, and time for the video, etc.)
 Some additional fields would be exposed that precise enriched plugins from normals.
 

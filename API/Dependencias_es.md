@@ -1,4 +1,3 @@
-### Estructura de dependencias del plugin
 Las dependencias de un módulo de node habitualmente se definen en un [package.json](https://docs.npmjs.com/files/package.json). Este es un archivo en formato JSON que incluye la versión, el nombre, elementos de configuración y las dependencias entre otras cosas.
 
 ```
