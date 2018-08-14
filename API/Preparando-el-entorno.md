@@ -40,7 +40,7 @@ In the rest of the sections of this docs you'll get to know the meaning of these
 
 The directory hierarchy that the CLI command creates is the following:
 
-    ```
+```
     PROJECT_DIR/plugins
      └── <NameOfThePlugin>
         ├── <NameOfThePlugin>.js
@@ -50,7 +50,7 @@ The directory hierarchy that the CLI command creates is the following:
         └── visor
            └── <NameOfThePlugin>.js
 
-    ```
+```
 
 In the section ***Configuration*** you will learn to customize the plugin in order to achieve the desired functionality.
 
