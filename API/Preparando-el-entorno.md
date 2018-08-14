@@ -39,6 +39,7 @@ The command also allows specifying the plugin category (example: `yarn run creat
 In the rest of the sections of this docs you'll get to know the meaning of these options.
 
 The directory hierarchy that the CLI command creates is the following:
+
     ```
     PROJECT_DIR/plugins
      └── <NameOfThePlugin>
