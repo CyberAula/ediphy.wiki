@@ -43,16 +43,15 @@ En las demás secciones de la documentación podrás conocer el significado de e
 
 La estructura de directorios que crea el comando de la CLI es la siguiente:
 
-    ```
-    PROJECT_DIR/plugins
-     └── <NombreDelPlugin>
-        ├── <NombreDelPlugin>.js
-        ├── locales
-        |  ├── en.js
-        |  └── es.js
-        └── visor
-           └── <NombreDelPlugin>.js
-
-    ```
+```
+PROJECT_DIR/plugins
+  └── <NombreDelPlugin>
+     ├── <NombreDelPlugin>.js
+     ├── locales
+     |  ├── en.js
+     |  └── es.js
+     └── visor
+        └── <NombreDelPlugin>.js
+```
 
 En la sección ***Configuración*** aprenderás a customizar el plugin para lograr la funcionalidad que deseas.
