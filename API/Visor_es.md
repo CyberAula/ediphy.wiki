@@ -19,5 +19,5 @@ La segunda es la que se usa más comúnmente y permite definir una interfaz y l�
 Igual que ocurre en la interfaz del editor, se puede definir un componente independiente en caso de que se neceste hacer uso de los métodos avanzados de React.
 
 
-En la sección ***Plugins Enriquecidos** conocerás cómo definir un plugin con la capacidad de enlazar a otras partes del documento.
+En la sección ***Plugins Enriquecidos*** conocerás cómo definir un plugin con la capacidad de enlazar a otras partes del documento.
 
