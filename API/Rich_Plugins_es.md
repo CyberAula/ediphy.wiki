@@ -10,7 +10,7 @@ Por supuesto, para que un plugin sea enriquecido, lo primero que hay que hacer e
 Además es necesario configurar el campo `marksType` como se explica a continuación.
 
 * **`isRich`**: `true` para hacer que un plugin sea enriquecido.
-* **`marksType`**: Un array con un único objeto javascript con las siguientes propiedades:
+* **`marksType`**: Un objeto javascript con las siguientes propiedades:
     * **`name`**: Nombre del tipo de marca. Por ejempo 'Coordenadas', 'Posición', 'Momento', etc.
     * **`format`**: Pista para el usuario de cual debe ser el formato de la marca. Por ejemplo:  '[Lat,Lng]',
     * **`default`**: Valor por defecto de la marca. Por ejemplo: '40.452,-3.727' para coordenadas.
@@ -41,7 +41,7 @@ Ejemplo:
 
 Esta función debe convertir las coordenadas del punto que se clicó al crear la marca, en el valor que queremos que tome la marca.
 
-Disponemos del parámetro `value``, que es un array con los siguientes atributos:
+La función recibe como argumento una serie de valores:
 
 * `x`: Número de px desde el extremo izquierdo de la zona de creación de marcas.
 * `y`: Número de px desde el extremo superior de la zona de creación de marcas.

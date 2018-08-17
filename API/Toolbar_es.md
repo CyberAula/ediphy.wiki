@@ -4,7 +4,7 @@ Normalmente, el autor de contenidos de Ediphy puede modificar algunas propiedade
 
 #### getToolbar
 Este método se emplea para configurar los botones que queremos que aparezcan en la barra de herramientas.
-Básicamente se compone de tres partes, pestañas, acordeones y botones (las pestañas por el momento están deshabilitadas ya que sólo puede haber una, la pestaña principal o "Main").
+Básicamente se compone de tres partes: pestañas, acordeones y botones (las pestañas por el momento están deshabilitadas ya que sólo puede haber una, la pestaña principal o "Main").
 
 ```javascript
 getToolbar: function (state) {
@@ -97,6 +97,7 @@ A continuación se explicará su estructura y la de sus descendientes.
   - **`min`**: valor mínimo que puede tener, si es que tiene sentido (por ejemplo, para un `number` o un `range`).
   - **`max`**: valor máximo que puede tener, si es que tiene sentido (por ejemplo, para un `number` o un `range`).
   - **`step`**: cambio mínimo, si es que tiene sentido (por ejemplo, para un `number` o un `range`).
+  - **`accept`**: tipo MIME aceptado. Exclusivo del botón de tipo *`external_provider`*.
 
 
   Cada plugin tiene 3 partes principales: la estructura (`structure`), el estilo (`style`) y el estado (`state`). La estructura tiene que ver con el tamaño y posicionamiento de la caja creada a partir del plugin. Por defecto se creará un acordeón llamado Estructura que contendrá los controles necesarios para este cometido, sin necesidad de definirlo a la hora de crear el plugin. El estilo tiene que ver con el estilo de la caja, no con el estilo de su interior. Ediphy se encarga de asociar las propiedades CSS incluidas en el acordeón `style` con el estilo de la caja. Por último, el estado contendrá la información relativa a cada instancia concreta del plugin, como se verá en el apartado siguiente. El desarrollador puede crear todas los acordeones y botones que necesite para que el usuario pueda configurar todos los campos del estado del plugin, espcificando con cuál de ellos está asociado, como se ve en el ejemplo anterior.

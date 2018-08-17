@@ -1,14 +1,17 @@
-Rich Plugins are the ones that are able to to interact with the rest of the application, instead of being restricted only to a plugin area. Concretely, enriched plugins have "hotspots" that allow to navigate between different sections of a course or even to through emerging views (contained views). Objects allow to link these plugins with different content are called marks. Marks are small icons that appear in the plugin and drive to a certain content when the use does click. Depending on the kind of plugin, marks take different values (pixels x,y for images, coordinates fora  map, and time for the video, etc.)
-Some additional fields would be exposed that precise enriched plugins from normals.
-
+Rich Plugins are the ones that are able to to interact with the rest of the application, instead of being restricted only to the plugin area.
+Specifically, rich plugins have "hotspots" that allow to navigate between different sections of a course or even trigger emerging views (contained views).
+The objects allow to link these plugins with different content are called marks.
+Marks are small icons that appear in the plugin which transport the user to a certain content when he/she clicks on them.
+Depending on the kind of plugin, marks take different values (pixels x,y for images, coordinates for a map, percentage for the video, etc.)
+The necesary attributes for defining a rich plugin are explained below:
 ### Aditional configuration fields:
 #### `getConfig`
 
-Of course, for a plugin to be Rich, first of all that has to be done is to flag `true` in `isRich` field.
-Also it is neccesary to config the `marksType` field as in the following explanation.
+Of course, for a plugin to be rich, first of all that has to be done is to flag `true` in `isRich` field.
+Also, it is neccesary to configure the `marksType` field as in the following explanation.
 
 * **`isRich`**: `true` to make the plugin Rich
-* **`marksType`**: An array with an only javascript object with the following properties:
+* **`marksType`**: A javascript object with the following properties:
     * **`name`**: Name for this kind of mark. i.e. 'Coordinates', 'Position', 'Moment', etc.
     * **`format`**: Tip for the user to know which is the mark format. i.e. '[Lat,Lng]',
     * **`default`**: Default value of the mark. i.e. '40.452,-3.727' for coordinates.
@@ -19,7 +22,7 @@ Example:
 ```javascript
 {
     name: 'HotspotImages',
-    displayName: 'Imagen enriquecida',
+    displayName: 'Rich Image',
     category: 'image',
     needsConfigModal: false,
     flavor: "react",
@@ -27,7 +30,7 @@ Example:
     icon: 'image',
     initialWidth: '25%',
     isRich: true,
-    marksType: [{ name: 'Posición', key: 'value', format: '[x,y]', default: '0,0', defaultColor: '#222222' }],
+    marksType: [{ name: 'Position', key: 'value', format: '[x,y]', default: '0,0', defaultColor: '#222222' }],
 }
 ```
 
@@ -37,13 +40,15 @@ Example:
 
 #### `parseRichMarkInput(...value)`
  
-This function must convert point coordinates that was clicked when creating the mark, in the value that we wnats the mark to take.
-
+This function must convert point coordinates of the position where the mark was dropped on creation to the value that we want the mark to take for each specific plugin.
+The function receives as an argument the following values
 We have the parameter `value`` available that is an array with the following attributes:
-* `value[0]`: Number of pixels from the left edge to the creation marks zone.
-* `value[1]`: Number of pixels from the top edge of the creation marks zone.
-* `value[2]`: Width pixels of the mark creation zone.
-* `value[3]`: Width pixels of the mark creation zone.
+* `x`: Number of pixels from the left edge to the creation marks zone.
+* `y`: Number of pixels from the top edge of the creation marks zone.
+* `width`: Width pixels of the mark creation zone.
+* `height`: Width pixels of the mark creation zone.
+* `toolbarState`: State of the plugin instance in the moment when the mark is created
+* `boxId`: Box id for the plugin instance.
 
 The icon represents a mark <img src="https://image.flaticon.com/icons/png/512/33/33622.png" width="20" height="20" /> has 24px width and 26px height, 
 so in case we want to position it from its bottom edge, we should sum 12 to value[0], and 26 to value[1].
@@ -56,9 +61,9 @@ Example:
 ```javascript
  parseRichMarkInput: function(...value) {
     // Devuelve el valor en porcentaje de la ubicación de la marca
-    let x = (value[0] + 12) * 100 / value[2];
-    let y = (value [1] + 26) * 100 / value[3];
-    let finalValue = y.toFixed(2) + "," + x.toFixed(2);
+    let xx = (value[0] + 12) * 100 / value[2];
+    let yy = (value [1] + 26) * 100 / value[3];
+    let finalValue = xx.toFixed(2) + "," + yy.toFixed(2);
     return finalValue;
 }
 ```
@@ -80,11 +85,11 @@ validateValueInput: function(value) {
         let x = Math.round(parseFloat(match[1]) * 100) / 100;
         let y = Math.round(parseFloat(match[2]) * 100) / 100;
         if (isNaN(x) || isNaN(y)) {
-            return { isWrong: true, message: "Debes introducir valores numéricos" };
+            return { isWrong: true, message: "Not a number" };
         }
         value = x + ',' + y;
     } else {
-        return { isWrong: true, message: "Debes intrudocir valores con el formato x,y" };
+        return { isWrong: true, message: "Must have the format: x,y" };
     }
     return { isWrong: false, value: value };
 }
@@ -101,20 +106,23 @@ The marks are stored in the state the following way:
 ```javascript
 state: {
     ...,
-    __marks: {
+    marksById: {
        rm-1234567890123 : {
-           color:"#222222",
-           connectMode: "new",
-           connection: "cv-1503518431061",
+           color: "#000001",
+           connectMode: "existing",
+           connection: "cv-1534265515225",
            displayMode: "navigate",
-           id: "rm-1503518431061",
-           title: "Nueva marca 1",
-           value: "49.74,53.75"
-       }     
+           id: "rm-1534265515225",
+           origin: "bo-1534265510748",
+           title: "New mark 1",
+           value: "51.33,58.24"
+
+       }
     }
 }
 ```
-Therefore we should use these all information to render HTML marks for our plugin. Now an image plugin with marks is shown as an example made in React.
+Therefore we should use all this information to render the marks in our plugin's interface.
+Below an image plugin with marks is shown as an example made in React.
 
 ```javascript
 getRenderTemplate: function(state) {
@@ -140,7 +148,7 @@ getRenderTemplate: function(state) {
             position = [0, 0];
         }
     
-        return (<Mark key={id} style={{ position: 'absolute', top: position[0] + "%", left: position[1] + "%" }} color={color} idKey={id} title={title} />);
+        return (<Mark key={id} style={{ position: 'absolute', top: position[1] + "%", left: position[0] + "%" }} color={color} idKey={id} title={title} />);
     });
     
     return (
@@ -156,35 +164,39 @@ As seen in the example, there are several points to know:
 * Creation mark zone should marked by the class `dropableRichZone`
 * We should parse the value of the marks to obtain, in this case, the coordinates ***x*** and ***y*** separately
 * As said before, when setting the mark position we should realize the offset of *12px* horizontal and *24px* vertical of the cursor.
-* It is neccesary to wrap the mark in the component `MarkEditor` to be able to edit the marks dragging them.
-* It also should be specified in a **visor** template where the marks are shown withouth the wrap of `MarkEditor`.
+* It is recommended to use the *`Mark`* component for rendering the marks.
+* Also, it is neccesary to wrap the mark in the component `MarkEditor` to be able to edit the marks dragging them.
+* A viewer template must also be specified, where the marks are shown without the wrap of `MarkEditor`.
 
 ### Advanced: Mark Creation
 
-The plugins API manages internally the marks creation, in case you are developing the plugin you shouldn't care about it.
+The plugin API manages internally the marks creation, in case you are developing the plugin you shouldn't care about it.
 On the contrary if you want to contribute to the general editor development, it can be interesting to know how these marks are managed inside the plugin state.
 In the `toolbar` of the `EditorBox` of a Rich Plugin `__marks` object is added, and contain all the marks from that `EditorBox`. In example of `__marks` is the following: siguiente:
 
 ```javascript
-__marks: {
+marksById: {
     rm-1503586125233: {
-        color: "#222222",
-        connectMode: "new",
-        connection: "cv-1503586125233",
+        color: "#000001",
+        connectMode: "existing",
+        connection: "cv-1534265515225",
         displayMode: "navigate",
-        id: "rm-1503586125233",
-        title: "Nueva marca 1",
-        value: "0,0"
+        id: "rm-1534265515225",
+        origin: "bo-1534265510748",
+        title: "New mark 1",
+        value: "51.33,58.24"
     }
 }
 ```
 
-Here it is explained the meaning of every property:
+All properties are explained below:
+
 * **`color`**: Mark color in hex format.
 * **`connectMode`**: Kind of link for the mark. Mainly 3:
     * **`new`**: Links to a new contained view, that is created at the same time as the mark. Example: `cv-14892323234342`.
     * **`existing`**: Links to an existant view or contained view. Example:`pa-3232323234342`.
     * **`url`**: Link to an external URL. Example: 'https://github.com'.
+    * **`popup`**: Triggers a popup message.
 * **`connection`**: The mark destination. Can be a contained view, a new view or an external URL.
 * **`displayMode`**: For now, always take the `"navigate"` value.
 * **`id`**: Unique mark identifier, should be the same as the key provided in the object `__marks`.

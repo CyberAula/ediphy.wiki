@@ -14,7 +14,7 @@ export function <NombreDelPlugin>(base){
 }
 ```
 
-Como se ve, las dos funciones que se emplean en este fichero son **ìnit`** y **`getRenderTemplate`**.
+Como se ve, las dos funciones que se emplean en este fichero son **`init`** y **`getRenderTemplate`**.
 La segunda es la que se usa más comúnmente y permite definir una interfaz y lógica distintas en el editor que en el visor.
 Igual que ocurre en la interfaz del editor, se puede definir un componente independiente en caso de que se neceste hacer uso de los métodos avanzados de React.
 
