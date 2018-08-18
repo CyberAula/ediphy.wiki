@@ -1,5 +1,4 @@
-
-En este proyecto utilizamos node.js y npm para gestionar las dependencias y ejecutar el servidor de desarrollo. El proyecto se basa en 2 aplicaciones React: el **editor** y el **visor**. Ambas se ejecutan en un servidor **webpack** que facilita enormemente el desarrollo recargando los nuevos cambios directamente en el navegador, sin necesidad de reconstruir la aplicación cada vez que se realiza una modificación.
+En este proyecto utilizamos yarn para gestionar las dependencias y webpack-dev-server para ejecutar el servidor de desarrollo. El proyecto se basa en 2 aplicaciones React: el **editor** y el **visor**. Ambas se ejecutan en un servidor **webpack** que facilita enormemente el desarrollo recargando los nuevos cambios directamente en el navegador, sin necesidad de reconstruir la aplicación cada vez que se realiza una modificación.
 El **editor** adicionalmente emplea Redux para controlar el estado de la aplicación de forma centralizada. Este mismo estado lo hereda el **visor**, pero no precisa de Redux puesto que en el **visor** la información es de *sólo lectura*.
 La estructura de directorios del proyecto es la siguiente:
 
@@ -16,13 +15,14 @@ ediphy
 ├── core
 |  ├── editor
 |  ├── scorm
+|  ├── store
 |  └── visor
-├── dali_server
 ├── dist
 |  ├── images
 |  ├── js
 |  └── lib
 ├── doc
+├── ediphy_server
 ├── locales
 ├── plugins
 ├── reducers
@@ -40,41 +40,47 @@ Esta carpeta es equivalente a la anterior para la aplicación de visualización.
 
 ### **`common`**
 En este directorio se encuentran ficheros Javascript (ES6) comunes a todo el proyecto:
-
+   - **`common`**: Carpeta que contiene componentes que se emplean tanto en el editor como en el visor.
    - `actions.es6`: Define las acciones de Redux.
    - `common_tools.es6`: Define funciones recurrentes de carácter general que se emplean en toda la aplicación (para controlar el aspect ratio de las diapositivas o la funcionalidad de pantalla completa, por ejemplo).
    - `constants.es6`: Define constantes de texto de diversa índole, mayoritariamente los prefijos que se usan internamente en el estado para distinguir las páginas, los documentos, las cajas, las marcas, etc.
+   - `plugins_inside_plugins.es6`: Define funciones recurrentes para manipular y crear los plugins complejos (plugins dentro de plugins).
    - `utils.es6`: Define funciones recurrentes para manipular y consultar el estado de la aplicación (por ejemplo comprobar si una página es slide o documento).
 
 ### **`core`**
 En este directorio se ubica el núcleo del proyecto que habilita la funcionalidad del contenido basado en plugins.
 
    - **`editor`**
+     - `accordion_provider.es6`: Contiene funciones necesarias para la creación de las toolbars.
      - `base_plugin.es6`: Clase base JavaScript para la creación de plugins.
      - `main.es6`: Eje central del editor, unifica todas las distintas partes de la configuración
      - `plugins.es6`: Contiene las funciones necesarias para gestionar la renderización de plugins.
-     - `visor_entrypoint.es6`: Pasa la información necesaria del editor al visor
+     - `print.es6`: Contiene las funciones necesarias para convertir el contenido del documento en PDF.
    - **`visor`**
      - `base_plugin.es6`: Clase base JavaScript para la creación de plugins en modo visualización.
-     - `main.es6`: Contiene la funcionalidad de exportar la aplicación en formato ZIP
+     - `correction_functions.es6`: Contiene las funciones de corrección de los plugins de ejercicios.
+     - `main.es6`: Contiene la funcionalidad de exportar la aplicación en formato ZIP.
      - `plugins.es6`: Contiene las funciones necesarias para gestionar la renderización de plugins en el visor.
+     - `visor_entrypoint.es6`: Pasa la información necesaria del editor al visor
    - **`scorm`**
      - `main.es6`: Contiene la funcionalidad de exportar la aplicación en formato SCORM (ZIP)
-     - `scorm_wrapper.es6`: Contiene la API de SCORM convertida a formato ES6.
-     - `scorm_utils.es6`: Se trata de una segunda API que hace uso de la API de SCORM para crear funciones de más alto nivel para gestionar las puntuaciones y demás atributos de SCORM del curso.
-   - `api.es6`: Contiene la API de plugins mediante la que se integran estos con los eventos de React
-   - `config.es6`: Configuración general de development del proyecto
-   - `config_production.es6`: Configuración de producción del proyecto
+     - `SCORM_API.es6`: Contiene la API de SCORM.
+     - `SCORM_WRAPPER.es6`: Se trata de una segunda API que hace uso de la API de SCORM para crear funciones de más alto nivel para gestionar las puntuaciones y demás atributos de SCORM del curso.
+   - **`store`**: Carpeta que contiene una serie de estados iniciales por defecto para Ediphy.
+   - `config.es6`: Configuración general de development del proyecto.
+   - `config_noserver.es6`: Configuración de producción del proyecto para su despliegue en Github pages.
+   - `config_production.es6`: Configuración de producción del proyecto para su despliegue en ViSH.
 
-### **`dali_server`**
-Se trata de un servidor para emplear en desarrollo y probar la funcionalidad de guardar/abrir un curso desde un servidor remoto.
-Se define en `server.js` y el estado se guarda en formato JSON (`config.json`).
 
 ### **`dist`**
 Es el directorio 'público', por así decirlo. Aquí se encuentran los archivos accesibles desde el servidor de desarrollo y se generan los bundles para producción. También aquí se encuentran las imágenes y scripts que no se han incluído en el bundle de la aplicación. Entre estos últimos destaca el editor [CKEditor](https://ckeditor.com/) que empleamos para la edición de texto en la aplicación.
 
 ### **`doc`**
 En este directorio se encuentra la documentación del proyecto. Se trata de otra aplicación React que carga las páginas de la [WIKI del proyecto](https://github.com/ging/DALI_EDITOR/wiki). El árbol de contenido se define en `src/content.es6` y se especifica la URL de la página de la wiki de la que se debe obtener el contenido.
+
+### **`ediphy_server`**
+Se trata de un servidor para emplear en desarrollo y probar la funcionalidad de guardar/abrir un curso desde un servidor remoto.
+Se define en `server.js` y el estado se guarda en formato JSON (`config.json`).
 
 ### **`locales`**
 En `locales` se gestiona la internacionalización del proyecto y se definen todas las cadenas de texto traducidas. Por el momento la aplicación se ofrece en inglés y castellano.

@@ -1,11 +1,10 @@
-In this project we use node.js and npm in order to manage our dependencies and run the dev server.
-The project is based on 2 React apps: the **editor** and the **visor** (viewer). Both are run in a webpack-dev-server that makes coding easier by hot loading the new changes in the browser without needing to reload the page or transpile the files by hand.
- 
-The **editor** additionally uses Redux for managing the application's state in a centralized way. This same state is inherited by the **visor**, which does not need Redux since the **visor** is read-only. 
+This project uses yarn for managing the dependencies and node.js for running the development server.
+The project is based on 2 React applications: the **editor** and the **visor** (viewer).
+Both run in the webpack-dev-server in development mode, and they are bundled by webpack for production
+The **editor** additionally uses Redux for managing the state of the application in a centralized way.
+This same state is inherited by the **visor**, but it does not require Redux since in the **visor**, information is mainly read-only.
 
-The folder structure of the project is as follows:
- 
-
+The project's directory stucture is as follows:
 ````
 ediphy
 ├── _editor
@@ -18,13 +17,14 @@ ediphy
 ├── core
 |  ├── editor
 |  ├── scorm
+|  ├── store
 |  └── visor
-├── dali_server
 ├── dist
 |  ├── images
 |  ├── js
 |  └── lib
 ├── doc
+├── ediphy_server
 ├── locales
 ├── plugins
 ├── reducers
@@ -34,81 +34,86 @@ ediphy
 ````
 
 ### **`_editor`**
-In the ***editor*** folder you can find the React components that make up the **editor** app. There are 2 subdirectories (`containers` and `components`), that contain all the different components with very descriptive names that make it very easy to find out to which part of the application they correspond. 
-In the section **Components** you can explore each component in detail. 
- 
-The root component is `ReduxProvider.jsx`, where the app is initialized, connected to redux and also where the initial state is importe. 
+
+In the ***editor*** folder we  find the React components and stylesheets corresponding to the editor application.
+Inside this folder there are 2 other folders (`containers` and `components`), which at the same time are divided into subfolders for organizing the different components.
+All of them have very indicative names so it is easy to figure out which part of the application they belong to.
+In the ***Components*** section of the documentation all components are thoroughly detailed.
+The root component is `ReduxProvider.jsx`, where the application is initialized and the connection with Redux is made.
 
 ### **`_visor`**
-Thid folder is the viewer's equivalent to the previous one. The most important component is `Visor.jsx` that, although it's rendered in the Editor, it contains the `iframe` that holds the ***visor*** React app.  The `EditorVisor.jsx`is the actual root component of the ***visor*** application.
+This folder is equivalent to the previous one but for the viewer's application. The main component is `Visor.jsx` which, even though it is rendered in the **editor**, it contains the iframe in which the **visor** app is rendered. The `VisorApp` component is the root of the application.
 
 ### **`common`**
-In this directory you can find JS (ES6) files common to the whole project.
-En este directorio se encuentran ficheros Javascript (ES6) comunes a todo el proyecto:
+This directory has all the JavaScript (ES6) files that are common to the whole project:
+   - **`common`**: Folder that contains components that are used in the editor as well as in the visor.
+   - `actions.es6`: Defines Redux's actions.
+   - `common_tools.es6`: Defines recurring functions that are used all over the project.
+   - `constants.es6`: Defines text constants that are used in different contexts; mainly the prefixes used for boxes, pages, slides, etc.
+   - `plugins_inside_plugins.es6`: Defines recurring functions for creating and editing complex plugins (plugins inside plugins).
+   - `utils.es6`: Defines recurring functions for manipulating and consulting the state of the application.
 
-   - `actions.es6`: Redux actions
-   - `common_tools.es6`: Recurring functions that are used throughout the application (aspect ratio, fullscreen...)
-   - `constants.es6`: It defines different text constants, mainly the prefixes that are used internally to differentiate between pages, docs, boxes, marks...
-   - `utils.es6`: Recurring functions in order to manipulate or retrieve information from the application state
 ### **`core`**
-Here is where the core of the project is placed, which enables the functionality of rendering plugin-based content.
-
- 
+This folder holds most of the files that make up the core of the plugin-base functionality of the application.
    - **`editor`**
-     - `base_plugin.es6`: Clase base JavaScript para la creación de plugins.
-     - `main.es6`: Eje central del editor, unifica todas las distintas partes de la configuración
-     - `plugins.es6`: Contiene las funciones necesarias para gestionar la renderización de plugins.
-     - `visor_entrypoint.es6`: Pasa la información necesaria del editor al visor
+     - `accordion_provider.es6`: Contains recurring functions for creating the plugin toolbars.
+     - `base_plugin.es6`: Base JavaScript class for plugin creation.
+     - `main.es6`: Main file of the editor, which unifies all of its parts.
+     - `plugins.es6`: Contains the necessary functions for managing the rendering of the plugins.
+     - `print.es6`: Contains the necessary functions for converting the document's content to PDF.
    - **`visor`**
-     - `base_plugin.es6`: Clase base JavaScript para la creación de plugins en modo visualización.
-     - `main.es6`: Contiene la funcionalidad de exportar la aplicación en formato ZIP
-     - `plugins.es6`: Contiene las funciones necesarias para gestionar la renderización de plugins en el visor.
+     - `base_plugin.es6`: Base JavaScript class for plugin creation in viewer mode.
+     - `correction_functions.es6`: Contains the correction functions for the evaluation plugins.
+     - `main.es6`: Contains the functionality for exporting the application to HTML format (ZIP).
+     - `plugins.es6`: Contains the necessary functions for managing the rendering of the plugins in the viewer.
+     - `visor_entrypoint.es6`: Transfers the necessary information from the editor to the visor.
    - **`scorm`**
-     - `main.es6`: Contiene la funcionalidad de exportar la aplicación en formato SCORM (ZIP)
-     - `scorm_wrapper.es6`: Contiene la API de SCORM convertida a formato ES6.
-     - `scorm_utils.es6`: Se trata de una segunda API que hace uso de la API de SCORM para crear funciones de más alto nivel para gestionar las puntuaciones y demás atributos de SCORM del curso.
-   - `api.es6`: Contiene la API de plugins mediante la que se integran estos con los eventos de React
-   - `config.es6`: Configuración general de development del proyecto
-   - `config_production.es6`: Configuración de producción del proyecto
+     - `main.es6`: Contains the functionality for exporting the application to SCORM format (ZIP).
+     - `SCORM_API.es6`: Contains the SCORM API.
+     - `SCORM_WRAPPER.es6`: It is a SCORM API wrapper, that makes use of the SCORM API functions in order to create high level functions that manage the score and progress of the lesson.
+   - **`store`**: Folder that holds a series of default initial states for Ediphy.
+   - `config.es6`: General configuration for the project in development mode.
+   - `config_noserver.es6`: General configuration for the project for its deployment on Github pages.
+   - `config_production.es6`: General configuration for the project for its deployment on ViSH.
 
-### **`dali_server`**
-Se trata de un servidor para emplear en desarrollo y probar la funcionalidad de guardar/abrir un curso desde un servidor remoto.
-Se define en `server.js` y el estado se guarda en formato JSON (`config.json`).
 
 ### **`dist`**
-Es el directorio 'público', por así decirlo. Aquí se encuentran los archivos accesibles desde el servidor de desarrollo y se generan los bundles para producción. También aquí se encuentran las imágenes y scripts que no se han incluído en el bundle de la aplicación. Entre estos últimos destaca el editor [CKEditor](https://ckeditor.com/) que empleamos para la edición de texto en la aplicación.
+It is the public directory of the project, so to speak. Here are the files that can be accessed in the development server, including the production bundles. Here you can also find some images and scripts that are not included in the bundled which are needed for the application, such as the text editor [CKEditor](https://ckeditor.com/).
 
 ### **`doc`**
-En este directorio se encuentra la documentación del proyecto. Se trata de otra aplicación React que carga las páginas de la [WIKI del proyecto](https://github.com/ging/DALI_EDITOR/wiki). El árbol de contenido se define en `src/content.es6` y se especifica la URL de la página de la wiki de la que se debe obtener el contenido.
+This directory is where the project documentation application is. It is another React application that loads the wiki pages and the code comments.
+
+### **`ediphy_server`**
+It is a server used for testing the saving and opening functions in a remote server.
+It is written in the `server.js` file and the state is saved in JSON format in the file `config.json`.
 
 ### **`locales`**
-En `locales` se gestiona la internacionalización del proyecto y se definen todas las cadenas de texto traducidas. Por el momento la aplicación se ofrece en inglés y castellano.
-Toda la aplicación tiene acceso a la librería **i18next**. Los desarrolladores de plugins pueden definir sus cadenas de texto propias para su plugin en concreto, creando una carpeta `locales` con ficheros `en.js` y `es.js`, pero la carpeta `locales` del directorio raíz es para cadenas de texto de uso general.
 
-Para importar la librería de traducción es necesario añadir la siguiente línea al principio del fichero javascript en el que deseemos usarla:
+This folder manages the project's internationalization. It is where the text strings in each language are defined. As for now, the application is available in English and Spanish.
+All the application files have access to the library **i18next** like so:
+
 ```javascript
 import i18n from 'i18next';
 ```
 
- Un ejemplo de uso es el siguiente:
+An example of use is the following:
 ```javascript
-i18n.t("clave")
+i18n.t("word_key")
 ```
 
-En nuestros ficheros de `locales` habríamos definido previamente el valor en cada idioma de para la clave dada.
+In our `locales` files we would have previously defined the value for the key `word_key` in all available languages.
 
 ### **`plugins`**
-En esta carpeta se incluyen los directorios de cada uno de los plugins que contendrá la aplicación. En la sección de plugins de la documentación se concreta más la estructura del directorio de cada plugin.
+This folder includes the directories for each one of the plugins. In the plugin API section you can learn how to develop your own plugin.
 
 ### **`reducers`**
-Se trata de la carpeta que incluye las funciones reductoras de Redux. En la sección de la documentación correspondiente a Redux se puede averiguar mas sobre el tema.
+It is the folder that includes Redux's reducer functions. In the Redux section of the documentation you will learn more about them.
 
 ### **`sass`**
-Como motor de CSS empleamos SASS. Esta carpata contiene los estilos generales de la aplicación. Como ya se mencionó antes, los componentes de React tienen cada uno su propia hoja de estilos (.scss) definida junto al componente.
+This folder contains the general styles of the application, written in SCSS.
 
 ### **`webpack_plugins`**
-Contiene plugins customizados para webpack, como el que crea los ZIPs para la exportación dinámicamente, o el que incluye las dependencias de los plugins en el mismo `node_modules` que las dependencias generales de la aplicación.
-
+This folder contains custom webpack plugins, like the ones for generating the ZIP files for exporting Ediphy documents.
 
 
 
