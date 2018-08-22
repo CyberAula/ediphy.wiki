@@ -37,6 +37,11 @@ It is a canvas for slide pages. It is similar to `EditorCanvasDoc` but mantains 
 Furthermore, it is prepared to receive plugins, so when plugins are dragged from  `PluginRibbon`, it activates by showing visual aid for you to drop it.
 <!-- EditorCanvasSli -->
 
+##### SnapGrid
+Grid for snapping elements in slides
+<!-- SnapGrid -->
+
+
 ##### EditorHeader
 It shows the title of the current view. It has a title by default, but the user is encouraged to change it. In this component, one can also show the course title, subtitle, page number, etc.
 <!-- EditorHeader -->
@@ -64,14 +69,22 @@ It is a floating menu that provides shortcuts for editing in a faster and more c
 <!-- EditorShortcuts -->
 
 #### Carrousel
-Components that are in charge of the course navigation
-##### EditorCarrousel
+Components that are in charge of the document navigation
+##### EditorCarousel
 Placed at the left of the screen, it is a navigation menu for switching among the different views. It can be hidden.
-<!-- EditorCarrousel -->
+<!-- EditorCarousel -->
 
-##### CarrouselList
-Child of `EditorCarrousel`. It displays the course content as a tree list. It has controls for adding new views and deleting the existing ones. List elements can be moved around in order to change the course structure.
-<!-- CarrouselList -->
+##### CarouselList
+Child of `EditorCarrousel`. It displays the document content as a tree list. It has controls for adding new views and deleting the existing ones. List elements can be moved around in order to change the document's structure.
+<!-- CarouselList -->
+
+##### CarouselButtons
+Buttons for the edition of the elements in the index
+<!-- CarouselButtons -->
+
+##### CarouselHeader
+Carousel's header, containing the document's title and the expand/collapse buttons
+<!-- CarouselHeader -->
 
 ##### Section
 It shows the section name in the index and all the views that hang from that section. It can be collapsed or expanded.
@@ -80,6 +93,19 @@ It shows the section name in the index and all the views that hang from that sec
 ##### EditorIndexTitle
 It shows the title of each element in the index allowing for an  in-place edition by double-clicking it.
 <!-- EditorIndexTitle -->
+
+##### TemplatesModal
+Component for creating a slide from a list of templates
+<!-- TemplatesModal -->
+
+##### TemplateThumbnail
+Component for rendering a template thumbnail
+<!-- TemplateThumbnail -->
+
+#### Clipboard
+##### Clipboard
+Component for managing the clipboard
+<!-- Clipboard -->
 
 #### Common
 Generic components that are used throughout the whole project
@@ -95,6 +121,47 @@ Custom color picker that allows for alpha transparency selection too.
 It renders an area for dropping files from the user's computer and uploading them.
 <!-- FileInput -->
 
+#### Exit Modal
+##### ExitModal
+Modal for reminding saving before exiting
+<!--Exit Modal-->
+
+#### External Provider
+This folder contains all the logic and views for uploading files and searching them in different APIs.
+##### FileModal
+It is the main component of the section. Its logic is divided into 2 files: `FileHandlers.es6` and `APIProviders.es6`. The first determines the admitted file types and what are the actions associated with them. The latter contains all the different options for retrieving content: Uploading, User library and different APIs.
+<!-- FileModal -->
+
+##### YoutubeComponent
+This is an example of a content API integrated in Ediphy. Each one of them has its own particularities but they are very similar to one another,
+<!-- YoutubeComponent -->
+
+##### ExternalDropzone
+Component that provides a drop area as a file input
+<!-- ExternalDropzone -->
+
+##### ImageComponent
+Component that provides a thumbnail for the different APIs
+<!-- ImageComponent -->
+
+##### SearchComponent
+Component that provides a search area for the different APIs
+<!-- SearchComponent -->
+
+##### ToolbarFileProvider
+Component that provides a button to access the content library in the plugin toolbars
+<!-- ToolbarFileProvider -->
+
+##### PDFHandler
+Component in charge of handling the PDF importing and rendering.
+<!-- PDFHandler -->
+
+
+#### Joyride
+##### EdiphyTour
+Component that presents an interactive guide to Ediphy
+<!-- EdiphyTour -->
+
 #### Navbar
 Top navigation bar
 <!-- Navbar -->
@@ -102,6 +169,18 @@ Top navigation bar
 ##### EditorNavBar
 It is the bar placed at the top of the page. It contains a series of basic buttons (preview, save, import, etc...) and a plugin selector by category. Depending on the category selected, `PluginRibbon`  will display a different set of plugins.
 <!-- EditorNavBar -->
+
+##### NavActionButtons
+Contiene los botones de la parte superior derecha de la barra de navegación; con acciones como previsualizar, hacer/deshacer, etc.
+<!-- NavActionButtons -->
+
+##### NavDropdown
+Contiene el menú desplegable de la parte superior derecha.
+<!-- NavDropdown -->
+
+##### PluginsMenu
+Contiene una serie de botones básicos (previsualizar, guardar, importar, etc.) y un selector de plugins por categoría. En función de lo seleccionado, `PluginRibbon` mostrará unos u otros.
+<!-- PluginsMenu -->
 
 ##### PluginRibbon
 It is placed below `EditorNavBar`. It shows the plugins that exist in the selected category. They can be dragged to the canvas in order to create a new instance of a plugin.
@@ -111,17 +190,28 @@ It is placed below `EditorNavBar`. It shows the plugins that exist in the select
 Global Course configuration modal
 <!-- GlobalConfig -->
 
+##### ExportModal
+Modal window for exporting the document to different formats, such as SCORM.
+<!-- ExportModal -->
 
 #### Plugin config modal
 
 ##### PluginConfigModal
 It is a modal view in charge of showing what is specified in the plugin configuration template (if it has one)
+<!-- PluginConfigModal -->
 #### Toolbar
 
-##### PluginToolbar
+##### Toolbar
 Placed at the right, it is the component in charge of painting the toolbar corresponding to the plugin or page selected.
-It is rather complex, since the toolbar configuration for the plugins allows for it. Also, it automatically creates a series of buttons and panels in line with the specified configuration.
+<!-- Toolbar -->
+
+##### PluginToolbar
+Component in charge of rendering the buttons and controls for the plugin selected. It is rather complex, since the toolbar configuration for the plugins allows for it. Also, it automatically creates a series of buttons and panels in line with the specified configuration.
 <!-- PluginToolbar -->
+
+##### ViewToolbar
+Similar to the previous component but for view toolbars.
+<!-- ViewToolbar -->
 
 ##### GridConfigurator
 Component automatycally included for each container in the toolbar of a `EditorBoxSortable`. It allows the user to configura the number and distribution of the cells of the container.
@@ -160,20 +250,6 @@ It is an alert popup that shows the remote server status when imoprting/saving a
 <!-- ServerFeedback -->
 
 
-#### Vish provider
-VISH is the platform upon which Ediphy is based, and in which we rely for crating user accounts, saving course information, etc... In this directory, one can find the components that allow for this integration.
-
-##### VishProvider
-Toolbar button for accessing the resources in VISH
-<!-- _VishProvider -->
-
-##### VishSearcherModal
-Modal for searching existing resources in VISH
-<!-- _VishSearcherModal -->
-##### VishUploaderModal
-Modal for uploading user resources to VISH in order to include them in the course
-<!-- _VishUploaderModal -->
-
 ## Visor
 ### Containers
 Container components of the Viewer
@@ -181,8 +257,7 @@ Container components of the Viewer
 ##### Visor
 Modal that shows the Viewer inside the editor. It contains an iframe that shows the Viewer's own React application
 <!-- Visor -->
-
-##### EditorVisor
+##### VisorApp
 Es el componente raíz de la aplicación del visor. Es el equivalente a EditorApp en el visor.
 It is the root component of the Viewer; the equivalent to `EditorApp` in the Editor.
 ### Components
@@ -193,44 +268,44 @@ Contiene los componentes equivalentes al canvas del editor pero adaptados al vis
 It contains similar components to the Editor's canvas that have been adapter to the Viewer.
 <!-- Canvas -->
 
-##### CanvasVisor
+##### VisorCanvas
 Similar to the Editor's Canvas (`EditorCanvas`), this component displays the course content in read-only mode.
-<!-- CanvasVisor -->
+<!-- VisorCanvas -->
 
-##### CanvasVisorDoc
+##### VisorCanvasDoc
 Equivalent to `EditorCanvasDoc`.
-<!-- CanvasVisorDoc -->
+<!-- VisorCanvasDoc -->
 
-##### CanvasVisorSli
+##### VisorCanvasSli
 Equivalent to `EditorCanvasSli`.
-<!-- CanvasVisorSli -->
+<!-- VisorCanvasSli -->
 
-##### BoxSortableVisor
+##### VisorBoxSortable
 Equivalent to `EditorBoxSortable`.
-<!-- BoxSortableVisor -->
+<!-- VisorBoxSortable -->
 
-##### BoxVisor
+##### VisorBox
 Equivalent to `EditorBox`.
-<!-- BoxVisor -->
+<!-- VisorBox -->
 
-##### ContainedCanvasVisor
+##### VisorContainedCanvas
 Equivalent to `ContainedCanvas`.
-<!-- ContainedCanvasVisor -->
+<!-- VisorContainedCanvas -->
 
-##### HeaderVisor
+##### VisorHeader
 Equivalent to `EditorHeader`.
-<!-- HeaderVisor -->
+<!-- VisorHeader -->
 
-##### PluginPlaceholderVisor
+##### VisorPluginPlaceholder
 Equivalent to `PluginPlaceholder`.
-<!-- PluginPlaceholderVisor -->
+<!-- VisorPluginPlaceholder -->
 
 #### Navigation
 It contains the components to navigate through the course content in the Viewer.
 
-##### SideNavVisor
+##### VisorSideNav
 Sidebar navigation bar. Equivalent to `CarrouselList` but withour edition buttons.
-<!-- SideNavVisor -->
+<!-- VisorSideNav -->
 
 ##### VisorNavSection
 Equivalent to `Section`.
@@ -240,6 +315,12 @@ Equivalent to `Section`.
 Buttons to navigate through the course as it were a *slideshow*.
 <!-- VisorPlayer -->
 
+##### ProgressBall
+Circulo que se rellena si una página o sección ha sido completada por el usuario.
+Circle that is filled if a page or section has been completed by the user.
+<!-- ProgressBall -->
+
+
 #### SCORM
 Integration with SCORM. Ediphy provides the option of exporting the created courses in [SCORM](https://www.easy-lms.com/es/ayuda/centro-de-conocimiento-lms/que-es-scorm/item10195), the most well-known e-Learning format.
 In the following releases we will introduce scorable exercises and the use of SCORM will make more sense. Meanwhile, our scoring method is through monitoring the number of pages read by the student
@@ -247,6 +328,22 @@ You can try the exported courses in any LMS that implements SCORM, such as  [Moo
 Most of the necessary configutation for a SCORM course is included in the course's **Global Configuration**.
 
 
-##### ScormComponent
-Invisible component that handles the SCORM Integration
-<!-- ScormComponent -->
+##### GradeComponent
+Invisible component that handles the SCORM Integration.
+<!-- GradeComponent -->
+
+##### GlobalScore
+Component that shows the score in the top-lfet corner of the document.
+<!-- GlobalScore -->
+
+##### NavScore
+Component that shows the score in the sidebar.
+<!-- NavScore -->
+
+##### Score
+Component that shows the score of a page.
+<!-- Score -->
+
+##### SubmitButton
+Component that shows a button to submit a quiz.
+<!-- SubmitButton -->
