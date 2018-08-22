@@ -37,10 +37,6 @@ It is a canvas for slide pages. It is similar to `EditorCanvasDoc` but mantains 
 Furthermore, it is prepared to receive plugins, so when plugins are dragged from  `PluginRibbon`, it activates by showing visual aid for you to drop it.
 <!-- EditorCanvasSli -->
 
-##### SnapGrid
-Grid for snapping elements in slides
-<!-- SnapGrid -->
-
 
 ##### EditorHeader
 It shows the title of the current view. It has a title by default, but the user is encouraged to change it. In this component, one can also show the course title, subtitle, page number, etc.
@@ -124,7 +120,7 @@ It renders an area for dropping files from the user's computer and uploading the
 #### Exit Modal
 ##### ExitModal
 Modal for reminding saving before exiting
-<!--Exit Modal-->
+<!-- Exit Modal -->
 
 #### External Provider
 This folder contains all the logic and views for uploading files and searching them in different APIs.

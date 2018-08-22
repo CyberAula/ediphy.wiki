@@ -40,10 +40,6 @@ Se trata de un canvas para páginas de tipo documento. Consta de un `EditorBoxSo
 Se trata de un canvas para páginas de tipo diapositiva. Es similar a `EditorCanvasDoc` pero mantiene la relación de aspecto y el contenido es flotante y escala con la página. Además, está preparado para recibir plugins, por lo que cuando se arrastra uno desde `PluginRibbon`, se activa mostrando una ayuda visual.
 <!-- EditorCanvasSli -->
 
-##### SnapGrid
-Rejilla para posicionar elementos en las diapositivas
-<!-- SnapGrid -->
-
 ##### EditorHeader
 Muestra el título asignado a la vista seleccionada de manera automática (si se cambia el nombre de la vista, esto se verá reflejado aquí) y permite mostrar además el título del documento, subtítulo, nº de página, etc
 <!-- EditorHeader -->
@@ -130,7 +126,7 @@ Componente que renderiza una zona para poder arrastrar ficheros desde el ordenad
 #### Exit Modal
 ##### ExitModal
 Modal para recordar guardar antes de salir
-<!--Exit Modal-->
+<!-- Exit Modal -->
 
 #### External Provider
 Esta carpeta contiene toda la lógica y vistas para suvir contenido y buscarlo en distintas APIs.
