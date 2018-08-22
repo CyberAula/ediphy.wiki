@@ -118,9 +118,10 @@ It renders an area for dropping files from the user's computer and uploading the
 <!-- FileInput -->
 
 #### Exit Modal
+
 ##### ExitModal
 Modal for reminding saving before exiting
-<!-- Exit Modal -->
+<!-- ExitModal -->
 
 #### External Provider
 This folder contains all the logic and views for uploading files and searching them in different APIs.

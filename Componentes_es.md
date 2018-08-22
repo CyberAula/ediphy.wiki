@@ -124,9 +124,10 @@ Componente que renderiza una zona para poder arrastrar ficheros desde el ordenad
 <!-- FileInput -->
 
 #### Exit Modal
+
 ##### ExitModal
 Modal para recordar guardar antes de salir
-<!-- Exit Modal -->
+<!-- ExitModal -->
 
 #### External Provider
 Esta carpeta contiene toda la lógica y vistas para suvir contenido y buscarlo en distintas APIs.
