@@ -1,3 +1,7 @@
+Plugins are special components that allow Ediphy to have different types of content. They are separate developments that need to fulfill a series of requirements in order to be included in Ediphy. Check the ***Plugin API*** section of the documentation in order to learn how to develop your new plugin.
+
+The following functions allow to import and make use of the plugins in Ediphy.
+
 ## Ediphy.Plugins
 This object contains the neccesary methods to load the plugins and to obtain the definitions and instances of themselves , also a series of properties and internal functions.
 

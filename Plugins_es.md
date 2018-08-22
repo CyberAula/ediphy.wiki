@@ -1,3 +1,7 @@
+Los plugins son componentes especiales que permiten a Ediphy contar con distintos tipos de contenido. Son desarrollos separados que tienen que cumplir una serie de requisitos para ser integrados en Ediphy. Consulta la sección de la documentación titulada ***API de Plugins*** para desarrollar tu propio plugin.
+
+Las siguientes funciones permiten importar y hacer uso de los plugins en Ediphy.
+
 ## Ediphy.Plugins
 Este objeto contiene los métodos necesarios para cargar los plugins y obtener las definiciones y las instancias de los mismos, además de una serie de propiedades y funciones internas.
 

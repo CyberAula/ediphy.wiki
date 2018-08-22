@@ -4,13 +4,16 @@ Ediphy permite insertar contenido de diversa índole gracias a los _plugins_, qu
     * **Texto básico**: Caja de texto editable y personalizable. Además de introducir texto con distintos formatos podrás introducir código, tablas sencillas, citas, ecuaciones, enlaces, etc.
     * **Tabla**: Tabla filtrable y ordenable. Con este plugin se pueden insertar tablas a partir de gran cantidad de datos, que pueden importarse de un fichero csv o rellenar en la misma aplicación. Se puede seleccionar cuántas filas se desean mostrar en cada momento, habilitar y deshabilitar el filtrado, etc.
  * **Imágenes**: Plugins en los que se muestran imágenes.
-     * **Imagen**: Imagen en la que se pueden insertar *puntos calientes* que enlazan a otras partes del curso o a webs externas o que lanzan mensajes personalizados. 
+     * **Imagen**: Imagen en la que se pueden insertar *puntos calientes* que enlazan a otras partes del documento o a webs externas o que lanzan mensajes personalizados. 
      * **Gráfica**: Representa una gráfica a partir de los datos proporcionados. Se pueden rellenar los datos a visualizar desde la propia herramienta o importar de un csv.
  * **Multimedia**: Plugins con contenido reproducible/interactivo.
-     * **Reproductor vídeo**:  Vídeo en el que se pueden insertar *puntos calientes* que enlazan a otras partes del curso o a webs externas o que lanzan mensajes personalizados. 
+     * **Reproductor vídeo**:  Vídeo en el que se pueden insertar *puntos calientes* que enlazan a otras partes del documento o a webs externas o que lanzan mensajes personalizados. 
+     * **Reproductor audio**:  Audio en el que se pueden insertar *puntos calientes* que enlazan a otras partes del documento o a webs externas o que lanzan mensajes personalizados. 
  * **Objetos**: Plugins que muestran contenido complejo.
      * **Página web**: Página web incrustada.
-     * **Tour virtual**: Mapa de Google Maps en el que se pueden insertar *puntos calientes* que enlazan a otras partes del curso o a webs externas  o que lanzan mensajes personalizados. 
+     * **Mapa de Google**: Mapa de Google Maps en el que se pueden insertar *puntos calientes* que enlazan a otras partes del documento o a webs externas  o que lanzan mensajes personalizados. 
+     * **Objeto Flash**: Reproductor de objetos Flash. Puedes introducir una URL o subir tu propio fichero swf.
+     * **Visor PDF**: Visor de ficheros PDF en los que puedes insertar *puntos calientes* que enlazan a otras partes del documento o a webs externas o que lanzan mensajes personalizados. 
  * **Evaluación**: Plugins que crean actividades autoevaluables. Se debe marcar en Ediphy la respuesta correcta. En el modo de edición aparecerán sin responder.
      * **Respuesta única**: Actividad que consta de una pregunta con múltiples soluciones posibles de las cuales sólo una es correcta.
      * **Respuesta múltiple**: Actividad que consta de una pregunta con múltiples soluciones posibles de las cuales varias pueden ser correctas (o ninguna).
@@ -29,7 +32,7 @@ Si abrimos ahora la barra de herramientas lateral, vemos que aparecen las propie
 Otra sección común de la barra de herramientas es la de ***Estilo***. En ella podrás personalizar el estilo del la caja: el borde, el fondo, etc.
 Prueba a crear contenido tanto en las diapositivas como en las páginas y mira las diferencias.
 
-#### En documentos
+#### En páginas
 
 ![Toolbar](https://raw.githubusercontent.com/wiki/ging/ediphy/img/toolbar.png)
 
@@ -58,7 +61,7 @@ Las diapositivas no requieren configuración adicional como los documentos. Cuan
 
 Para facilitar la edición, las cajas creadas con los plugins incluyen en su parte superior una barra de atajos para poder acceder a algunas de las opciones más recurrentes de la toolbar de forma más cómoda.  
 Para borrar una caja, basta con hacer clic al botón de la papelera en los atajos. Opcionalmente también se puede pulsar la tecla *Suprimir/Del* en el teclado.
-Otro atajo común a todos las cajas de un documento (no diapositiva), es el botón de *Ajustar a Documento <>*. Simplemente hace que el plugin ocupe un ancho del 100%.
+Otro atajo común a todos las cajas de una página (no diapositiva), es el botón de *Ajustar a página <>*. Simplemente hace que la caja ocupe un ancho del 100%.
 
  ![Shortcuts](https://raw.githubusercontent.com/wiki/ging/ediphy/img/shortcuts.png)
 
@@ -76,7 +79,7 @@ En estos plugins verás un icono especial en los atajos que podrás arrastrar ha
 Si decides la opción por defecto, se creará una vista contenida. Para personalizar esta vista puedes hacer doble clic sobre su nombre en la parte inferior del índice. Puedes arrastrar contenido desde la barra superior como en cualquier otra vista.
 Independientemente del destino de la marca que selecciones, puedes modificar su nombre, su posición y su color a la hora de crearla y también desde la toolbar una vez que has creado la marca. También puedes moverla arrastrándola sobre la caja donde se encuentra. 
  
-A la hora de visualizar el curso, estos plugins tendrán la siguiente funcionalidad:
+A la hora de visualizar el documento, estos plugins tendrán la siguiente funcionalidad:
 ![VerMarcas](https://raw.githubusercontent.com/wiki/ging/ediphy/img/previewmarks.gif)
 
 

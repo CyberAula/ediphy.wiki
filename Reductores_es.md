@@ -10,14 +10,14 @@ A continuación, se explicarán los reductores utilizados, pero sin entrar demas
 |Clave asignada|Nombre de la función|Forma del resultado|Función que realiza|
 |---  |---   |---  |---    |
 |globalConfig|globalConfig|```{ title: Nuevo curso,  version: '1.0.0', difficulty: 'easy', ... }```|Configuración global del curso|
-|pageModalToggled|togglePageModal|```{value: false, caller: "bo-124214"}```|Usado para desplegar el modal de selección de vista al crear una nueva|
 |boxesById|boxesById|```{"bo-124214": caja0, "bo-124215": caja1}```|Crea el diccionario que contiene todas las cajas|
 |boxSelected|boxSelected|```"bo-124214"```|Indica la caja seleccionada|
-|boxes|boxesIds|```["bo-124214", "bo-124215"]```|Crea el array de identificadores de cajas|
 |navItemsIds|navItemsIds|```[0, "se-123321"]```|Crea el array de identificadores de vistas|
 |navItemSelected|navItemSelected|```"se-123321"```|Indica la vista seleccionada|
 |navItemsById|navItemsById|```{0: seccion0, "se-123321": vista0}```|Crea el diccionario que contiene todas las vistas|
-|toolbarsById|toolbarsById|```{"bo-124214": barra0, "bo-124215": barra1}```|Crea el diccionario que contiene todas las barras de herramientas|
+|pluginToolbarsById|pluginToolbarsById|```{"bo-124214": barra0, "bo-124215": barra1}```|Crea el diccionario que contiene todas las barras de herramientas de las cajas|
+|viewToolbarsById|viewToolbarsById|```{"pa-124214": barra0, "pa-124215": barra1}```|Crea el diccionario que contiene todas las barras de herramientas de las vistas|
+|exercises|exercises|```{"pa-124214": cuestionario0, "pa-124215": cuestionario1}```|Crea el diccionario que contiene toda el modelo de datos de los ejercicios|
 |containedViewSelected|containedViewSelected|```"cv-123321"```|Indica la vista contenida seleccionada|
 |containedViewsById|containedViewsById|```{"cv-123321": vista0, "cv-456321": vista1}```|Crea el diccionario que contiene todas las vistas contenidas|
 |indexSelected|indexSelected|```"se-123321"``` o ```"cv-123321"```|Indica la vista o vista contenida seleccionada en el índice para poder eliminarla, crear vistas hermanas/hijas, etc.|

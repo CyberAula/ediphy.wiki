@@ -17,8 +17,10 @@ Now, used reducers will be explain, not deeply:
 |navItemsIds|navItemsIds|```[0, "se-123321"]```|Creates the array of views identifiers|
 |navItemSelected|navItemSelected|```"se-123321"```|Tells the selected view|
 |navItemsById|navItemsById|```{0: seccion0, "se-123321": vista0}```|Creates the dictionary that contains every view|
-|toolbarsById|toolbarsById|```{"bo-124214": barra0, "bo-124215": barra1}```|Creates the dictionary that have every toolbar|
 |containedViewSelected|containedViewSelected|```"cv-123321"```|Tells the selected contained view|
+|pluginToolbarsById|pluginToolbarsById|```{"bo-124214": bar0, "bo-124215": bar1}```|Creates the dictionary that contains every box toolbar|
+|viewToolbarsById|viewToolbarsById|```{"pa-124214": bar0, "pa-124215": bar1}```|Creates the dictionary that contains every view toolbar|
+|exercises|exercises|```{"pa-124214": quiz0, "pa-124215": quiz1}```|Creates the dictionary that contains the data model for the exercises|
 |containedViewsById|containedViewsById|```{"cv-123321": vista0, "cv-456321": vista1}```|Creates the dictionary that has every contained view|
 |indexSelected|indexSelected|```"se-123321"``` o ```"cv-123321"```|Tells the view or contained view selected by the index to be deleted, create brother/children views, etc.|
 |Asigned key|Name of the function|Shape of result|Function that makes|

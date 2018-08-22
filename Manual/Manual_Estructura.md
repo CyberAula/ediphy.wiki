@@ -1,46 +1,44 @@
-![Índice](https://raw.githubusercontent.com/wiki/ging/ediphy/img/indice.jpg)
-Utilizando Ediphy podrás crear material didáctico on-line de forma fácil y luego exportarlo para su publicación en la plataforma que desees.
+![Índex](https://raw.githubusercontent.com/wiki/ging/ediphy/img/indice.jpg)
+By using Ediphy you'll be able to create learning material online in an easy way and then export it for its publication in your preferred platform.
+In the left side of the application you will find an area corresponding to the index of the document, where you will be able to see and edit the structure of the document.
 
-A la izquierda de la aplicación encontrarás la zona correspondiente al índice, donde podrás ver y editar la estructura del documento.
-Un documento puede tener distinto tipo de **vistas**:
- * **Páginas**: Son similares a una página web convencional, con contenido alineado y una barra de *scroll* vertical para desplazarse por el contenido de la página.
- * **Diapositivas**: Están basadas en los slideshows tradicionales. Conservan la relación de aspecto y su contenido es flotante y escala con la pantalla.
-Las **secciones** son directorios para agrupar y organizar mejor el contenido. Pueden contener tanto páginas como diapositivas, así como subsecciones.
+A document may have different types of **views**:
+ * **Pages**: They are similar to a conventional webpage with aligned content and a vertical scrollbar.
+ * **Slides**: They are based on traditinal slideshows. They keep the aspect ratio and their content floats and scales with the screen.
 
-El elemento cuyo contenido estás visualizando y editando aparecerá con el fondo más oscuro. Para cambiar de vista, haz clic sobre el elemento que desees pasar a primer plano. Si el elemento sobre el que estás haciendo clic es una sección, esta se desplegará/replegará para ocultar o mostrar su contenido según te convenga.
+The sections are directories for grouping different views so as to better organize the content. They may have slides and/or pages, as well as subsections.
 
-Para editar la estructura del índice puedes usar la barra de iconos de la parte inferior. Presta especial atención al elemento que tienes seleccionado (en azul) porque las modificaciones que introduzcas se harán a partir de éste. Las posibles acciones son:
-  * **Crear sección**: Crea una sección nueva en el índice. Si el elemento seleccionado es una sección, la nueva sección creada será descendiente de ella. Si el elemento seleccionado es una vista (página o diapositiva), se creará al mismo nivel que ésta. Si no hay ningún elemento seleccionado, la sección se creará en el primer nivel.
-  * **Crear página**: Crea una página nuevo en el índice. Si el elemento seleccionado es una sección, la nueva página creada será descendiente de ella. Si el elemento seleccionado es una vista, se creará al mismo nivel que ésta. Si no hay ningún elemento seleccionado, la página se creará en el primer nivel.
-  * **Crear diapositiva**: Crea una diapositiva nueva en el índice. Si el elemento seleccionado es una sección, la nueva diapositiva creada será descendiente de ella. Si el elemento seleccionado es una página, se creará al mismo nivel que ésta. Si no hay ningún elemento seleccionado, la diapositiva se creará en el primer nivel. Puedes crear una diapositiva en blanco o utilizar una de las plantillas propuestas; una vez creada podrás modificarla a tu gusto.
-  * **Eliminar**: Borra el elemento selecionado tras pedir confirmación.
+The element whose content you are viewing and editing will appear with a darker background. In order to change to a different view, click another element in the index. If said element is a section, it will collapse/expand in order to show or hide its content.
 
-No te preocupes si creas un elemento en la zona equivocada; siempre puedes arrastrarlo y moverlo a donde quieras.
+In order to edit the structure of the index you can use the icon bar in the bottom part. These are the actions you can perform:
+  * **Create section**: Creates a new section in the indx. It the element currently selected is also a section, the new section will be inside it.   If the element selected is a view (page or slide), it will be created at the same level. If there is no element selected, the section will be created at the top level.
+  * **Create page**: Creates a new page in the index. If the selected element is a section, the new page will be created inside it. If the selected element is a view, the new page will be created at the same level. If there is no element selected, the page will be created at the top level.
+  * **Create slide**: Creates a new slide in the index. If the selected element is a section, the new slide will be inside it. If the selected element is a view, the new page will be created at the same level. If there is no element selected, the slide will be created at the top level.  You can create a blank slide or use one of the provided templates; once created you can modify it however you want.
+  * **Delete**: Removes the selected element.
 
-En la mitad inferior del índice hay una zona reservada a **Vistas contenidas**. Las vistas contenidas son páginas especiales que se crean desde algunos _plugins_, como se detallará más adelante. Puedes eliminarlas igual que las demás páginas, pero no puedes crearlas utilizando los botones anteriormente mostrados.
+Do not worry if you create an element in the wrong area; you can always drag it and move it wherever you want.
 
-Puedes cambiar el nombre de todas las secciones y vistas (y también las vistas contenidas) haciendo doble clic sobre el nombre del elemento.
+In the bottom half of the index there is an area reserved to  **Contained views**. These are special pages that are created from some plugins, as you will learn later. You can delete them just like any other view, but you cannot create them with the aforementioned buttons.
+
+You can change the name of all the sections and views (and contained views) by double-clicking their name on the index.
 
 Al hacer clic sobre una vista se puede ver y editar su contenido, que aparecerá en el canvas.
-Llamamos canvas a la zona central de edición, que ocupa la mayor parte de la pantalla. Como se puede observar, en el canvas se encuentra el encabezado de la página.
-Antes de presentar las distintas clases de contenido que puede tener una página o una diapositiva, podemos configurar la vista en la _toolbar_.
-La _toolbar_ se sitúa a la derecha de todo de la aplicación. Haciendo clic en el icono de la tuerca podemos abrirla o cerrarla.
+By clicking a view you can see and edit its content, which will appear on the canvas.
 
-En la _toolbar_ de las páginas encontramos distintos paneles, cada uno con distintas opciones:
-  * **Fondo**: Permite personalizar el fondo de la página. En las páginas sólo podrás modificar el color. En las diapositivas podrás, además, escoger una imagen de fondo.
-  * **Generales**: Permite configurar cómo se visualiza la vista en el índice.
-      * **Incluir en el documento**: Si desactivas esta opción, la vista se convertirá en privada. Es decir, podrás editarla pero no se mostrará al previsualizar el documento o al exportarlo.
-      * **Nombre de la página**: Modifica el nombre de la vista en el índice (equivalente al doble clic del que se habló antes).
-  * **Cabecera**: Permite configurar la cabecera de la vista que se muestra en el canvas.
-      * **Título documento**: Elige si deseas mostrar el título de  la vista en la cabecera de la misma. Recuerda que puedes modificar el título global del documento creado en la esquina superior izquierda de la aplicación, haciendo doble clic sobre el nombre o, si tienes activada esta opción el la _toolbar_ puedes editarlo haciendo doble clic sobre el título en el canvas.
-      * **Titulo página/diapositiva**: Decide si deseas mostrar el título de la vista en la cabecera. Por defecto llevará el mismo título que en el índice, pero puedes modificarlo a tu gusto, tanto desde la _toolbar_ como desde el canvas.
-      * **Subtítulo**: Decide si deseas mostrar un subtítulo bajo el título de la página en la cabecera. Puedes modificarlo a tu gusto, tanto desde la _toolbar_ como desde el canvas.
-      * **Breadcrumb**: Muestra en la cabecera la jerarquía de secciones en las que se encuentra la vista actual.
-      * **Nº de página**: Muestra en la cabecera el nº de página/diapositiva (introducir manualmente).
-  * **Puntuación**: Si estás elaborando material educativo en el que te interese que exista una puntuación y un control del progreso de los alumnos, en esta sección podrás configurar cual es el peso de la página o diapositiva con respecto al total del documento. Por defecto, todas las páginas tienen un peso de 10.
+The canvas is the central editing area, which occupies most of the screen. As you can see, at the top of the canvas there is a header with the view title.
+Before presenting the different classes of content that a page or slide may have, we can configure the view on the _toolbar_.
+The _toolbar_ is placed at the right of the application. By clicking on the small icon we can spread it or hide it.
+The toolbar has different panels, each one of them with different options:
+  * **Background**: It makes it possible to change the background of the view. On pages you can only modify the background color. On slides, you may also pick a background image.
+  * **General**: It makes it possible to change how the view will appear on the index.
+      * **Incluir en el documento**: If you turn off this option, the view will turn private. That is to say, you may edit it but it will not show when previewing the document or exporting it.
+      * **Name of the page**: Modifies the name of the view on the index (equivalent to double-clicking the name on the index).
+  * **Header**: It makes it possible to configure the header of the view that is shown on the canvas.
+      * **Document title**: Hide or show the document title. Remember that you can modify the global title of the document in the top left corner by double-clicking it.
+      * **Page/Slide title**: Hide or show the view title on the header. By default, it will have the same title as on the index, but you can modify it on the toolbar or by double-clicking it on the canvas.
+      * **Subtitle**: Hide or show the subtitle under the view title on the header. 
+      * **Breadcrumb**: Shows the section hierarchy.
+      * **Page number**: Shows the page/slide number (insert manually).
+  * **Score**: If you are creating educational content, you might be interested in assigning a score and a progress control for the students. In this panel you can configure the weight of the current view with respect to the whole document. By default all views have a weight of 10.
 
-   Una vez que ya has configurado tu vista estás listo para crear contenido en ella. Continúa en la siguiente sección para aprender como funcionan los _**Plugins**_.
-
-
-
-
+  Once you have configured the view you are ready to create content in it. Continue in the next section in order to learn how _**Plugins**_ work.

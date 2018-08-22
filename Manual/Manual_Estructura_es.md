@@ -27,17 +27,17 @@ Antes de presentar las distintas clases de contenido que puede tener una página
 La _toolbar_ se sitúa a la derecha de todo de la aplicación. Haciendo clic en el icono de la tuerca podemos abrirla o cerrarla.
 
 En la _toolbar_ de las páginas encontramos distintos paneles, cada uno con distintas opciones:
-  * **Fondo**: Permite personalizar el fondo de la página. En las páginas sólo podrás modificar el color. En las diapositivas podrás, además, escoger una imagen de fondo.
+  * **Fondo**: Permite personalizar el fondo de la vista. En las páginas sólo podrás modificar el color. En las diapositivas podrás, además, escoger una imagen de fondo.
   * **Generales**: Permite configurar cómo se visualiza la vista en el índice.
       * **Incluir en el documento**: Si desactivas esta opción, la vista se convertirá en privada. Es decir, podrás editarla pero no se mostrará al previsualizar el documento o al exportarlo.
       * **Nombre de la página**: Modifica el nombre de la vista en el índice (equivalente al doble clic del que se habló antes).
   * **Cabecera**: Permite configurar la cabecera de la vista que se muestra en el canvas.
-      * **Título documento**: Elige si deseas mostrar el título de  la vista en la cabecera de la misma. Recuerda que puedes modificar el título global del documento creado en la esquina superior izquierda de la aplicación, haciendo doble clic sobre el nombre o, si tienes activada esta opción el la _toolbar_ puedes editarlo haciendo doble clic sobre el título en el canvas.
+      * **Título documento**: Elige si deseas mostrar el título del documento en la cabecera de la vista. Recuerda que puedes modificar el título global del documento creado en la esquina superior izquierda de la aplicación, haciendo doble clic sobre el nombre o, si tienes activada esta opción el la _toolbar_ puedes editarlo haciendo doble clic sobre el título en el canvas.
       * **Titulo página/diapositiva**: Decide si deseas mostrar el título de la vista en la cabecera. Por defecto llevará el mismo título que en el índice, pero puedes modificarlo a tu gusto, tanto desde la _toolbar_ como desde el canvas.
       * **Subtítulo**: Decide si deseas mostrar un subtítulo bajo el título de la página en la cabecera. Puedes modificarlo a tu gusto, tanto desde la _toolbar_ como desde el canvas.
       * **Breadcrumb**: Muestra en la cabecera la jerarquía de secciones en las que se encuentra la vista actual.
-      * **Nº de página**: Muestra en la cabecera el nº de página/diapositiva (introducir manualmente).
-  * **Puntuación**: Si estás elaborando material educativo en el que te interese que exista una puntuación y un control del progreso de los alumnos, en esta sección podrás configurar cual es el peso de la página o diapositiva con respecto al total del documento. Por defecto, todas las páginas tienen un peso de 10.
+      * **Nº de página/diapositiva**: Muestra en la cabecera el nº de página/diapositiva (introducir manualmente).
+  * **Puntuación**: Si estás elaborando material educativo en el que te interese que exista una puntuación y un control del progreso de los alumnos, en esta sección podrás configurar cual es el peso de la página o diapositiva con respecto al total del documento. Por defecto, todas las vistas tienen un peso de 10.
 
    Una vez que ya has configurado tu vista estás listo para crear contenido en ella. Continúa en la siguiente sección para aprender como funcionan los _**Plugins**_.
 
