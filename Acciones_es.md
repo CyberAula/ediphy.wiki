@@ -5,39 +5,44 @@ En la siguiente tabla se muestra el resumen de acciones:
 |Tipo|Payload|Función|Descripción|
 |---  |--- |--- |---  |
 |ADD_BOX| `{ids, draggable, resizable, content, toolbar, config, state, initialParams}`  | addBox | Añade un `EditorBox`.|
-|ADD_NAV_ITEM| `{ id, name, parent, type, position, hasContent }` | addNavItem | Añade una vista.|
-|ADD_RICH_MARK| `{ parent, mark, state }` | addRichMark | Añade una marca.|
+|ADD_NAV_ITEM| `{ id, name, parent, type, position, hasContent, sortable_id }` | addNavItem | Añade una vista.|
+|ADD_RICH_MARK| `{ mark, view, toolbar }` | addRichMark | Añade una marca.|
+|CHANGE_BACKGROUND| `{ id, background }` | changeBackground | Cambia el fondo de una vista.|
+|CHANGE_BOX_LAYER| `{id, parent, container, value, boxes_array}` |  changeBoxLayer | Modifica el orden de profundidad de las cajas de una diapositiva. |
 |CHANGE_COLS| `{id, parent, distribution, boxesAffected}` | changeCols | Cambia la distribución de columnas en un `SortableContainer`.|
-|CHANGE_CONTAINED_VIEW_NAME| `{id, title}` | changeContainedViewName | Renombra una vista contenida.|
 |CHANGE_GLOBAL_CONFIG| `{prop, value}` | changeGlobalConfig | Edita la configuración global.|
-|CHANGE_NAV_ITEM_NAME| `{id, title}` | changeNavItemName | Renombra una vista.|
 |CHANGE_ROWS| `{id, parent, column, distribution, boxesAffected}` | changeRows | Cambia la distribución de filas en una columna dada de un `SortableContainer`.|
 |CHANGE_SORTABLE_PROPS| `{id, parent, prop, value}` | changeSortableProps | Actualiza el estado de un `EditorBoxSortable`.|
-|CHANGE_UNIT_NUMBER| `{id, value}` | changeUnitNumber | Cambia el numero de unidad de una vista.|
 |DELETE_BOX| `{id, parent, container, children}` | deleteBox | Borra un `EditorBox`.|
 |DELETE_CONTAINED_VIEW| `{ids, boxes, parent}` | deleteContainedView | Borra una vista contenida.|
+|DELETE_FILE| `{id}`  | deleteFile | Borra un fichero subido. |
 |DELETE_NAV_ITEM| `{ ids, parent, boxes, containedViews, linkedBoxes }` | deleteNavItem | Borra una vista.|
-|DELETE_SORTABLE_CONTAINER| `{ ids parent, children }` | deleteSortableContainer | Borra un `SortableContainer`.|
-|DROP_BOX| `{ id, row, col }` | dropBox | Suelta caja en una celda de un `EditorBoxSortable`.|
+|DELETE_RICH_MARK| `{mark}`  | deleteRichMark | Borra una marca.|
+|DELETE_SORTABLE_CONTAINER| `{ id, parent, children, cvs, page }` | deleteSortableContainer | Borra un `SortableContainer`.|
+|DROP_BOX| `{ id, row, col, parent, container, oldParent, oldContainer, position, index  }` | dropBox | Suelta caja en una nueva ubicación.|
 |EDIT_RICH_MARK| `{ parent, state, mark, oldConnection, newConnection }` | editRichMark | Edita una marca.|
 |EXPAND_NAV_ITEM| `{id, value}` | expandNavItem | Expande una sección.|
-|FETCH_VISH_RESOURCES_SUCCESS| `{result}` | fetchVishResourcesSuccess | Resultado de importar recursos de VISH.|
 |IMPORT_STATE| `{state}`| importState | Importa estado.
+|INCREASE_LEVEL| `{}`| increaseBoxLevel | Incrementa el nivel de profundidad de selección de cajas.|
 |INDEX_SELECT| `{id}` | selectIndex | Selecciona una vista/vista contenida para editarla en el índice.
 |MOVE_BOX| `{id, x, y, position, parent, container}` | moveBox | Asigna una nueva posición a un `EditorBox`.
+|PASTE_BOX| `{ids, box, toolbar, children, index, marks, score}`  | pasteBox | Pega un `EditorBox`.|
 |REORDER_BOXES| `{ parent, container, order }` | reorderBoxes | Reordena las cajas dentro de un mismo parent.|
 |REORDER_SORTABLE_CONTAINER| `{ ids, parent }` | reorderSortableContainer | Reordena las distintas filas de un `EditorBoxSortable`.|
 |REORDER_NAV_ITEM| `{ id, newParent, oldParent, idsInOrder, childrenInOrder }` | reorderNavItem | Reordena las vistas (se pueden cambiar las relaciones de parentesco).|
-|RESIZE_BOX| `{ id, widthButton, heightButton }` | resizeBox  | Cambia el tamaño de un `EditorBox`).|
+|RESIZE_BOX| `{ id, structure }` | resizeBox  | Cambia el tamaño de un `EditorBox`).|
 |RESIZE_SORTABLE_CONTAINER| `{id, parent, height}` | resizeSortableContainer | Cambia el tamaño de un `SortableContainer`.|
-|SELECT_BOX| `{id}` | selectBox | selecciona un `EditorBox`.|
+|SELECT_BOX| `{id, box}` | selectBox | selecciona un `EditorBox`.|
 |SELECT_CONTAINED_VIEW| `{id}` | selectContainedView | Selecciona una vista contenida.|
 |SELECT_NAV_ITEM| `{id}` | selectNavItem | Selecciona una vista.|
 |SET_BUSY| `{value, msg}` | setBusy | Servidor ocupado.|
+|SET_CORRECT_ANSWER| `{id, correctAnswer, page}`  | setCorrectAnswer | Determina la respuesta correcta a un ejercicio.|
+|TOGGLE_NAV_ITEM| `{ id }` | toggleNavItem | Colapsa/expande una sección del índice.|
 |TOGGLE_TEXT_EDITOR| `{caller, value}` | toggleTextEditor | Activa la edición de texto de un `EditorBox`.|
 |UPDATE_BOX| `{id, content, toolbar, state}` | updateBox | Actualiza el contenido de un `EditorBox`. |
-|UPDATE_TOOLBAR| `{id, tab, accordions, name, value}` | updateToolbar | Actualiza la barra de herramientas, ya sea porque cambia la distribución de botones o alguno de sus valores.|
-|UPLOAD_IMAGE| `{url}` | uploadImage | Sube una imagen.|
+|UPDATE_PLUGIN_TOOLBAR| `{id, tab, accordion, name, value, deletedBoxes}`  | updatePluginToolbar | Actualiza la barra de herramientas de una caja.|
+|UPDATE_VIEW_TOOLBAR| `{id, ...elements}`  | updateViewToolbar | Actualiza la barra de herramientas de una vista.|
+|UPLOAD_FILE| `{id, url, name, keywords, mimetype}`  | uploadFile | Sube un nuevo fichero. |
 |VERTICALLY_ALIGN_BOX| `{id, verticalAlign}` | verticallyAlignBox | Alínea [verticalmente](https://www.w3schools.com/cssref/pr_pos_vertical-align.asp) una `EditorBox`. |
 
 
@@ -61,7 +66,7 @@ A continuación se presenta la lista detallada de los tipos ("type") de acciones
         
 - **ADD_NAV_ITEM**
 	* **Descripción**: Añade una vista
-    * **Uso**: ``{type: ADD_NAV_ITEM, payload: { id, name, parent, type, position, hasContent }}``
+    * **Uso**: ``{type: ADD_NAV_ITEM, payload: { id, name, parent, type, position, hasContent, sortable_id }}``
         
         |Propiedad|Descripción| Ejemplo|
         |---  |---  |--- |
@@ -71,19 +76,42 @@ A continuación se presenta la lista detallada de los tipos ("type") de acciones
         |type  | Tipo de `NavItem`: `document`, `slide` o `section` | [] |
         |position  |Posición que ocupa en el árbol de vistas| 1 |
         |hasContent  | Si la vista podrá tener contenido | `true` |
+        |sortable_id  | Box-sortable incluida en la vista | `bs-2343354645645645654` |
+
         
 - **ADD_RICH_MARK**
 	* **Descripción**: Añade una marca
-    * **Uso**: ``{type: ADD_RICH_MARK, payload: {parent, mark, state}}``
+    * **Uso**: ``{type: ADD_RICH_MARK, payload: {mark, view, toolbar}}``
         
         |Propiedad|Descripción| Ejemplo|
         |---  |---  |--- |
-        |parent  |Identificador único del `EditorBox` en la que se sitúa la marca| `bo-2726282760493` |
-        |mark  | Información de la marca | { id: 'rm-123567890123', title: 'Nueva marca', connectMode: 'existing', connection: 'pa-9862763413223', displayMode: 'navigate', value: '45.4,34.3', color: '#333333'}` |
-        |state  |Nuevo estado de la `EditorBox` con las marcas actualizadas|`{url: '...', __ marks: { rm-123567890123: {...}}}`|
-        
+        |mark  | Información de la marca | { id: 'rm-123567890123', title: 'New mark', connectMode: 'existing', connection: 'pa-9862763413223', displayMode: 'navigate', value: '45.4,34.3', color: '#333333'}` |
+        |view  | Objeto que contiene toda la vista destino de la marca | `{id: 'cv-2323423423423', type: 'slide', ... }` |
+        |toolbar | Barra de herramientas de la vista destino |`{...}`|
+
     ***En la propiedad `connection`, las marcas que enlacen con nuevas vistas contenidas deberán [Ver apartado de creación de marcas en Plugins Enriquecidos](https://github.com/ging/ediphy/wiki/RichPlugins)
+
+- **CHANGE_BACKGROUND**
+    * **Description**: Cambia el fondo de una vista
+    * **Use**: ``{type: CHANGE_BACKGROUND, payload: { id, background }}``
         
+        |Property |Description| Example|
+        |---  |---  |--- |
+        |id  | Identificador único de la vista  | `pa-542293423423482` |
+        |background  | Valor del fondo | `{ background: "#ffffff", backgroundAttr: "full" }` |
+
+- **CHANGE_BOX_LAYER**
+    * **Description**: Modifica el orden de profundidad de las cajas de una diapositiva
+    * **Use**: ``{type: CHANGE_BOX_LAYER, payload: {id, parent, container, value, boxes_array}``
+        
+        |Propiedad|Descripción| Ejemplo|
+        |---  |---  |--- |
+        |id  | Identificador único de la caja seleccionada | `bo-542293423423482` |
+        |parent  | Identificador único del padre de la caja seleccionada |  `pa-23423423423432`  |
+        |container  |  Identificador único del contenedor de la caja seleccionada|  `0`  |
+        |value  |  Indica en qué dirección se ha movido la caja (al frente, al fondo, un paso hacia atrás, etc.)   | `front`, `back`, `ahead`, `behind` |
+        |boxes_array  |  Orden de las cajas hermanas previo a la acción  |  `['bo-232324234234', 'bo-11221212121', 'bo-09898997979797']`  |
+      
 - **CHANGE_COLS**
 	* **Descripción**: Cambia la distribución de columnas en un `SortableContainer`.
     * **Uso**: ``{type: CHANGE_COLS, payload: {id, parent, distribution, boxesAffected}}``
@@ -95,14 +123,6 @@ A continuación se presenta la lista detallada de los tipos ("type") de acciones
         |distribution  | Array de distribución de columnas | Dos columnas cada una 50% del ancho `[50,50]` |
         |boxesAffected  | Las `EditorBox` en el mismo `SortableContainer`| `['bo-423423423', 'bo-1034934834']` |
         
-- **CHANGE_CONTAINED_VIEW_NAME**
-	* **Descripción**: Cambia la distribución de filas en una columna dada de un `SortableContainer`.
-    * **Uso**: ``{type: CHANGE_CONTAINED_VIEW_NAME, payload: {id, title}}``
-        
-        |Propiedad|Descripción| Ejemplo|
-        |---  |---  |--- |
-        |id  | Identificador único de la vista contenida a renombrar | `cv-453845734857839`  |
-        |title  |Nuevo nombre | `Mi vista contenida` |
         
 - **CHANGE_GLOBAL_CONFIG**
 	* **Descripción**: Edita la configuración global.
@@ -117,14 +137,6 @@ A continuación se presenta la lista detallada de los tipos ("type") de acciones
       
       ***Si deseamos modificar todo el estado de una vez, podemos pasar como `prop` `"STATE"` y como `value`, el nuevo estado completo.
         
-- **CHANGE_NAV_ITEM_NAME**
-	* **Descripción**: Renombra una vista contenida
-    * **Uso**: ``{type: CHANGE_NAV_ITEM_NAME, payload: {id, title}}``
-        
-        |Propiedad|Descripción| Ejemplo|
-        |---  |---  |--- |
-        |id  | Identificador único de la vista a renombrar | `pa-453845734857839`  |
-        |title  |Nuevo nombre | `Página 7` |
         
 - **CHANGE_ROWS**
 	* **Descripción**: Cambia la distribución de filas en una columna dada de un `SortableContainer`.
@@ -148,16 +160,18 @@ A continuación se presenta la lista detallada de los tipos ("type") de acciones
         |parent  | Identificador unico del `EditorBoxSortable` en edición | `bs-983456765342`|
         |prop  |Propiedad a modificar| `textAlign` |
         |value  |Nuevo valor para esa propiedad| `left`|
-        
-- **CHANGE_UNIT_NUMBER**
-	* **Descripción**: Cambia el numero de unidad de una vista.
-    * **Uso**: ``{type: CHANGE_UNIT_NUMBER, payload: {id, value}}``
-        
+
+- **CONFIG_SCORE**
+    * **Descripción**: Configura la puntuación de una caja o vista.
+    * **Uso**: ``{type: CONFIG_SCORE, payload: { id, button, value, page }``
+    
         |Propiedad|Descripción| Ejemplo|
         |---  |---  |--- |
-        |id  | Identificador único de la vista a modificar | `pa-453845734857839`  |
-        |value  |Nuevo valor de la unidad | `2` |
-
+        |id  | Identificador único de la página o caja | `bo-1323423432424` |
+        |button  | Nombre del campo a modificar | `score` |
+        |value  | Nuevo valor del campo | `3` |
+        |page  | Identificador único de la página donde se encuentra | `pa-1234234324234` |
+        
 - **DELETE_BOX**
 	* **Descripción**: Borra un `EditorBox`.
     * **Uso**: ``{type: DELETE_BOX, payload: {id, parent, container, children}}``
@@ -179,6 +193,14 @@ A continuación se presenta la lista detallada de los tipos ("type") de acciones
         |boxes  |Cajas de dicha vista contenida| `['bs-246525214562', 'bo-55645636345634', 'bo-75783686583568']` |
         |parent  |`EditorBox` desde la que se enlaza a la vista contenida | `bo-54545345353` |
         
+- **DELETE_FILE**
+    * **Descripción**: Borra un fichero subido.
+    * **Uso**: ``{type: DELETE_FILE, payload: { id }``
+    
+        |Propiedad|Descripción| Ejemplo|
+        |---  |---  |--- |
+        |id  | Identificador único del fichero | `file-124345345345` |
+
 - **DELETE_NAV_ITEM**
 	* **Descripción**: Borra una vista.
     * **Uso**: ``{type: DELETE_NAV_ITEM, payload: { ids, parent, boxes, containedViews, linkedBoxes }}``
@@ -191,26 +213,42 @@ A continuación se presenta la lista detallada de los tipos ("type") de acciones
         |containedViews  | Las vistas contenidas que dependen de alguna de las cajas eliminadas| `['cv-45645646456456', 'cv-64645645645645']` |
         |linkedBoxes | Todas las cajas que enlazan a cualquiera de las vistas eliminadas| `['bo-34534534534534', 'bo-345345345345', 'bo-435345345434']` |
         
+- **DELETE_RICH_MARK**
+    * **Descripción**: Borra una marca.
+    * **Uso**: ``{type: DELETE_RICH_MARK, payload: { mark }``
+    
+        |Propiedad|Descripción| Ejemplo|
+        |---  |---  |--- |
+        |mark  | Objeto que contiene la marca | `{id: 'rm-121312312', .....}` |
+
 
 - **DELETE_SORTABLE_CONTAINER**
 	* **Descripción**: Borra un `SortableContainer`.
-    * **Uso**: ``{type: DELETE_SORTABLE_CONTAINER, payload: { id, parent, children }}``
+    * **Uso**: ``{type: DELETE_SORTABLE_CONTAINER, payload: { id, parent, children, cvs, page }}``
         
         |Propiedad|Descripción| Ejemplo|
         |---  |---  |--- |
         |id  | Identificador único del `SortableContainer` | `sc-35345345353453` |
         |parent  | Identificador único del `EditorBoxSortable` del que depende el `SortableContainer` | `bs-3453453453345` |
         |children  | Todas las `EditorBox`que cuelgan del contenedor |`['bo-234243243244', 'bo-3434534534534534', 'bo-67657575675675']` |
+        |cvs  | Vistas contenidas asociadas al contenido del contenedor borrado  |`['cv-121213244', 'cv-23232534534534', 'cv-6222357575675675']` |
+        |page  | Página donde se encuentra el contenedor |`pa-32323232336564` |
 
 - **DROP_BOX**
-	* **Descripción**: Suelta caja en una celda de un `EditorBoxSortable`.
-    * **Uso**: ``{type: DROP_BOX, payload: {id, row, col}}``
+	* **Descripción**: Suelta caja en una nueva ubicación
+    * **Uso**: ``{type: DROP_BOX, payload: {id, row, col, parent, container, oldParent, oldContainer, position, index }}``
         
         |Propiedad|Descripción| Ejemplo|
         |---  |---  |--- |
         |id  | Identificador único de la `EditorBox` movida | `bo-34534543534535` |
         |row  | Número de fila destino| `1`|
         |col  | Número de columna destino|`2` |
+        |parent  | Nuevo padre de la caja movida |`pa-23243423423432` |
+        |container  | Nuevo contenedor de la caja movida  |`0` |
+        |oldParent | Padre anterior de la caja movida |`bo-12313123121` |
+        |oldContainer | Contenedor anterior de la caja movida| `sc-234234223423` |
+        |position | Nueva posición de la caja |`{x: 20, y: 30}` |
+        |index | Orden que ocupa la caja entre sus nuevos hermanos |`2` |
 
 
 - **EDIT_RICH_MARK**
@@ -234,14 +272,6 @@ A continuación se presenta la lista detallada de los tipos ("type") de acciones
         |id  | Identificador único de la sección | `se-34334322434434` |
         |value  | Valor booleano: `true` para expandir, `false` para contraer | `true`|
 
-- **FETCH_VISH_RESOURCES_SUCCESS**
-	* **Descripción**: Resultado de importar recursos de VISH.
-    * **Uso**: ``{type: FETCH_VISH_RESOURCES_SUCCESS, payload: { result }}``
-        
-        |Propiedad|Descripción| Ejemplo|
-        |---  |---  |--- |
-        |result  | Resultado de subir recursos a VISH | ... |
-
 - **IMPORT_STATE**
 	* **Descripción**: Importa un estado.
     * **Uso**: ``{type: IMPORT_STATE, payload: {state}}``
@@ -249,6 +279,11 @@ A continuación se presenta la lista detallada de los tipos ("type") de acciones
         |Propiedad|Descripción| Ejemplo|
         |---  |---  |--- |
         |state | Estado guardado en servidor remoto | `{boxesById: {...}, navItemsById:{...}` |
+
+- **INCREASE_LEVEL**
+    * **Description**: Incrementa el nivel de profundidad de selección de cajas.
+    * **Use**: ``{type: INCREASE_LEVEL, payload: {}}``
+        
         
 - **INDEX_SELECT**
 	* **Descripción**: Selecciona una vista/vista contenida para editarla en el índice.
@@ -271,6 +306,19 @@ A continuación se presenta la lista detallada de los tipos ("type") de acciones
         |parent  | Identificador único del padre de la `EditorBox`, puede ser un `EditorBoxSortable` o una vista del tipo `slide` | `bs-4564564564456` o `pa-3453453545654`|
         |container  |Identificador único del contenedor de la `EditorBox`, puede ser un `SortableContainer` ó 0 si es una caja flotante (en `slides`)| `0` ó `sc-55756755675` |
                 
+ - **PASTE_BOX**
+    * **Description**: Pega una `EditorBox`.
+    * **Use**: ``{type: PASTE_BOX, payload: {ids, box, toolbar, children, index, marks, score}``
+    
+        |Property | Description | Example|
+        |---  |---  |--- |
+        |ids  | Unique identifiers of the `parent`, the `container` and the `EditorBox` itself | `{id: "bo-1503570010369", parent: "bs-1497983247797", container: "sc-1503570010368"}`|
+        |box  | Contenido de la caja pegada |  `{id: 'bo-1503570010369', position: {...}, ...}` |
+        |toolbar  | Barra de herramientas de la caja pegada | `{state: {...}, structure: {...}, ...}` |
+        |children  |  Hijos de la caja pegada | `['bo-12345678', 'bo-45689232', 'bo-987654321']` |
+        |index  | Posición que ocupará la caja entre sus hermanos |`2` |
+        |marks  | Lista de marcas de la caja | `['rm-12312312312','rm-234234234234']` |
+        |score  | Peso en la puntuación de la caja si se trata de un ejercicio | `10` |
 
 - **REORDER_BOXES**
 	* **Descripción**: Reordena las cajas dentro de un mismo parent.
@@ -305,13 +353,12 @@ A continuación se presenta la lista detallada de los tipos ("type") de acciones
 
 - **RESIZE_BOX**
 	* **Descripción**: Cambia el tamaño de un `EditorBox`).
-    * **Uso**: ``{type: RESIZE_BOX, payload: { id, widthButton, heightButton }}``
+    * **Uso**: ``{type: RESIZE_BOX, payload: { id, structure }}``
         
         |Propiedad|Descripción| Ejemplo|
         |---  |---  |--- |
         |id  | Identificador único del `EditorBox` |`bo-232442342222` |
-        |widthButton  | Nuevo ancho del `EditorBox` | `40%` |
-        |heightButton  | Nuevo alto del `EditorBox`  | `20%` |
+        |structure  | Sección `structure` de la toolbar actualizada | `{x: 0, y: 0, width: '20', height: 'auto', ... } ` |
 
 - **RESIZE_SORTABLE_CONTAINER**
 	* **Descripción**: Cambia el tamaño de un `SortableContainer`.
@@ -325,11 +372,13 @@ A continuación se presenta la lista detallada de los tipos ("type") de acciones
 
 - **SELECT_BOX**
 	* **Descripción**: Selecciona un `EditorBox`.
-    * **Uso**: ``{type: SELECT_BOX, payload: {id}}``
+    * **Uso**: ``{type: SELECT_BOX, payload: {id, box}}``
         
         |Propiedad|Descripción| Ejemplo|
         |---  |---  |--- |
         |id  | Identificador único del `EditorBox` seleccionado |`bo-232442342222` |
+        |box  | Objeto que contiene la caja correspondiente al id |`{ id: 'bo-232442342222', ...}` |
+
 
 - **SELECT_CONTAINED_VIEW**
 	* **Descripción**: Selecciona una vista contenida.
@@ -356,6 +405,25 @@ A continuación se presenta la lista detallada de los tipos ("type") de acciones
         |value  | Valor booleano que indica si el servidor está ocupado o no | `true` o `false` |
         |msg  | Mensaje que se muestra al usuario tras el cambio | `'Guardando...'` |
 
+- **SET_CORRECT_ANSWER**
+    * **Descripción**: Configura la puntuación de una caja o vista.
+    * **Uso**: ``{type: SET_CORRECT_ANSWER, payload: { id, , page }``
+    
+        |Propiedad|Descripción| Ejemplo|
+        |---  |---  |--- |
+        |id  | Identificador único de la caja | `bo-1323423432424` |
+        |correctAnswer  |Respuesta correcta del ejercicio | `3` |
+        |page  | Identificador único de la página donde se encuentra | `pa-1234234324234` |
+
+- **TOGGLE_NAV_ITEM**
+    * **Descripción**:  Colapsa/expande una sección del índice.
+    * **Uso**: ``{type: TOGGLE_NAV_ITEM, payload: { id }}``
+        
+        |Propiedad|Descripción| Ejemplo|
+        |---  |---  |--- |
+        |id  | Identificador único de la sección a expandir/colapsar |`se-1832442342222` |
+
+
 - **TOGGLE_TEXT_EDITOR**
 	* **Descripción**: Activa la edición de texto de un `EditorBox`.
     * **Uso**: ``{type: TOGGLE_TEXT_EDITOR, payload: {caller, value}}``
@@ -377,26 +445,41 @@ A continuación se presenta la lista detallada de los tipos ("type") de acciones
         |toolbar  | Toolbar actualizada  | {...} |
         |state  | Estado actualizado | {...} |
 
-- **UPDATE_TOOLBAR**
-	* **Descripción**: Actualiza la barra de herramientas, ya sea porque cambia la distribución de botones o alguno de sus valores.
-    * **Uso**: ``{type: UPDATE_TOOLBAR, payload: {id, tab, accordions, name, value}}``
-        
+
+- **UPDATE_PLUGIN_TOOLBAR**
+    * **Description**:  Actualiza la barra de herramientas de una caja.
+    * **Use**: ``{type: UPDATE_PLUGIN_TOOLBAR, payload: {id, tab, accordion, name, value, deletedBoxes}``
+    
         |Propiedad|Descripción| Ejemplo|
         |---  |---  |--- |
-        |id  | Identificador único del elemento a modificar ( ya sea una vista, un `EditorBox`, etc.| `bo-232323232323` |
-        |tab  | Siempre vale `main`. En un futuro se contempla que la toolbar tenga distintas pestañas.|`main` |
-        |accordions  | Secciones de la toolbar | `{style:{...}, source: {...}` |
-        |name  | Nombre del campo  a actualizar | `borderStyle` |
-        |value  | Valor del campo a actualizar| `dashed`|
+        |id  | Identificador único de la caja | `bo-124345345345` |
+        |tab  | Pestaña modificada de la barra de herramientas (siempre `main`)| `main` |
+        |accordion  | Acordeón modificado | `state` |
+        |name  | Nombre del campo modificado | `url` |
+        |value  | Nuevo valor del campo | `http://google.com` |
+        |deletedBoxes  | Cajas eliminadas como resultado de la modificación | `['bo-1246662345','bo-432423423423']` |
 
-- **UPLOAD_IMAGE**
-	* **Descripción**: Sube una imagen.
-    * **Uso**: ``{type: UPLOAD_IMAGE, payload: {url}}``
-        
+ - **UPDATE_VIEW_TOOLBAR**
+    * **Description**:  Actualiza la barra de herramientas de una vista.
+    * **Use**: ``{type: UPDATE_VIEW_TOOLBAR, payload: {id, ...elements}``
+    
         |Propiedad|Descripción| Ejemplo|
         |---  |---  |--- |
-        |url  | URL de la imagen subida| `http://miimagen.com` |
+        |id  | Identificador único de la vista | `bo-13432553453453453` |
+        |elements  | Elementos actualizados de la barra de herramientas de la vista | `{...}` |
 
+- **UPLOAD_FILE**
+    * **Descripción**: Sube un nuevo fichero.
+    * **Uso**: ``{type: UPLOAD_FILE, payload: {id, url, name, keywords, mimetype}``
+    
+        |Propiedad|Descripción| Ejemplo|
+        |---  |---  |--- |
+        |id  | Identificador único del fichero | `file-124345345345` |
+        |url  | URL del fichero | `http://...` |
+        |name  | Nombre del ficheroe | `My image` |
+        |keywords  | Palabras clave relacionadas | `url` |
+        |mimetype  | Tipo MIME del fichero | `image` |
+ 
 - **VERTICALLY_ALIGN_BOX**
 	* **Descripción**: Alínea verticalmente una `EditorBox`.
     * **Uso**: ``{type: CHANGE_ROWS, payload: {id, verticalAlign}}``
