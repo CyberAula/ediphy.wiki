@@ -29,7 +29,7 @@ Ejemplo:
     icon: 'image',
     initialWidth: '25%',
     isRich: true,
-    marksType: [{ name: 'Posición', key: 'value', format: '[x,y]', default: '0,0', defaultColor: '#222222' }],
+    marksType: { name: 'Posición', key: 'value', format: '[x,y]', default: '0,0', defaultColor: '#222222' },
 }
 ```
 

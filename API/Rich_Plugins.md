@@ -30,7 +30,7 @@ Example:
     icon: 'image',
     initialWidth: '25%',
     isRich: true,
-    marksType: [{ name: 'Position', key: 'value', format: '[x,y]', default: '0,0', defaultColor: '#222222' }],
+    marksType: { name: 'Position', key: 'value', format: '[x,y]', default: '0,0', defaultColor: '#222222' },
 }
 ```
 
@@ -38,7 +38,7 @@ Example:
 
 ### Additional functions:
 
-#### `parseRichMarkInput(...value)`
+#### `parseRichMarkInput(x, y, width, height, toolbarState, boxId)`
  
 This function must convert point coordinates of the position where the mark was dropped on creation to the value that we want the mark to take for each specific plugin.
 The function receives as an argument the following values
