@@ -63,7 +63,7 @@ Ejemplo:
     // Devuelve el valor en porcentaje de la ubicación de la marca
     let xx = (x + 12) * 100 / width;
     let yy = (y + 26) * 100 / height;
-    let finalValue = yy.toFixed(2) + "," + xx.toFixed(2);
+    let finalValue = xx.toFixed(2) + "," + yy.toFixed(2);
     return finalValue;
 }
 ```
@@ -97,7 +97,7 @@ validateValueInput: function(value) {
 
 ### Mostrando las marcas en el plugin
 
-#### `getRenderTemplate`
+#### `getRenderTemplate(state, props)`
 
 Es responsabilidad del creador de plugins el mostrar las marcas en el componente. Esto se realizará desde `getRenderTemplate`.
 Las marcas se almacenan en el estado de la siguiente manera:
@@ -123,7 +123,7 @@ Por lo que tendremos que utilizar esa información para renderizar las marcas en
 A continuación se muestra un ejemplo de un plugin de imagen con marcas hecho en React.
 
 ```javascript
-getRenderTemplate: function(state) {
+getRenderTemplate: function(state, props) {
     let marks = state.__marks;
     let Mark = ({ idKey, title, style, color }) => (
         <MarkEditor style={style} time={1.5} mark={idKey} base={base}>

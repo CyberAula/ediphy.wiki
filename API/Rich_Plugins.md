@@ -59,10 +59,10 @@ We should return the location value in the specified format in the field `marksT
 Example:
 
 ```javascript
- parseRichMarkInput: function(...value) {
+ parseRichMarkInput: function(x, y, width, height, toolbarState, boxId) {
     // Devuelve el valor en porcentaje de la ubicación de la marca
-    let xx = (value[0] + 12) * 100 / value[2];
-    let yy = (value [1] + 26) * 100 / value[3];
+    let xx = (x + 12) * 100 / width;
+    let yy = (y + 26) * 100 / height;
     let finalValue = xx.toFixed(2) + "," + yy.toFixed(2);
     return finalValue;
 }
@@ -98,7 +98,7 @@ validateValueInput: function(value) {
 
 ### Showing plugin marks
 
-#### `getRenderTemplate`
+#### `getRenderTemplate(state, props)`
 
 It is the creator responsability for the plugin to show components mark. This will happen from `getRenderTemplate`.
 The marks are stored in the state the following way:
@@ -125,7 +125,7 @@ Therefore we should use all this information to render the marks in our plugin's
 Below an image plugin with marks is shown as an example made in React.
 
 ```javascript
-getRenderTemplate: function(state) {
+getRenderTemplate: function(state, props) {
     let marks = state.__marks;
     let Mark = ({ idKey, title, style, color }) => (
         <MarkEditor style={style} time={1.5} mark={idKey} base={base}>

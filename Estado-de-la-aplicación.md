@@ -741,7 +741,7 @@ These are the elements of the state and after, a brief descriptions of the most 
 }
 ```
 - Everything here is in the object _present_ because when the application is being executed, in reality the it is saved the actual state, the past, the future and the actions history, to undo and redo them.
-- _globalConfig_ is a dictionary that has the global proyect configuration. In the section [Configuración Global](https://github.com/ging/ediphy/wiki/GlobalConfig) every of the properties are explained.
+- _globalConfig_ is a dictionary that has the global proyect configuration. In the section  **Configuración Global** all of the properties are explained.
 - _boxesById_ is a dictionary that contains every `EditorBox` using its identifier as key. It can be appreciated that every of the has a lot of information:
  -_id_: tells if it is a `EditorBox`, the identifier begins with "bo-", if it is a `EditorBoxSortable`, begins with "bs-".
  - _parent_: parent identifier. It can be either a view (page or sections) or another `EditorBox`.
