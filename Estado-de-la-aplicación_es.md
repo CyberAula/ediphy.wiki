@@ -154,102 +154,110 @@ A continuación, se puede observar un estado de ejemplo y tras ello, una breve d
     					],
     					"sortableContainers":{
     						"sc-Question":{
-    						"children":["bo-1535353987152_0"],
-    						"style":{
-    						"padding":"0px",
-    						"borderColor":"#ffffff",
-    						"borderWidth":"0px",
-    						"borderStyle":"solid",
-    						"opacity":"1",
-    						"textAlign":"left",
-    						"className":""},
-    						"height":"auto",
-    						"key":"sc-Question",
-    						"colDistribution":[100],
-    						"cols":[[100]]},
+        						"children":["bo-1535353987152_0"],
+        						"style":{
+        						"padding":"0px",
+        						"borderColor":"#ffffff",
+        						"borderWidth":"0px",
+        						"borderStyle":"solid",
+        						"opacity":"1",
+        						"textAlign":"left",
+        						"className":""},
+        						"height":"auto",
+        						"key":"sc-Question",
+        						"colDistribution":[100],
+        						"cols":[[100]]
+                            },
     						"sc-Answer0":{
-    						"children":["bo-1535353987152_1"],
-    						"style":{
-    						"padding":"0px",
-    						"borderColor":"#ffffff",
-    						"borderWidth":"0px",
-    						"borderStyle":"solid",
-    						"opacity":"1",
-    						"textAlign":"left",
-    						"className":""},
-    						"height":"auto",
-    						"key":"sc-Answer0",
-    						"colDistribution":[100],
-    						"cols":[[100]]},
+        						"children":["bo-1535353987152_1"],
+        						"style":{
+        						"padding":"0px",
+        						"borderColor":"#ffffff",
+        						"borderWidth":"0px",
+        						"borderStyle":"solid",
+        						"opacity":"1",
+        						"textAlign":"left",
+        						"className":""},
+        						"height":"auto",
+        						"key":"sc-Answer0",
+        						"colDistribution":[100],
+        						"cols":[[100]]
+                            },
     						"sc-Answer1":{
-    						"children":["bo-1535353987152_2"],
-    						"style":{
-    						"padding":"0px",
-    						"borderColor":"#ffffff",
-    						"borderWidth":"0px",
-    						"borderStyle":"solid",
-    						"opacity":"1",
-    						"textAlign":"left",
-    						"className":""},
-    						"height":"auto",
-    						"key":"sc-Answer1",
-    						"colDistribution":[100],
-    						"cols":[[100]]},
+        						"children":["bo-1535353987152_2"],
+        						"style":{
+        						"padding":"0px",
+        						"borderColor":"#ffffff",
+        						"borderWidth":"0px",
+        						"borderStyle":"solid",
+        						"opacity":"1",
+        						"textAlign":"left",
+        						"className":""},
+        						"height":"auto",
+        						"key":"sc-Answer1",
+        						"colDistribution":[100],
+        						"cols":[[100]]
+                            },
     						"sc-Answer2":{
-    						"children":["bo-1535353987152_3"],
-    						"style":{
-    						"padding":"0px",
-    						"borderColor":"#ffffff",
-    						"borderWidth":"0px",
-    						"borderStyle":"solid",
-    						"opacity":"1",
-    						"textAlign":"left",
-    						"className":""},
-    						"height":"auto",
-    						"key":"sc-Answer2",
-    						"colDistribution":[100],
-    						"cols":[[100]]},
+        						"children":["bo-1535353987152_3"],
+        						"style":{
+        						"padding":"0px",
+        						"borderColor":"#ffffff",
+        						"borderWidth":"0px",
+        						"borderStyle":"solid",
+        						"opacity":"1",
+        						"textAlign":"left",
+        						"className":""},
+        						"height":"auto",
+        						"key":"sc-Answer2",
+        						"colDistribution":[100],
+        						"cols":[[100]]
+                            },
     						"sc-Feedback":{
-    						"children":["bo-1535353987152_4"],
-    						"style":{
-    						"padding":"0px",
-    						"borderColor":"#ffffff",
-    						"borderWidth":"0px",
-    						"borderStyle":"solid",
-    						"opacity":"1",
-    						"textAlign":"left",
-    						"className":""},
-    						"height":"auto",
-    						"key":"sc-Feedback",
-    						"colDistribution":[100],
-    						"cols":[[100]]}},
-    						"containedViews":[]},
-    						"bo-1535353987152_0":{
-    						"id":"bo-1535353987152_0",
-    						"parent":"bo-1535353987146",
-    						"container":"sc-Question",
-    						"level":1,
-    						"col":0,
-    						"row":0,
-    						"position":{
-    						"x":0,
-    						"y":0,
-    						"type":"relative"},
-    						"content":{
-    						"node":"root",
-    						"child":[{"node":"element",
-    						"tag":"p",
-    						"child":[{"node":"text",
-    						"text":"Esta es una pregunta con varias opciones para responder. Sólo una puede ser correcta. Puedes escribir aquí el enunciado de la pregunta"}]}]},
-    						"draggable":true,
-    						"resizable":false,
-    						"showTextEditor":false,
-    						"fragment":{
-    						},
-    						"children":[],
-    						"sortableContainers":{
-    						},
-    						"containedViews":[]},
+        						"children":["bo-1535353987152_4"],
+        						"style":{
+        						"padding":"0px",
+        						"borderColor":"#ffffff",
+        						"borderWidth":"0px",
+        						"borderStyle":"solid",
+        						"opacity":"1",
+        						"textAlign":"left",
+        						"className":""},
+        						"height":"auto",
+        						"key":"sc-Feedback",
+        						"colDistribution":[100],
+        						"cols":[[100]]
+                            }
+                        },
+						"containedViews":[]
+                    },
+					"bo-1535353987152_0":{
+						"id":"bo-1535353987152_0",
+						"parent":"bo-1535353987146",
+						"container":"sc-Question",
+						"level":1,
+						"col":0,
+						"row":0,
+						"position":{
+						"x":0,
+						"y":0,
+						"type":"relative"},
+						"content":{
+						"node":"root",
+						"child":[{"node":"element",
+						"tag":"p",
+						"child":[{"node":"text",
+						"text":"Esta es una pregunta con varias opciones para responder. Sólo una puede ser correcta. Puedes escribir aquí el enunciado de la pregunta"}]}]},
+						"draggable":true,
+						"resizable":false,
+						"showTextEditor":false,
+						"fragment":{
+						},
+						"children":[],
+						"sortableContainers":{
+						},
+						"containedViews":[]
+                    },
     				"bo-1535353987152_1":{
     					"id":"bo-1535353987152_1",
     					"parent":"bo-1535353987146",
@@ -866,36 +874,75 @@ A continuación, se puede observar un estado de ejemplo y tras ello, una breve d
     }
 ```
 
-La aplicación emplea `redux-undo`, para facilitar la implementación de las acciones de deshacer/rehacer. Es por ello que las propiedades que se pueden deshacer/rehacer están en un grupo aparte (`undoGroup`), que contiene el estado actual (`present`) y la lista de estados pasados y futuros (`past` y `future` respectivamente).
-- _globalConfig_ es un diccionario que contiene la configuración global del proyecto. En la sección de **Configuración Global]** se explica cada una de las propiedades
-- _boxesById_ es un diccionario que contiene todas los `EditorBox` usando su identificador como clave. Se puede apreciar que  cada una tiene mucha información entre la que destaca:
- - _id_: si se trata de un `EditorBox`, el identificador empieza por "bo-", si es un `EditorBoxSortable`, por "bs-".
- - _parent_: el identificador del padre. Puede ser tanto una vista (página o sección) como otro `EditorBox`.
- - _container_: el identificador del contenedor. Si es hijo de un `EditorBox`, estará alojado en un `SortableContainer` y esta propiedad guarda el identificador del mismo (este `SortableContainer` y probablemente otros aparecerán como hijos del  `EditorBox` padre.
- - _children_: array de identificadores de hijos (se refiere a `SortableContainer`, no a `EditorBox`).
- - _sortableContainers_: diccionario que contiene la definición de todos los `SortableContainer` hijos del `EditorBox` actual. Estos tienen un array de identificadores (esta vez de `EditorBox`), altura y distribución de filas y columnas del `SortableContainer`.
- - _content_: JSON que describe el HTML de la plantilla del plugin.
- - _text_: variable que guarda la salida exacta del CKEditor para reestablecerla al volver a editar. Sólo se usa si el plugin ha activado la edición de texto.
- - _draggable_: Booleano que indica si se puede arrastrar dentro de su contenedor.
- - _resizable_: Booleano que indica si se puede modificar su tamaño manualmente.
- - _col_: Número de columna en el que está dentro de su `SortableContainer`.
- - _row_: Número de fila en el que está dentro de su `SortableContainer`.
- - _position_: Diccionario que incluye información sobre el posicionamento de un `EditorBox`. Concretamente:
-    - _x_: Posición **x**.
-    - _y_: Posición **y**.
-    - _type_: Puede ser una caja flotante (`absolute`) o ordenada (`relative`)
-- _boxSelected_ almacena el identificador del `EditorBox` seleccionado o -1 si no hay ninguno.
-- _boxes_ es un array con todos los identificadores de todos los `EditorBox` en el curso.
-- _navItemsIds_ es un array con todos los identificadores de todas las vistas (páginas y secciones) del curso.
-- _navItemsById_ es un diccionario que contiene todas las vistas usando su identificador como clave (como prefijo se usa "se-" para las secciones y "pa-" para las páginas). Es de destacar que siempre existe una vista fantasma con identificador 0 que es el padre del resto.
-- _navItemSelected_ almacena el identificador único de la vista que se está editando.
-- _containedViewsById_ es un diccionario que contiene todas las vistas contenidas usando su identificador como clave (se usa "cv-" como prefijo para distinguirse de las demás vistas). Es importante destacar que, como todas las vistas contenidas están al mismo nivel), el objeto `parent` de cada una hace referencia a las `EditorBox` y marca concreta desde las que se enlaza. En el ejemplo se ve claramente.
-- _containedViewSelected_ almacena el identificador único de la vista contenida que se está editando.
-- _indexSelected_ almacena el identificador único de la vista contenida o vista que se está editando en el índice, es decir, la que se puede eliminar, crear páginas hijas/hermanas, etc.
-- _toolbarsById_ es un diccionario con todas las barras de herramientas de los `EditorBox`, usando como clave el identificador del `EditorBox` correspondiente. Las siguientes propiedades son especialmente relevantes:
- - _controls_: contiene la definición de los botones de la barra de herramientas tal y como se especifique en el plugin. Además, aparecen una serie de botones de manera automática, como pueden ser los controles de altura y anchura cuando el `EditorBox` está dentro de un `SortableContainer` o una caja de texto para especificar el alias.
- - _config_: almacena la configuración del plugin.
- - _state_: almacena el estado del plugin. Los [plugins enriquecidos](https://github.com/ging/ediphy/wiki/RichPlugins) tienen un objeto `__marks` dentro de su estado donde almacenan las marcas.
+La aplicación emplea `redux-undo`, para facilitar la implementación de las acciones de deshacer/rehacer. Es por ello que las propiedades que se pueden deshacer/rehacer están en un grupo aparte (`undoGroup`), que contiene el estado actual (`present`) y la lista de estados pasados y futuros (`past` y `future` respectivamente). Dentro del objeto `present`, se encuentra la información más relevante acerca del contenido del documento Ediphy. Alguno de los campos más interesantes son los siguientes:
 
+- **`version`** es el nº de versión de Ediphy con el que se está editando el contenido.
+- **`globalConfig`** es un objeto que contiene la configuración global del proyecto. En la sección de **Configuración Global]** se explica cada una de las propiedades
+- - **`boxesById`** es un diccionario que contiene todas los `EditorBox` usando su identificador como clave. Se puede apreciar que  cada una tiene mucha información entre la que destaca:
+ - **`id`** si se trata de un `EditorBox`, el identificador empieza por "bo-", si es un `EditorBoxSortable`, por "bs-".
+ - **`parent`**: el identificador del padre. Puede ser tanto una vista (página o sección) como otro `EditorBox`.
+ - **`container`**: el identificador del contenedor. Si es hijo de un `EditorBox`, estará alojado en un `SortableContainer` y esta propiedad guarda el identificador del mismo (este `SortableContainer` y probablemente otros aparecerán como hijos del  `EditorBox` padre.
+ - **`children`**: array de identificadores de hijos (se refiere a `SortableContainer`, no a `EditorBox`).
+ - **`sortableContainers`**: diccionario que contiene la definición de todos los `SortableContainer` hijos del `EditorBox` actual. Estos tienen un array de identificadores (esta vez de `EditorBox`), altura y distribución de filas y columnas del `SortableContainer`.
+ - **`content`**: JSON que describe el HTML de la plantilla del plugin.
+ - **`text`**: variable que guarda la salida exacta del CKEditor para reestablecerla al volver a editar. Sólo se usa si el plugin ha activado la edición de texto.
+ - **`draggable`**: Booleano que indica si se puede arrastrar dentro de su contenedor.
+ - **`resizable`**: Booleano que indica si la caja se sitúa flotando en su contenedor (diapositiva)
+ - **`col`**: Número de columna en el que está dentro de su `SortableContainer`.
+ - **`row`**: Número de fila en el que está dentro de su `SortableContainer`.
+ - **`position`**: Diccionario que incluye información sobre el posicionamento de un `EditorBox`. Concretamente:
+    - **`x`**: Posición **x**.
+    - **`y`**: Posición **y**.
+    - **`type`**: Puede ser una caja flotante (`absolute`) o ordenada (`relative`)
+- **`boxSelected`** almacena el identificador del `EditorBox` seleccionado o -1 si no hay ninguno.
+- **`boxes`** es un array con todos los identificadores de todos los `EditorBox` en el curso.
+- **`navItemsIds`** es un array con todos los identificadores de todas las vistas (páginas y secciones) del curso.
+- **`navItemsById`** es un diccionario que contiene todas las vistas usando su identificador como clave (como prefijo se usa "se-" para las secciones y "pa-" para las páginas). Es de destacar que siempre existe una vista fantasma con identificador 0 que es el padre del resto.
+- **`navItemSelected`** almacena el identificador único de la vista que se está editando.
+- **`containedViewsById`** es un diccionario que contiene todas las vistas contenidas usando su identificador como clave (se usa "cv-" como prefijo para distinguirse de las demás vistas). Es importante destacar que, como todas las vistas contenidas están al mismo nivel), el objeto `parent` de cada una hace referencia a las `EditorBox` y marca concreta desde las que se enlaza. En el ejemplo se ve claramente.
+- **`containedViewSelected`** almacena el identificador único de la vista contenida que se está editando.
+- **`marksById`** almacea la información relativa a las marcas. Contiene las siguientes propiedades:
+ - **`id`**": Identificador de la marca
+ - **`origin`**": Identificador de la caja que la contiene
+ - **`title`**": Nombre de la marca
+ - **`connection`**": Destino (identificador de la vista, enlace, o texto)
+ - **`color`**: Color en el que se muestra
+ - **`connectMode`**": Tipo de conexión (a una vista existente, a una nueva, externa, o pop-up)
+ - **`value`**": Valor de la marca (el formato se define de forma distinta en cada plugin)
+- **`indexSelected`** almacena el identificador único de la vista contenida o vista que se está editando en el índice, es decir, la que se puede eliminar, crear páginas hijas/hermanas, etc.
+- **`pluginToolbarsById`** es un diccionario con todas las barras de herramientas de los `EditorBox`, usando como clave el identificador del `EditorBox` correspondiente. Las siguientes propiedades son especialmente relevantes:
+ - **`controls`**: contiene la definición de los botones de la barra de herramientas tal y como se especifique en el plugin. Además, aparecen una serie de botones de manera automática, como pueden ser los controles de altura y anchura cuando el `EditorBox` está dentro de un `SortableContainer` o una caja de texto para especificar el alias.
+ - **`config`**: almacena la configuración del plugin.
+ - **`state`**: almacena el estado del plugin. Los [plugins enriquecidos](https://github.com/ging/ediphy/wiki/RichPlugins) tienen un objeto `__marks` dentro de su estado donde almacenan las marcas.
+- **`viewToolbarsById`** es un diccionario con todas las barras de herramientas de las distintas vistas y vistas contendas, usando como clave el identificador de la vista correspondiente. Las siguientes propiedades son especialmente relevantes para cada una de las vistas:
+ - **`id`**: almacena el identificador de la vista
+ - **`viewName`**: Nombre de la vista en el índice
+ - **`breadcrumb`**: Determina si se muestra o no la jerarquía de secciones en la vista
+ - **`courseTitle`**: Determina si se muestra o no el título del documento global en la vista
+ - **`documentSubtitle`**: Determina si se muestra o no un subtítulo en la vista
+ - **`documentSubtitleContent`**: Contenido del subtítulo
+ - **`documentTitle`**: Determina si se muestra o no el título en la vista
+ - **`documentTitleContent`**: Contenido del título (por defecto igual que en el índice)
+ - **`numPage`**: Determina si se muestra o no el nº de página
+ - **`numPageContent`**: Nº de página
+ - **`background`**: Fondo de la vista
+ - **`backgroundAttr`**: Tipo de fondo (centrado, repetido), igual que en CSS
+ - **`aspectRatio`**: Relación de aspecto (en diapositivas)
+- **`exercises`**: es un diccionario con toda la información relativa a los ejercicios. Tiene dos niveles de jerarquía (vistas y cajas). El objeto `exercises` contiene pares clave-valor en los que la clave es el identificador de la vista y el valor es un objeto con las siguientes propiedades.
+ - **`id`**: Identificador de la vista
+ - **`submitButton`**: Indica si debe mostrar un botón para enviar la respuesta
+ - **`attempted`**:  Indica si el usuario ya ha enviado los ejercicios de esta vista (se usa en el visor)
+ - **`minForPass`**: Mínima nota para aprobar
+ - **`score`**: Puntuación obtenida tras cursar la vista (se usa en el visor)
+ - **`weight`**: Peso que tiene la vista sobre el total de vistas
+ - **`exercises`**: Es un objeto que contiene pares clave-valor en los que la clave es el identificador de la caja ejercicio y el valor es un objeto con las siguientes propiedades.
+  - **`name`**: Nombre del tipo de ejercicio
+  - **`id`**: Identificador de la caja
+  - **`weight`**: Peso del ejercicio sobre los demás de la vista
+  - **`correctAnswer`**: Respuesta correcta
+  - **`currentAnswer`**: Respuesta marcada por el usuario (se usa en el visor)
+  - **`attempted`**: Indica si el usuario ya ha enviado el ejercicio( se usa en el visor)
+  - **`score `**: Puntuación obtenida tras cursar el ejercicio (se usa en el visor)
+ 
 ## Mejoras futuras
 Eliminar las propiedades del estado que ya no se usen o que sean redundantes
