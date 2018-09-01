@@ -877,7 +877,7 @@ A continuación, se puede observar un estado de ejemplo y tras ello, una breve d
 La aplicación emplea `redux-undo`, para facilitar la implementación de las acciones de deshacer/rehacer. Es por ello que las propiedades que se pueden deshacer/rehacer están en un grupo aparte (`undoGroup`), que contiene el estado actual (`present`) y la lista de estados pasados y futuros (`past` y `future` respectivamente). Dentro del objeto `present`, se encuentra la información más relevante acerca del contenido del documento Ediphy. Alguno de los campos más interesantes son los siguientes:
 
 - **`version`** es el nº de versión de Ediphy con el que se está editando el contenido.
-- **`globalConfig`** es un objeto que contiene la configuración global del proyecto. En la sección de **Configuración Global ** se explica cada una de las propiedades
+- **`globalConfig`** es un objeto que contiene la configuración global del proyecto. En la sección de **Configuración Global** se explica cada una de las propiedades
 - **`boxesById`** es un diccionario que contiene todas los `EditorBox` usando su identificador como clave. Se puede apreciar que  cada una tiene mucha información entre la que destaca:
   - **`id`** si se trata de un `EditorBox`, el identificador empieza por "bo-", si es un `EditorBoxSortable`, por "bs-".
   - **`parent`**: el identificador del padre. Puede ser tanto una vista (página o sección) como otro `EditorBox`.
@@ -935,14 +935,14 @@ La aplicación emplea `redux-undo`, para facilitar la implementación de las acc
   - **`minForPass`**: Mínima nota para aprobar
   - **`score`**: Puntuación obtenida tras cursar la vista (se usa en el visor)
   - **`weight`**: Peso que tiene la vista sobre el total de vistas
- - **`exercises`**: Es un objeto que contiene pares clave-valor en los que la clave es el identificador de la caja ejercicio y el valor es  un objeto con las siguientes propiedades.
-   - **`name`**: Nombre del tipo de ejercicio
-   - **`id`**: Identificador de la caja
-   - **`weight`**: Peso del ejercicio sobre los demás de la vista
-   - **`correctAnswer`**: Respuesta correcta
-   - **`currentAnswer`**: Respuesta marcada por el usuario (se usa en el visor)
-   - **`attempted`**: Indica si el usuario ya ha enviado el ejercicio( se usa en el visor)
-   - **`score `**: Puntuación obtenida tras cursar el ejercicio (se usa en el visor)
+  - **`exercises`**: Es un objeto que contiene pares clave-valor en los que la clave es el identificador de la caja ejercicio y el valor es  un objeto con las siguientes propiedades.
+    - **`name`**: Nombre del tipo de ejercicio
+    - **`id`**: Identificador de la caja
+    - **`weight`**: Peso del ejercicio sobre los demás de la vista
+    - **`correctAnswer`**: Respuesta correcta
+    - **`currentAnswer`**: Respuesta marcada por el usuario (se usa en el visor)
+    - **`attempted`**: Indica si el usuario ya ha enviado el ejercicio( se usa en el visor)
+    - **`score `**: Puntuación obtenida tras cursar el ejercicio (se usa en el visor)
  
 ## Mejoras futuras
 Eliminar las propiedades del estado que ya no se usen o que sean redundantes
