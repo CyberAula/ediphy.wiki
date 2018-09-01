@@ -877,15 +877,15 @@ A continuación, se puede observar un estado de ejemplo y tras ello, una breve d
 La aplicación emplea `redux-undo`, para facilitar la implementación de las acciones de deshacer/rehacer. Es por ello que las propiedades que se pueden deshacer/rehacer están en un grupo aparte (`undoGroup`), que contiene el estado actual (`present`) y la lista de estados pasados y futuros (`past` y `future` respectivamente). Dentro del objeto `present`, se encuentra la información más relevante acerca del contenido del documento Ediphy. Alguno de los campos más interesantes son los siguientes:
 
 - **`version`** es el nº de versión de Ediphy con el que se está editando el contenido.
-- **`globalConfig`** es un objeto que contiene la configuración global del proyecto. En la sección de **Configuración Global]** se explica cada una de las propiedades
-  - **`boxesById`** es un diccionario que contiene todas los `EditorBox` usando su identificador como clave. Se puede apreciar que  cada una tiene mucha información entre la que destaca:
+- **`globalConfig`** es un objeto que contiene la configuración global del proyecto. En la sección de **Configuración Global ** se explica cada una de las propiedades
+- **`boxesById`** es un diccionario que contiene todas los `EditorBox` usando su identificador como clave. Se puede apreciar que  cada una tiene mucha información entre la que destaca:
   - **`id`** si se trata de un `EditorBox`, el identificador empieza por "bo-", si es un `EditorBoxSortable`, por "bs-".
   - **`parent`**: el identificador del padre. Puede ser tanto una vista (página o sección) como otro `EditorBox`.
- - **`container`**: el identificador del contenedor. Si es hijo de un `EditorBox`, estará alojado en un `SortableContainer` y esta  propiedad guarda el identificador del mismo (este `SortableContainer` y probablemente otros aparecerán como hijos del  `EditorBox` padre.
+  - **`container`**: el identificador del contenedor. Si es hijo de un `EditorBox`, estará alojado en un `SortableContainer` y esta  propiedad guarda el identificador del mismo (este `SortableContainer` y probablemente otros aparecerán como hijos del  `EditorBox` padre.
   - **`children`**: array de identificadores de hijos (se refiere a `SortableContainer`, no a `EditorBox`).
- - **`sortableContainers`**: diccionario que contiene la definición de todos los `SortableContainer` hijos del `EditorBox` actual. Estos  tienen un array de identificadores (esta vez de `EditorBox`), altura y distribución de filas y columnas del `SortableContainer`.
+  - **`sortableContainers`**: diccionario que contiene la definición de todos los `SortableContainer` hijos del `EditorBox` actual. Estos  tienen un array de identificadores (esta vez de `EditorBox`), altura y distribución de filas y columnas del `SortableContainer`.
   - **`content`**: JSON que describe el HTML de la plantilla del plugin.
- - **`text`**: variable que guarda la salida exacta del CKEditor para reestablecerla al volver a editar. Sólo se usa si el plugin ha  activado la edición de texto.
+  - **`text`**: variable que guarda la salida exacta del CKEditor para reestablecerla al volver a editar. Sólo se usa si el plugin ha  activado la edición de texto.
   - **`draggable`**: Booleano que indica si se puede arrastrar dentro de su contenedor.
   - **`resizable`**: Booleano que indica si la caja se sitúa flotando en su contenedor (diapositiva)
   - **`col`**: Número de columna en el que está dentro de su `SortableContainer`.
