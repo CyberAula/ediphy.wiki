@@ -901,7 +901,7 @@ La aplicación emplea `redux-undo`, para facilitar la implementación de las acc
  - **`navItemSelected`** almacena el identificador único de la vista que se está editando.
 - **`containedViewsById`** es un diccionario que contiene todas las vistas contenidas usando su identificador como clave (se usa "cv-" como prefijo para distinguirse de las demás vistas). Es importante destacar que, como todas las vistas contenidas están al mismo nivel), el  objeto `parent` de cada una hace referencia a las `EditorBox` y marca concreta desde las que se enlaza. En el ejemplo se ve claramente.
  - **`containedViewSelected`** almacena el identificador único de la vista contenida que se está editando.
- - **`marksById`** almacea la información relativa a las marcas. Contiene las siguientes propiedades:
+ - **`marksById`** almacena la información relativa a las marcas. Es un objeto cuyas claves son los identificadores de las marcas y los valores contienen la información de cada marca con las siguientes propiedades:
   - **`id`**": Identificador de la marca
   - **`origin`**": Identificador de la caja que la contiene
   - **`title`**": Nombre de la marca
@@ -911,9 +911,11 @@ La aplicación emplea `redux-undo`, para facilitar la implementación de las acc
   - **`value`**": Valor de la marca (el formato se define de forma distinta en cada plugin)
 - **`indexSelected`** almacena el identificador único de la vista contenida o vista que se está editando en el índice, es decir, la que se  puede eliminar, crear páginas hijas/hermanas, etc.
 - **`pluginToolbarsById`** es un diccionario con todas las barras de herramientas de los `EditorBox`, usando como clave el identificador  del `EditorBox` correspondiente. Las siguientes propiedades son especialmente relevantes:
- - **`controls`**: contiene la definición de los botones de la barra de herramientas tal y como se especifique en el plugin. Además, aparecen una serie de botones de manera automática, como pueden ser los controles de altura y anchura cuando el `EditorBox` está dentro de  un `SortableContainer` o una caja de texto para especificar el alias.
-  - **`config`**: almacena la configuración del plugin.
- - **`state`**: almacena el estado del plugin. Los [plugins enriquecidos](https://github.com/ging/ediphy/wiki/RichPlugins) tienen un objeto  `__marks` dentro de su estado donde almacenan las marcas.
+  - **`id`**: Identificador de la caja
+  - **`pluginId`**: Identificador del plugin
+  - **`state`**: Estado de la caja (depende del plugin)
+  - **`structure`**: Estructura (contiene información relativa a la anchura, altura, etc)
+  - **`style`**: Estilo de la caja (propiedades CSS)
 - **`viewToolbarsById`** es un diccionario con todas las barras de herramientas de las distintas vistas y vistas contendas, usando como  clave el identificador de la vista correspondiente. Las siguientes propiedades son especialmente relevantes para cada una de las vistas:
   - **`id`**: almacena el identificador de la vista
   - **`viewName`**: Nombre de la vista en el índice

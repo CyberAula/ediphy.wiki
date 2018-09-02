@@ -886,37 +886,78 @@ These are the elements of the state and after, a brief descriptions of the most 
 
 
 
-
-- Everything here is in the object _present_ because when the application is being executed, in reality the it is saved the actual state, the past, the future and the actions history, to undo and redo them.
-- _globalConfig_ is a dictionary that has the global proyect configuration. In the section  **Configuración Global** all of the properties are explained.
-- _boxesById_ is a dictionary that contains every `EditorBox` using its identifier as key. It can be appreciated that every of the has a lot of information:
- -_id_: tells if it is a `EditorBox`, the identifier begins with "bo-", if it is a `EditorBoxSortable`, begins with "bs-".
- - _parent_: parent identifier. It can be either a view (page or sections) or another `EditorBox`.
- - _container: container identifier. If it is a child of a `EditorBox`, it will be store inside a `SortableContainer`, and this property will store the identifier of itself (this `SortableContainer` and probably other will appear as `EditorBox` children).
- - _children_: array with children identifiers (refering to `SortableContainer`, and not to `EditorBox`),
- - _sortableContainers_: dictionary that contains the definition of every `SortableContainer` children of the actual `EditorBox`. These have an ids array (this time `EditorBox`), height and distribution of columns and rows of the `SortableContainer`.
- - _content_: JSON that discraves the HTML of the plugin template.
- - _text_: variable that saves the exact output of CKEditor to restore it when editing again. It is only used if the plugin has activated text edition.
- - _draggable_: boolean that tells if you can drag inside its container.
- - _resizable_: boolean that tells if you can modify its size manually.
- - _col_: column number taht is inside its `SortableContainer`.
- - _row_: row number that is inside its `SortableContainer`
- - _position_: Dictionary that includes information about the position of a `EditorBox`. Precisely:
-    - _x_: Position **x**.
-    - _y_: Position **y**.
-    - _type_: Can be a floating box (`absolute`) or ordered (`relative`)
-- _boxSelected_: stores the identifier of the `EditorBox` selecting or -1 if none
-- _boxes_ it is an array where al `EditorBox` identifiers are inside a course.
-- _navItemsIds_ it is an array where all identfiers of every views (page and sections) are.
-- _navItemsById_ it is a dictionary that contains all views using its identifier as key (as prefix "se-" for sections and "pa-" for pages). Also, there is always a ghost view with a 0 identifier that is the parent of every single view.
-- _navItemSelected_ stores the unique identifier of the view that is being edited
-- _containedViewsById_ it is a dictionary that contains every contained view using its identifier as key (it is used "cv-" as prefix to distinguish from the others). It is important to tell that, because all the views are at the same level, the object `parent` of every of them references the `EditorBox` and tells the concrete place where it is linked. In the example is clearly understood.
-- _containedViewSelected_ stores the unique identifier of the contained view that is being edited
-- _indexSelected_ stores the unique identifier of the contained view or view that is being edited in the index, in other words, the one that can be deleted, create pages, etc.
-- _toolbarsById_ it is a dictionary with every toolbar of the `EditorBox`, using as an identifier key of the correspondant `EditorBox`. The following properties are specially relevant:
- - _controls_: contains the buttons defition of the toolbar the way is specified in the plugin. Also, a series of buttons appear automatically, like the height buttons and width when `EditorBox` is inside a `SortableContainer` or a textbox to specify the alias.
- - _config_: stores plugin configuration.
- - _state_: store plugin state. The [rich plugins](https://github.com/ging/ediphy/wiki/RichPlugins) have an object `__marks` inside its state where they store the marks
-
+La aplicación emplea `redux-undo`, para facilitar la implementación de las acciones de deshacer/rehacer. Es por ello que las propiedades que se pueden deshacer/rehacer están en un grupo aparte (`undoGroup`), que contiene el estado actual (`present`) y la lista de estados pasados y futuros (`past` y `future` respectivamente). Dentro del objeto `present`, se encuentra la información más relevante acerca del contenido del documento Ediphy. Alguno de los campos más interesantes son los siguientes:
+The application uses `redux-undo`in order to make it easier to implement the undo/redo actions. Thus, the propeties that can be undone/redone are in a separate group (`undoGroup`), which contains the current state (`present`) and the list of `past` and `future` states. Inside the `present` object is where the most relevant information about an Ediphy document is. Some of the most interesting fields are the following:
+ 
+- **`version`** is the version number of the Ediphy document with which the content is being edited.
+- **`globalConfig`** is a dictionary that has the global proyect configuration. In the section  **Configuración Global** all of the properties are explained.
+- **`boxesById`** is a dictionary that contains every `EditorBox` using its identifier as key. It can be appreciated that each one of them has a lot of information:
+ - **`id`**: determines if it is an `EditorBox`, the identifier begins with "bo-"; if it is a `EditorBoxSortable`, it begins with "bs-".
+ - **`parent`**: parent identifier. It can be either a view (page or sections) or another `EditorBox`.
+ - **`container`**: container identifier. If it is a child of a `EditorBox`, it will be store inside a `SortableContainer`, and this property will store the identifier of itself (this `SortableContainer` and probably other will appear as `EditorBox` children).
+ - **`children`**: array with children identifiers (refering to `SortableContainer`, and not to `EditorBox`),
+ - **`sortableContainers`**: dictionary that contains the definition of every `SortableContainer` children of the actual `EditorBox`. These have an ids array (this time `EditorBox`), height and distribution of columns and rows of the `SortableContainer`.
+ - **`content`**: JSON that discraves the HTML of the plugin template.
+ - **`text`**: variable that saves the exact output of CKEditor to restore it when editing again. It is only used if the plugin has activated text edition.
+ - **`draggable`**: boolean that tells if you can drag inside its container.
+ - **`resizable`**: boolean that tells if you can modify its size manually.
+ - **`col`**: column number taht is inside its `SortableContainer`.
+ - **`row`**: row number that is inside its `SortableContainer`
+ - **`position`**: Dictionary that includes information about the position of a `EditorBox`. Precisely:
+    - **`x`**: Position **x**.
+    - **`y`**: Position **y**.
+    - **`type`**: Can be a floating box (`absolute`) or ordered (`relative`)
+- **`boxSelected`**: stores the identifier of the `EditorBox` selecting or -1 if none
+- **`boxes`** it is an array where al `EditorBox` identifiers are inside a document.
+- **`navItemsIds`** it is an array where all identfiers of every views (page and sections) are.
+- **`navItemsById`** it is a dictionary that contains all views using its identifier as key (as prefix "se-" for sections and "pa-" for pages). Also, there is always a ghost view with a 0 identifier that is the parent of every single view.
+- **`navItemSelected`** stores the unique identifier of the view that is being edited
+- **`containedViewsById`** it is a dictionary that contains every contained view using its identifier as key (it is used "cv-" as prefix to distinguish from the others). It is important to tell that, because all the views are at the same level, the object `parent` of every of them references the `EditorBox` and tells the concrete place where it is linked. In the example is clearly understood.
+- **`containedViewSelected`** stores the unique identifier of the contained view that is being edited
+- **`marksById`** stores information relative to the marks. It is an object in which the keys are the mark identifiers and the object contain the mark information with the following attributes.
+  - **`id`**": Identifier of the mark
+  - **`origin`**": Identifier of the box that contains the mark
+  - **`title`**": Name of the mark
+  - **`connection`**": Target (identifierr of the view, link or text)
+  - **`color`**: Color of the mark
+  - **`connectMode`**": Type of connection (to an existing view, a new one, an external link or pop-up)
+  - **`value`**": Value of the mark (the format is different for each plugin)
+- **`indexSelected`** stores the unique identifier of the contained view or view that is being edited in the index, in other words, the one that can be deleted, create pages, etc.
+- **`pluginToolbarsById`** it is a dictionary with every toolbar of the `EditorBox`, using as an identifier key of the correspondant `EditorBox`. The following properties are specially relevant:
+  - **`id`**: Identifier of the box
+  - **`pluginId`**: Identifier of the plugin
+  - **`state`**: State of the box (depends on the plugin)
+  - **`structure`**: Structure (contains information relative to the width, height, etc)
+  - **`style`**: Style of the box (CSS properties)
+- **`viewToolbarsById`** it is a dictionary with every toolbar of the views and contained views, using as a key the identifier of the corresponding view. The following properties are especially relevant for each view:
+  - **`id`**: Identifier of the view
+  - **`viewName`**: Name of the view in the index
+  - **`breadcrumb`**: Determines if the breadcrumbs (hierarchy of the sections) are shown in the view
+  - **`courseTitle`**: : Determines if the document global title is shown in the view
+  - **`documentSubtitle`**: Determines if a subtitle is shown in the view
+  - **`documentSubtitleContent`**: Content of the subtitle
+  - **`documentTitle`**: Determines if the view title is shown in the view
+  - **`documentTitleContent`**: Content of the tiel (by default same as in the index)
+  - **`numPage`**: Determines if the page number is shown in the view
+  - **`numPageContent`**: Page number
+  - **`background`**: View background
+  - **`backgroundAttr`**: Background type (center, repeat), same as in css
+  - **`aspectRatio`**: Aspect ratio (on slides)
+- **`exercises`** is a dictionary with all the information relative to the exercies. It has a two-level hierarchy: views and boxes. The first one includes key-value pairs where the key is the view identifier and the values is an object with the following properties:
+  - **`id`**: Identifier of the view
+  - **`submitButton`**:Determines if a submit button should be shown in the view (used in the visor)
+  - **`attempted`**:  Indicates if the user has already submitted the exercises in this view (used in the visor)
+  - **`minForPass`**: Minimum grade for passing.
+  - **`score`**: Score obtained (used in the visor)
+  - **`weight`**: Weight of the view over the sum of the views weight. 
+  - **`exercises`**: It is an object that contains key-value pairs in which the key is the box identifier and the value is an object with the following properties:
+    - **`name`**: Name of the type of exercise
+    - **`id`**: Box identifier
+    - **`weight`**: Weight of the exercise over the sum of all of the exercises in the view.
+    - **`correctAnswer`**: Correct answer specified by the author
+    - **`currentAnswer`**: Answer selected by the user (used in the visor)
+    - **`attempted`**: Indicates if an user has already submitted the exercise (used in the visor)
+    - **`score `**: Score obtained for the exercise (used in the visor)
+    
 ## Future improvement
 Delete properties of a state that are not used or are redundant
