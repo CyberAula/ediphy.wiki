@@ -22,6 +22,7 @@ In the following table there is a summary of actions:
 |DELETE_RICH_MARK| `{mark}`  | deleteRichMark | Deletes a mark.|
 |DELETE_SORTABLE_CONTAINER| `{ id, parent, children, cvs, page }` | deleteSortableContainer | Deletes a `SortableContainer`.|
 |DROP_BOX| `{ id, row, col, parent, container, oldParent, oldContainer, position, index  }` | dropBox | Drops a box in a new location.|
+|DUPLICATE_NAV_ITEM| `{ id, newId, boxes, suffix, linkedCvs }` | duplicateNavItem | Duplicates a vista. |
 |EDIT_RICH_MARK| `{ parent, state, mark, oldConnection, newConnection }` | editRichMark | Edits a mark.|
 |EXPAND_NAV_ITEM| `{id, value}` | expandNavItem | Expands a section.|
 |IMPORT_STATE| `{state}`| importState | Imports redux state.
@@ -249,6 +250,18 @@ The following table shows a detailed list of "types" of the actions used in the 
         |oldContainer | Old container of the box | `sc-234234223423` |
         |position | New position of the box |`{x: 20, y: 30}` |
         |index | Order that the box occupies within its new siblings |`2` |
+
+- **DUPLICATE_NAV_ITEM**
+    * **Descripción**: Duplicates a view
+    * **Uso**: ``{type: DUPLICATE_NAV_ITEM, payload: { id, newId, boxes, suffix, linkedCvs }}``
+        
+        |Propiedad|Descripción| Ejemplo|
+        |---  |---  |--- |
+        |id  | Identifier of the duplicated view | `pa-34534543534535` |
+        |newId  | Identifier of the new view | `pa-292399230492034`|
+        |boxes  | Duplicated boxes (key= old value, value = new value) |`{bo-2323423411112: 'bo-23234234443433'}` |
+        |suffix  | Suffix to add to the duplicated marks |`43423423432` |
+        |linkedCvs  | Contained views  |`{...}` |
 
 - **EDIT_RICH_MARK**
 	* **Description**: Edits a mark.
