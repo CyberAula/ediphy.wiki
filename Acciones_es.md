@@ -20,6 +20,7 @@ En la siguiente tabla se muestra el resumen de acciones:
 |DELETE_RICH_MARK| `{mark}`  | deleteRichMark | Borra una marca.|
 |DELETE_SORTABLE_CONTAINER| `{ id, parent, children, cvs, page }` | deleteSortableContainer | Borra un `SortableContainer`.|
 |DROP_BOX| `{ id, row, col, parent, container, oldParent, oldContainer, position, index  }` | dropBox | Suelta caja en una nueva ubicación.|
+|DUPLICATE_NAV_ITEM| `{ id, newId, boxes, suffix, linkedCvs }` | duplicateNavItem | Duplica una vista. |
 |EDIT_RICH_MARK| `{ parent, state, mark, oldConnection, newConnection }` | editRichMark | Edita una marca.|
 |EXPAND_NAV_ITEM| `{id, value}` | expandNavItem | Expande una sección.|
 |IMPORT_STATE| `{state}`| importState | Importa estado.
@@ -250,6 +251,17 @@ A continuación se presenta la lista detallada de los tipos ("type") de acciones
         |position | Nueva posición de la caja |`{x: 20, y: 30}` |
         |index | Orden que ocupa la caja entre sus nuevos hermanos |`2` |
 
+- **DUPLICATE_NAV_ITEM**
+    * **Descripción**: Duplica una vista
+    * **Uso**: ``{type: DUPLICATE_NAV_ITEM, payload: { id, newId, boxes, suffix, linkedCvs }}``
+        
+        |Propiedad|Descripción| Ejemplo|
+        |---  |---  |--- |
+        |id  | Identificador único de la vista duplicada | `pa-34534543534535` |
+        |newId  | Identificador de la nueva vista | `pa-292399230492034`|
+        |boxes  | Cajas a duplicar (clave = valor antiguo, valor = valor nuevo) |`{bo-2323423411112: 'bo-23234234443433'}` |
+        |suffix  | Sufijo a añadir a las marcas añadidas |`43423423432` |
+        |linkedCvs  | Contained views  |`{...}` |
 
 - **EDIT_RICH_MARK**
 	* **Descripción**: Edita una marca.
