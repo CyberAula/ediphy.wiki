@@ -56,6 +56,6 @@ PROJECT_DIR
      └── thumbnail.jpg 
 ```
 
-La estructura de un tema se divide en dos bloques principales. En primer lugar, el bloque de definición, ubicado en el directorio common de EDiphy. En segundo lugar, el bloque de recursos del teman, ubicado en el directorio dist. 
+La estructura de un tema se divide en dos bloques principales. En primer lugar, el bloque de definición, ubicado en el directorio `common` de EDiphy. En segundo lugar, el bloque de recursos del tema, ubicado en el directorio `dist`. 
 
 En la sección ***Definición*** aprenderás a cambiar todos los parámetros soportados por el sistema de definición de temas. 
