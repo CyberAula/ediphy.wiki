@@ -3,8 +3,8 @@ Ahora es posible crear temas para los recursos de EDiphy. Los temas permiten mod
 - Imágenes de fondo
 - Imágenes predeterminadas
 - Paleta de colores
-- Plantillas personalizables 
-- Nuevas reglas de estilo SCSS
+- Plantillas 
+- Reglas de estilo SCSS
 
 Los temas permiten adaptar los recursos de la plataforma a cada público, de una manera eficiente y sencilla.
 
