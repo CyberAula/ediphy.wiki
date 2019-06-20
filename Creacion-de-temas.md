@@ -1,18 +1,20 @@
 Ahora es posible crear temas para los recursos de EDiphy. Los temas permiten modificar los siguientes parámetros:
-- Fuente:
-- Imágenes de fondo:
-- Imágenes predeterminadas: 
-- Paleta de colores:
-- Plantillas personalizables: 
+- Fuente
+- Imágenes de fondo
+- Imágenes predeterminadas
+- Paleta de colores
+- Plantillas personalizables 
+- Nuevas reglas de estilo SCSS
 
-### Enviroment preparation
+Los temas permiten adaptar los recursos de la plataforma a cada público, de una manera eficiente y sencilla.
 
-1. From the project directory run:
-` yarn run create-plugin "Name Of The plugin"`
-This will create a folder inside the directory `plugins` named `NameOfThePlugin` containing all the files you need. 
+### Preparación del entorno
+Para crear un tema plugin utiliza la CLI de Ediphy. Para ello sigue los siguientes pasos:
 
-2. In order to include it in Ediphy you need to add it to pluginList in  **~/core/config.es6**.
-
+1. Desde el directorio del proyecto ejecuta el siguiente comando:
+` yarn run create-theme "Nombre Del Tema"`
+Esto creará la estructura del nuevo tema dentro de los directorios de la aplicación. 
+2. Para añadir el plugin a Ediphy, lo único que hay que hacer es incluirlo en la lista `pluginList` del fichero **~/core/config.es6**.
 
     ```
     #~/dist/core/config.es6
@@ -27,7 +29,7 @@ This will create a folder inside the directory `plugins` named `NameOfThePlugin`
       'Webpage',
       'CajasColor',
       'Container',
-      'NombreDelPlugin', // THIS IS THE PLUGIN THAT YOU HAVE JUST CREATED
+      'NombreDelPlugin', // ESTE ES EL PLUGIN QUE SE ACABA DE CREAR
     ],
     availableLanguages:[
       'en',
@@ -35,26 +37,27 @@ This will create a folder inside the directory `plugins` named `NameOfThePlugin`
     ]
     ...
     ```
-The plugin that you have created will provide a simple plugin that displays a div with the text "Hello Ediphy". If you take a close look to the template, you can see that the second word (Ediphy) is bound to the state, which can be changed from the toolbar. 
 
-This plugin should be taken as a starting point for more complex plugins. A folder to hold the language translation (`locales`) and a folder for the viewer template will also be created.
 
-The command also allows specifying the plugin category (example: `yarn run create-plugin "Name Of The plugin" category text`), and whether the plugin is rich (`yarn run create-plugin "Name Of The plugin" category text`) or if it does not need a viewer template (`yarn run create-plugin "Name Of The plugin" no-visor`).
 
-In the rest of the sections of this docs you'll get to know the meaning of these options.
+El plugin que se crea es un plugin simple que muestra un div con el texto "Hello Ediphy". Si se observa la plantilla, se puede combrobar que la segunda palabra de este texto está ligada al estado del plugin, pudiendo configurarse desde la toolbar.
 
-The directory hierarchy that the CLI command creates is the following:
+Este plugin debe usarse como un punto de partida para plugins más complejos. El comando lanzado también crea una carpeta para traducciones (`locales`), de momento español e inglés, y otra para la plantilla de visualización.
 
-```
-    PROJECT_DIR/plugins
-     └── <NameOfThePlugin>
-        ├── <NameOfThePlugin>.js
-        ├── locales
-        |  ├── en.js
-        |  └── es.js
-        └── visor
-           └── <NameOfThePlugin>.js
+El comando también permite especificar una serie de acciones, como la categoría a la que pertenece el plugin (ejemplo: `yarn run create-plugin "Nombre Del Plugin" category text`), si es un plugin enriquecido  (`yarn run create-plugin "Nombre Del Plugin" category text rich`) o si no necesita una plantilla de visualización (`yarn run create-plugin "Nombre Del Plugin" no-visor`).
+En las demás secciones de la documentación podrás conocer el significado de estas opciones.
+
+La estructura de directorios que crea el comando de la CLI es la siguiente:
 
 ```
+PROJECT_DIR/plugins
+  └── <NombreDelPlugin>
+     ├── <NombreDelPlugin>.js
+     ├── locales
+     |  ├── en.js
+     |  └── es.js
+     └── visor
+        └── <NombreDelPlugin>.js
+```
 
-In the section ***Configuration*** you will learn to customize the plugin in order to achieve the desired functionality.
+En la sección ***Configuración*** aprenderás a customizar el plugin para lograr la funcionalidad que deseas.
