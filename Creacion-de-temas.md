@@ -14,22 +14,18 @@ Para crear un tema plugin utiliza la CLI de Ediphy. Para ello sigue los siguient
 1. Desde el directorio del proyecto ejecuta el siguiente comando:
 ` yarn run create-theme "Nombre Del Tema"`
 Esto creará la estructura del nuevo tema dentro de los directorios de la aplicación. 
-2. Para añadir el plugin a Ediphy, lo único que hay que hacer es incluirlo en la lista `pluginList` del fichero **~/core/config.es6**.
+2. Para añadir el tema a Ediphy, lo único que hay que hacer es incluirlo en la lista `themeList` del fichero **~/core/config.es6**.
 
     ```
     #~/dist/core/config.es6
     ...
-    sections_have_content: false,
-    pluginList: [
-      'BasicImage',
-      'BasicText',
-      'RichText',
-      'BasicVideo',
-      'Youtube',
-      'Webpage',
-      'CajasColor',
-      'Container',
-      'NombreDelPlugin', // ESTE ES EL PLUGIN QUE SE ACABA DE CREAR
+    pluginList: [...],
+    themeList: [
+      'default',
+      'orange',
+      'basic',
+      'polygon',
+      'NombreDeltema', // ESTE ES EL TEMA QUE SE ACABA DE CREAR
     ],
     availableLanguages:[
       'en',
