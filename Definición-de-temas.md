@@ -1,6 +1,6 @@
 El fichero ```common/themes/definitions/<NombreDelTena>/<NombreDelTema>.js``` es el fichero principal de definición del tema. En él se definen las variables principales del tema, tales como la paleta de colores o la fuente empleadas. Se trata de un diccionario con la siguiente estructura:
 
-```
+```javascript
 export const DEFINITION = {
     viewName: ['English title', 'Spanish title'],
     font: 'Ubuntu',
