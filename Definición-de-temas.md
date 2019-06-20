@@ -2,11 +2,17 @@ El fichero ```common/themes/definitions/<NombreDelTena>/<NombreDelTema>.js``` es
 
 ```
 export const DEFINITION = {
-    viewName: ['EDiphy classic', 'EDiphy clásico'],
+    viewName: ['English title', 'Spanish title'],
     font: 'Ubuntu',
     background: {
-        f4_3: ['#FFFFFF'],
-        f16_9: ['#FFFFFF'],
+       f16_9: [
+            '#ffffff',
+            'url(/themes/orange/background_images/back169.jpg)',
+        ],
+        f4_3: [
+            '#ffffff',
+            'url(/themes/orange/background_images/back43.jpg)',
+        ],
     },
     colors: {
         themeColor1: '#17CFC8',
@@ -26,7 +32,7 @@ export const DEFINITION = {
 
 ```
 
-A continuación se detallará la utilidad de algunos de los métodos necesarios para el plugin.
+A continuación se detallan los parámetros del diccionario:
 #### init
 Este método se usa para inicializar parámetros necesarios para el correcto funcionamiento del plugin.
 Se ejecuta una sola vez mientras se carga la aplicación.
