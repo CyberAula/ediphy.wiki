@@ -46,14 +46,19 @@ En las demás secciones de la documentación podrás conocer el significado de e
 La estructura de directorios que crea el comando de la CLI es la siguiente:
 
 ```
-PROJECT_DIR/plugins
-  └── <NombreDelPlugin>
-     ├── <NombreDelPlugin>.js
-     ├── locales
-     |  ├── en.js
-     |  └── es.js
-     └── visor
-        └── <NombreDelPlugin>.js
+PROJECT_DIR
+  ├── common/themes/
+  |  ├── <NombreDelTema>/
+  |  |  └── definitions/
+  |  |     └── <NombreDelTema>.js
+  |  ├─- scss-files/
+  |  |  └── <NombreDelTema>.scss
+  |  └── css_importer.js
+  └── dist/themes/<NombreDelTema>/
+     ├── background_images/
+     |  └── ... // LAS IMÁGENES DE FONDO SE COPIAN AQUÍ
+     ├── ... // LAS IMÁGENES PREDETERMINADAS DEL TEMA SE COPIAN AQUÍ
+     └── thumbnail.jpg 
 ```
 
 En la sección ***Configuración*** aprenderás a customizar el plugin para lograr la funcionalidad que deseas.
