@@ -56,7 +56,69 @@ Las plantillas de la herramienta que contienen imágenes son la 1, la 3 y la 7. 
 Además, puedes utilizar este campo para definir la imagen de fondo por defecto de cada una de las plantillas. Para ello introduce como clave ```background``` y como valor la posición de la imagen deseada dentro del array de imágenes de fondo (```background```). En el ejemplo se define para la plantilla 3 la segunda imagen definida ```1```dentro del campo ```background```. 
 
 ### templates
-A la hora de añadir nuevas diapositivas, EDiphy ofrece trece plantillas prediseñadas. El sistema de temas permite definir plantillas adicionales a las ya existentes mediante JSON.
+A la hora de añadir nuevas diapositivas, EDiphy ofrece trece plantillas prediseñadas. El sistema de temas permite definir plantillas adicionales a las ya existentes mediante JSON:
+```javascript
+templates: [
+        {
+            "name": i18n.t('templates.template1'),
+            "boxes": [
+                {
+                    "box": {
+                        "x": "0",
+                        "y": "0",
+                        "width": "25%",
+                        "height": "100%",
+                    },
+                    "toolbar": {
+                        "name": "HotspotImages",
+                        "url": `templates/template1/left`,
+                    },
+                    "thumbnail": {
+                        "icon": "filter_hdr",
+                        "icon_color": "#D1550F",
+                        "color": "#ff9a3c",
+                    },
+                },
+                {
+                    "box": {
+                        "x": "30%",
+                        "y": "10%",
+                        "width": "60%",
+                        "height": "12%",
+                    },
+                    "toolbar": {
+                        "name": "BasicText",
+                        "text": "<h1 class='no_margins'>" + i18n.t('templates.text_images') + "</h1>",
+                        "style": { "color": 'var(--themeColor1)' },
+                    },
+                    "thumbnail": {
+                        "icon": "",
+                        "icon_color": "",
+                        "color": "#D1550F",
+                    },
+                },
+                {
+                    "box": {
+                        "x": "30%",
+                        "y": "30%",
+                        "width": "60%",
+                        "height": "40%",
+                    },
+                    "toolbar": {
+                        "name": "BasicText",
+                        "text": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque diam urna, hendrerit porta sollicitudin nec, gravida quis massa. Aenean ac mi nulla. Phasellus ac dui consectetur, ultrices dui at, convallis quam. Quisque ac varius nibh. Pellentesque egestas, sem a placerat laoreet, enim lectus volutpat nisi, at vulputate tortor leo ac risus. Mauris pretium et enim eu faucibus. Vestibulum ornare odio eget eros ullamcorper, et iaculis libero venenatis. </p>",
+                    },
+                    "thumbnail": {
+                        "icon": "format_align_left",
+                        "icon_color": "#706F6F",
+                        "color": "#B2B2B2",
+                    },
+                },
+            ],
+        },
+    ],
+```
+
 
 ## Sistema avanzado
 Adicionalmente se dispone de un fichero SCSS en el que es posible definir nuevas reglas de estilo para el tema creado, mediante asignación de clases. Puedes encontrar dicho fichero en ```common/themes/scss-files/<NombreDelTena>/<NombreDelTema>.scss```. Para el tema por defecto de EDiphy el fichero es: 
