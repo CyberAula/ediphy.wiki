@@ -1,3 +1,4 @@
+##Sistema básico
 El fichero ```common/themes/definitions/<NombreDelTena>/<NombreDelTema>.js``` es el fichero principal de definición del tema. En él se definen las variables principales del tema, tales como la paleta de colores o la fuente empleadas. Se trata de un diccionario con la siguiente estructura:
 
 ```javascript
@@ -40,6 +41,7 @@ A continuación se detallan los parámetros del diccionario:
 - **`images`** (opcional): es un valor booleano que permite utilizar imágenes en vez de iconos en el apartado icon. Por defecto, es ```false```.
 - **`templates`** (opcional): es un valor booleano que da acceso a las funcionalidades de plugins enriquecidos. Por defecto, es falso.
 
+##Sistema avanzado
 Adicionalmente se dispone de un fichero SCSS en el que es posible definir nuevas reglas de estilo para el tema creado, mediante asignación de clases. Puedes encontrar dicho fichero en ```common/themes/scss-files/<NombreDelTena>/<NombreDelTema>.scss```
 
 **Importante:** todas las reglas de estilo deberán tener unidades relativas ```em```. De lo contrario el sistema de temas transformara las unidades en ```px``` a ```em```tomando como tamaño base ```14px```.
