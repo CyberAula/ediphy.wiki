@@ -42,6 +42,77 @@ A continuación se detallan los parámetros del diccionario:
 - **`templates`** (opcional): es un valor booleano que da acceso a las funcionalidades de plugins enriquecidos. Por defecto, es falso.
 
 ## Sistema avanzado
-Adicionalmente se dispone de un fichero SCSS en el que es posible definir nuevas reglas de estilo para el tema creado, mediante asignación de clases. Puedes encontrar dicho fichero en ```common/themes/scss-files/<NombreDelTena>/<NombreDelTema>.scss```
+Adicionalmente se dispone de un fichero SCSS en el que es posible definir nuevas reglas de estilo para el tema creado, mediante asignación de clases. Puedes encontrar dicho fichero en ```common/themes/scss-files/<NombreDelTena>/<NombreDelTema>.scss```. Para el tema por defecto de EDiphy el fichero es: 
+```scss
+.default {
+  font-family: var(--themePrimaryFont, 'Ubuntu');
+
+  .title {
+    display: block;
+    background-color: transparent;
+
+    .cab {
+      font-size: 2em;
+      padding: 1em;
+      .cabtabla_numero{
+        padding: 0.2em 0.3em;
+        line-height: 1em;
+        color: var(--themeColor1);
+        font-family: var(--themePrimaryFont, 'Ubuntu');
+      }
+      .editCourseTitle{
+        font-size: 1em;
+        height: auto;
+        border-radius: 0;
+        border-color: var(--themeColor1);
+      }
+      .editNavTitle{
+        font-size: 0.8em;
+        height: auto;
+        border-radius: 0;
+        border-color: var(--themeColor1);
+      }.editNavSubTitle{
+         font-size: 0.6em;
+         height: auto;
+         border-radius: 0;
+         color: var(--themeColor1);
+       }
+
+      h1{
+        margin: 0.1em;
+        font-size: 1em;
+        color: var(--themeColor1);
+      }
+      h2{
+        margin: 0.4em;
+        font-size: 0.8em;
+        color: var(--themeColor1);
+      }
+      h3{
+        margin: 0.4em;
+        font-size: 0.7em;
+        color: var(--themeColor3);
+      }
+      h4{
+        margin: 0.4em;
+        font-size: 0.6em;
+        color: var(--themeColor4);
+      }
+      .breadcrumb a{
+        margin: 0.4em;
+      }
+      .infoIcon {
+        cursor: help;
+        font-size: 0.9em;
+        color: #555;
+        vertical-align: top;
+        position: absolute;
+        top: 0.7em;
+        right: 0.7em;
+      }
+    }
+  }
+}
+```
 
 **Importante:** todas las reglas de estilo deberán tener unidades relativas ```em```. De lo contrario el sistema de temas transformara las unidades en ```px``` a ```em```tomando como tamaño base ```14px```.
