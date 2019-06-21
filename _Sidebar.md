@@ -65,4 +65,5 @@
     - [Plugins Avanzados](https://github.com/ging/ediphy/wiki/PluginModal_es)
     - [Ejercicios](https://github.com/ging/ediphy/wiki/Exercises_es)
     - [Dependencias](https://github.com/ging/ediphy/wiki/Dependencias_es)
+- [Documentación: Plugins API](https://github.com/ging/ediphy/wiki/Creación-de-temas_es)
 - [Enlaces de interés](https://github.com/ging/ediphy/wiki/Enlaces-de-inter%C3%A9s_es)
