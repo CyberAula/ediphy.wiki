@@ -121,13 +121,16 @@ templates: [
 
 Como se observa, para cada plantilla se define un campo ```name``` con el nombre de la misma y uno ```boxes```que contiene un array de objetos que definen las instancias de plugin inicializadas en la plantilla. Cada uno de los objetos contiene los siguientes campos: 
 #### box 
-Sirve para definir el tamaño y posición de la caja de contenido de la instanciad de plugin. Los campos ```x```e ```y``` definen la posición de la esquina superior izquierda de la misma mediante offsets porcentuales. Los campos ```width``` y ```height```, también en unidades porcentuales, definen el ancho y alto de la caja.
+Sirve para definir el tamaño y posición de la caja de contenido de la instanciad de plugin. Los campos ```x``` e ```y``` definen la posición de la esquina superior izquierda de la misma mediante offsets porcentuales. Los campos ```width``` y ```height```, también en unidades porcentuales, definen el ancho y alto de la caja.
 #### toolbar
 Define el tipo de plugin al que pertenece la instancia en su campo ```name```así como los valores que pueda requerir el estado inicial del plugin. En el ejemplo se intruduce el campo ```text```para una instancia de plugin de caja de texto.
 
 En caso de introducir una instancia de plugin de imagen ```HotspotImage``` de define la imagen por defecto a través del campo ```url```. En este caso se pueden emplear las imágenes definidas en el campo ```images``` del diccionario de definición del tema mediante la sintaxis: ```url: templates/<clave_template>/<clave_imagen```.
 
+También es posible definir estilos ```inline``` declarándolos dentro de un campo ```style```.
+
 #### thumbnail
+En el modal de adición de nuevas diapositivas se muestran miniaturas de las plantillas. Estas miniaturas se contruyen en base a las plugins instanciados en el campo boxes. En ```thumbnail```es posible definir un icono (```icon```)que se posicione sobre la caja en la miniatura (material icons) así como el color del mismo y de la caja (```icon_color```y ```color```). Se recomienda definir un estilo parecido al tema que permita al usuario distinguir a simple vista que las plantillas son personalizadas y no las propias de la aplicación. 
 
 ## Sistema avanzado
 Adicionalmente se dispone de un fichero SCSS en el que es posible definir nuevas reglas de estilo para el tema creado, mediante asignación de clases. Puedes encontrar dicho fichero en ```common/themes/scss-files/<NombreDelTena>/<NombreDelTema>.scss```. Para el tema por defecto de EDiphy el fichero es: 
