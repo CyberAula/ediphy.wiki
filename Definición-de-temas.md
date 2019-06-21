@@ -43,7 +43,16 @@ Define los colores e imágenes de fondo disponibles en el tema. Se difenrencian 
 ### colors
 Define la paleta de colores del tema mediante un sistema de clave-valor. La clave ha de ser de la forma ```themeColorX```. Los colores pueden introducirse tanto en formato ```rgb``` como ```rgba```.
 ### images
-Es un valor booleano que permite utilizar imágenes en vez de iconos en el apartado icon. Por defecto, es ```false```.
+Algunas de las plantillas de EDiphy contienen instancias de plugin de imágenes. En este campo pueden modificarse las imágenes mostradas por defecto en esas intancias para cada una de las plantillas. Se emplea un diccionario que tiene como clave cada una de las plantillas y como valores diccionarios con palabras clave que toman como valor la imagena asignada a cada instancia. Por ejemplo: 
+```javascript
+images: {
+        template1: { left: 'left.jpg' },
+        template3: { topLeft: 'forest.jpg', topRight: 'jungle.jpg', bottomLeft: 'desert.jpg', bottomRight: 'meadow.jpg' },
+        template7: { left: 'placeholder.svg' },
+    },
+```
+Las plantillas de la herramienta que contienen imágenes son la 1, la 3 y la 7. Por ejemplo, en el código anterior se asigna a la imagen superior izquierda (```topLeft```) la imagen ```forest.jpg```. Las claves a emplear en estas plantillas son ```left```para la 1 y 7 y ```topLeft```, ```topRight```, ```bottomLeft``` y ```bottomRight``` para la 3. En caso de que se creen nuevas plantillas para el tema puedes emplear las claves que prefieras para cada una de las instancias de imagen contenidas en dichas plantillas. A continuación se explica como definir nuevas plantillas para un tema. 
+
 ### templates
 Ees un valor booleano que da acceso a las funcionalidades de plugins enriquecidos. Por defecto, es falso.
 
