@@ -47,14 +47,16 @@ Algunas de las plantillas de EDiphy contienen instancias de plugin de imágenes.
 ```javascript
 images: {
         template1: { left: 'left.jpg' },
-        template3: { topLeft: 'forest.jpg', topRight: 'jungle.jpg', bottomLeft: 'desert.jpg', bottomRight: 'meadow.jpg' },
+        template3: { background: 1, topLeft: 'forest.jpg', topRight: 'jungle.jpg', bottomLeft: 'desert.jpg', bottomRight: 'meadow.jpg' },
         template7: { left: 'placeholder.svg' },
     },
 ```
-Las plantillas de la herramienta que contienen imágenes son la 1, la 3 y la 7. Por ejemplo, en el código anterior se asigna a la imagen superior izquierda (```topLeft```) la imagen ```forest.jpg```. Las claves a emplear en estas plantillas son ```left```para la 1 y 7 y ```topLeft```, ```topRight```, ```bottomLeft``` y ```bottomRight``` para la 3. En caso de que se creen nuevas plantillas para el tema puedes emplear las claves que prefieras para cada una de las instancias de imagen contenidas en dichas plantillas. A continuación se explica como definir nuevas plantillas para un tema. 
+Las plantillas de la herramienta que contienen imágenes son la 1, la 3 y la 7. Por ejemplo, en el código anterior se asigna a la imagen superior izquierda (```topLeft```) la imagen ```forest.jpg```. Las claves a emplear en estas plantillas son ```left```para la 1 y 7 y ```topLeft```, ```topRight```, ```bottomLeft``` y ```bottomRight``` para la 3. En caso de que se creen nuevas plantillas para el tema puedes emplear las claves que prefieras para cada una de las instancias de imagen contenidas en dichas plantillas. Más adelante se explica como definir nuevas plantillas para un tema. 
+
+Además, puedes utilizar este campo para definir la imagen de fondo por defecto de cada una de las plantillas. Para ello introduce como clave ```background``` y como valor la posición de la imagen deseada dentro del array de imágenes de fondo (```background```). En el ejemplo se define para la plantilla 3 la segunda imagen definida ```1```dentro del campo ```background```. 
 
 ### templates
-Ees un valor booleano que da acceso a las funcionalidades de plugins enriquecidos. Por defecto, es falso.
+A la hora de añadir nuevas diapositivas, EDiphy ofrece trece plantillas prediseñadas. El sistema de temas permite definir plantillas adicionales a las ya existentes mediante JSON.
 
 ## Sistema avanzado
 Adicionalmente se dispone de un fichero SCSS en el que es posible definir nuevas reglas de estilo para el tema creado, mediante asignación de clases. Puedes encontrar dicho fichero en ```common/themes/scss-files/<NombreDelTena>/<NombreDelTema>.scss```. Para el tema por defecto de EDiphy el fichero es: 
