@@ -30,6 +30,7 @@
     - [Advanced Plugins](https://github.com/ging/ediphy/wiki/PluginModal)
     - [Exercises](https://github.com/ging/ediphy/wiki/Exercises)
     - [Dependencies](https://github.com/ging/ediphy/wiki/Dependencias)
+- [Docs: Temas API](https://github.com/ging/ediphy/wiki/PluginIntro)
 - [Interesting links](https://github.com/ging/ediphy/wiki/Enlaces-de-inter%C3%A9s)
 
 # ESPAÑOL
