@@ -115,4 +115,8 @@ Adicionalmente se dispone de un fichero SCSS en el que es posible definir nuevas
 }
 ```
 
+Para que el tema creado se aplique correctamente es obligatorio que la clase principal del fichero tenga el mismo nombre del tema (camelCase). Por defecto se crea ya la estructura deseada al utilizar la herramienta CLI. 
+
+En el fichero se emplean como variables personalizables CSS los colores definidos en el campo ```colors``` del sistema básico. De esta forma es posible asignar determinados colores a cada elemento. 
+
 **Importante:** todas las reglas de estilo deberán tener unidades relativas ```em```. De lo contrario el sistema de temas transformara las unidades en ```px``` a ```em```tomando como tamaño base ```14px```.
