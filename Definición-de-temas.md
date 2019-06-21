@@ -60,7 +60,7 @@ A la hora de añadir nuevas diapositivas, EDiphy ofrece trece plantillas predise
 ```javascript
 templates: [
         {
-            "name": i18n.t('templates.template1'),
+            "name": "CustomTemplate1",
             "boxes": [
                 {
                     "box": {
@@ -119,6 +119,8 @@ templates: [
     ],
 ```
 
+Como se observa, para cada plantilla se define un campo ```name``` con el nombre de la misma y uno ```boxes```que contiene un array de objetos que definen las instancias de plugin inicializadas en la plantilla. Los campos que pueden contener estos objetos son:
+#### box 
 
 ## Sistema avanzado
 Adicionalmente se dispone de un fichero SCSS en el que es posible definir nuevas reglas de estilo para el tema creado, mediante asignación de clases. Puedes encontrar dicho fichero en ```common/themes/scss-files/<NombreDelTena>/<NombreDelTema>.scss```. Para el tema por defecto de EDiphy el fichero es: 
