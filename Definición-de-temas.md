@@ -33,9 +33,10 @@ export const DEFINITION = {
 
 ```
 
-A continuación se detallan los parámetros del diccionario:
+A continuación se detallan algunos de los parámetros del diccionario:
 - **`viewName`**: array que contiene el nombre del tema en español (primera posición) y en inglés (segunda posición).
-- **`font`**: fuente utilizada por el tema. Ha de estar disponible en [Google Fonts](https://fonts.google.com). 
+### font
+Fuente utilizada por el tema. Ha de estar disponible en [Google Fonts](https://fonts.google.com). 
 - **`background`**: define los colores e imágenes de fondo disponibles en el tema. Se difenrencian en dos grupos según la relación de aspecto del recurso (4:3 ó 16:9). De esta forma pueden elegirse imágenes distintas para cada caso. La imágenes escogidas deberán ubicarse en el directorio ```dist/themes/<NombreDelTema>/background_images/```
 - **`colors`** (opcional): especifica el icono que aparecerá junto al nombre del plugin, debe seleccionarse de esta lista [iconos](https://material.io/icons/). En caso de que iconFromUrl (a continuación) sea ```true```, podrá utilizarse cualquier imagen desde una url en vez de un icono de la lista anterior.
 - **`images`** (opcional): es un valor booleano que permite utilizar imágenes en vez de iconos en el apartado icon. Por defecto, es ```false```.
