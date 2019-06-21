@@ -33,18 +33,19 @@ export const DEFINITION = {
 
 ```
 
-A continuación se detallan algunos de los parámetros del diccionario:
-- **`viewName`**: array que contiene el nombre del tema en español (primera posición) y en inglés (segunda posición).
+A continuación se detallan algunos de los parámetros del diccionario.
+### viewName
+Array que contiene el nombre del tema en español (primera posición) y en inglés (segunda posición).
 ### font
 Fuente utilizada por el tema. Ha de estar disponible en [Google Fonts](https://fonts.google.com). 
 ### background
 Define los colores e imágenes de fondo disponibles en el tema. Se difenrencian en dos grupos según la relación de aspecto del recurso (4:3 ó 16:9). De esta forma pueden elegirse imágenes distintas para cada caso. La imágenes escogidas deberán ubicarse en el directorio ```dist/themes/<NombreDelTema>/background_images/```
 ### colors
-- **`colors`** (opcional): especifica el icono que aparecerá junto al nombre del plugin, debe seleccionarse de esta lista [iconos](https://material.io/icons/). En caso de que iconFromUrl (a continuación) sea ```true```, podrá utilizarse cualquier imagen desde una url en vez de un icono de la lista anterior.
+Define la paleta de colores del tema mediante un sistema de clave-valor. La clave ha de ser de la forma ```themeColorX```. Los colores pueden introducirse tanto en formato ```rgb``` como ```rgba```.
 ### images
-- **`images`** (opcional): es un valor booleano que permite utilizar imágenes en vez de iconos en el apartado icon. Por defecto, es ```false```.
+Es un valor booleano que permite utilizar imágenes en vez de iconos en el apartado icon. Por defecto, es ```false```.
 ### templates
-- **`templates`** (opcional): es un valor booleano que da acceso a las funcionalidades de plugins enriquecidos. Por defecto, es falso.
+Ees un valor booleano que da acceso a las funcionalidades de plugins enriquecidos. Por defecto, es falso.
 
 ## Sistema avanzado
 Adicionalmente se dispone de un fichero SCSS en el que es posible definir nuevas reglas de estilo para el tema creado, mediante asignación de clases. Puedes encontrar dicho fichero en ```common/themes/scss-files/<NombreDelTena>/<NombreDelTema>.scss```. Para el tema por defecto de EDiphy el fichero es: 
