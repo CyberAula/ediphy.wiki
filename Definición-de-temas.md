@@ -123,6 +123,9 @@ Como se observa, para cada plantilla se define un campo ```name``` con el nombre
 #### box 
 Sirve para definir el tamaño y posición de la caja de contenido de la instanciad de plugin. Los campos ```x```e ```y``` definen la posición de la esquina superior izquierda de la misma mediante offsets porcentuales. Los campos ```width``` y ```height```, también en unidades porcentuales, definen el ancho y alto de la caja.
 #### toolbar
+Define el tipo de plugin al que pertenece la instancia en su campo ```name```así como los valores que pueda requerir el estado inicial del plugin. En el ejemplo se intruduce el campo ```text```para una instancia de plugin de caja de texto.
+
+En caso de introducir una instancia de plugin de imagen ```HotspotImage``` de define la imagen por defecto a través del campo ```url```. En este caso se pueden emplear las imágenes definidas en el campo ```images``` del diccionario de definición del tema mediante la sintaxis: ```url: templates/<clave_template>/<clave_imagen```.
 
 #### thumbnail
 
