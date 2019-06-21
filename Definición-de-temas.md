@@ -1,5 +1,5 @@
 ## Sistema básico
-El fichero ```common/themes/definitions/<NombreDelTena>/<NombreDelTema>.js``` es el fichero principal de definición del tema. En él se definen las variables principales del tema, tales como la paleta de colores o la fuente empleadas. Se trata de un diccionario con la siguiente estructura:
+El fichero ```common/themes/definitions/<NombreDelTena>/<NombreDelTema>.js``` es el fichero principal de definición del tema. En él se definen sus variables principales, tales como la paleta de colores o la fuente empleadas. Se trata de un diccionario con la siguiente estructura:
 
 ```javascript
 export const DEFINITION = {
@@ -115,7 +115,7 @@ Adicionalmente se dispone de un fichero SCSS en el que es posible definir nuevas
 }
 ```
 
-Para que el tema creado se aplique correctamente es obligatorio que la clase principal del fichero tenga el mismo nombre del tema (camelCase). Por defecto se crea ya la estructura deseada al utilizar la herramienta CLI. 
+Para que el tema creado se aplique correctamente es obligatorio que la clase principal del fichero tenga el mismo nombre del tema ```.nombreDelTema```. La estructura deseada se crea por defecto al utilizar la herramienta CLI. 
 
 En el fichero se emplean como variables personalizables CSS los colores definidos en el campo ```colors``` del sistema básico. De esta forma es posible asignar determinados colores a cada elemento. 
 
